@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<!-- Princess Rainbow's Animal Rescue · Level 1: the jaguar · Built by Claude · Designed and reviewed by Jordan -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rainbow Rescue">
+<meta name="theme-color" content="#a8dcff">
+<title>Princess Rainbow Rescue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: giggly, gentle read-aloud picture book for a 5-year-old
+   IDEA: a pop-up storybook where every page is something to tap
+   PICTURE: Magical the white alicorn and Princess Rainbow fill each scene, always moving
+   COLOUR and TYPE: white, rainbow accents, sky blue and jungle green; Fredoka rounded
+   LAYOUT: one full-screen scene at a time, big round buttons, spoken caption bubble */
+:root{color-scheme:light;--ink:#3b2a4a;--pink:#ff6fb0;--purple:#9b5de5;--gold:#ffd93d}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#bfe7ff;color:var(--ink);font:600 18px/1.3 Fredoka,"Baloo 2",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#stage{position:fixed;inset:0;overflow:hidden;touch-action:manipulation}
+.scene{position:absolute;inset:0;display:none;overflow:hidden}.scene.on{display:block}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+svg{display:block}
+[hidden]{display:none!important}
+.fc{position:absolute;left:0;width:120px;height:40px;background:#fff;border-radius:40px;opacity:.92;animation:drift linear infinite}
+.fc::before,.fc::after{content:"";position:absolute;background:#fff;border-radius:50%}.fc::before{width:56px;height:56px;left:16px;top:-28px}.fc::after{width:44px;height:44px;left:58px;top:-18px}
+@keyframes drift{from{transform:translateX(110vw)}to{transform:translateX(-170px)}}
+.r-bob{animation:bob 2.2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}
+.r-wing{transform-box:fill-box;transform-origin:100% 90%;animation:flap .75s ease-in-out infinite}.r-wing2{animation-delay:-.1s}@keyframes flap{50%{transform:rotate(-22deg)}}
+.r-tail{transform-box:fill-box;transform-origin:100% 0;animation:sway 1.5s ease-in-out infinite}@keyframes sway{50%{transform:rotate(9deg)}}
+.j-happy,.j-zz{display:none}.happy .j-happy{display:inline}.happy .j-sad,.happy .j-tear,.calm .j-tear{display:none}.sleepy .j-eyes{display:none}.sleepy .j-zz{display:inline}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-scene="title">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="gWing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb3dd"/><stop offset=".55" stop-color="#ff94cf"/><stop offset="1" stop-color="#86d3ff"/></linearGradient>
+<linearGradient id="gWing2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f08ac2"/><stop offset=".55" stop-color="#e978b9"/><stop offset="1" stop-color="#5fb8ee"/></linearGradient>
+<linearGradient id="gBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ece5f8"/></linearGradient>
+<linearGradient id="gHorn" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f3bf3a"/><stop offset="1" stop-color="#fff4b8"/></linearGradient>
+<linearGradient id="gSkirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a5f"/><stop offset=".166" stop-color="#ff5a5f"/><stop offset=".166" stop-color="#ff9f43"/><stop offset=".333" stop-color="#ff9f43"/><stop offset=".333" stop-color="#ffd93d"/><stop offset=".5" stop-color="#ffd93d"/><stop offset=".5" stop-color="#6bcb77"/><stop offset=".666" stop-color="#6bcb77"/><stop offset=".666" stop-color="#4d96ff"/><stop offset=".833" stop-color="#4d96ff"/><stop offset=".833" stop-color="#9b5de5"/><stop offset="1" stop-color="#9b5de5"/></linearGradient>
+<linearGradient id="gBark" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6e4120"/><stop offset=".45" stop-color="#9a6334"/><stop offset="1" stop-color="#6a3e1e"/></linearGradient>
+<linearGradient id="gJungle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c6b45"/><stop offset=".55" stop-color="#2e8b56"/><stop offset="1" stop-color="#63c178"/></linearGradient>
+<linearGradient id="gCSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd0ea"/><stop offset=".5" stop-color="#e5dcff"/><stop offset="1" stop-color="#c6ecff"/></linearGradient>
+<radialGradient id="gGlowR"><stop offset="0" stop-color="#fff9c4"/><stop offset=".6" stop-color="#fff59d" stop-opacity=".6"/><stop offset="1" stop-color="#fff59d" stop-opacity="0"/></radialGradient>
+</defs></svg>
+
+<div id="stage">
+
+<style>
+#title{background:linear-gradient(#a8dcff,#e8f7ff 55%,#ffe3f1)}
+.t-rainbow{position:absolute;left:50%;top:50%;width:min(130vw,78vh);transform:translate(-50%,-62%);opacity:.9}
+.t-head{position:absolute;top:6%;left:0;right:0;text-align:center;padding:0 12px}
+.t-head h1{margin:0;font-size:clamp(40px,12vw,72px);line-height:1;color:#fff;font-weight:700;text-shadow:0 4px 0 var(--purple),0 8px 18px rgba(155,93,229,.35);text-wrap:balance}
+.t-head p{margin:8px 0 0;font-size:clamp(22px,6.5vw,36px);color:var(--purple)}
+.t-hero{position:absolute;left:50%;top:50%;width:min(82vw,50vh);transform:translate(-50%,-50%)}
+.t-hero svg{width:100%;height:auto;overflow:visible}
+.play{position:absolute;left:50%;bottom:9%;width:124px;height:124px;margin-left:-62px;border-radius:50%;background:var(--pink);box-shadow:0 8px 0 #d94f93,0 14px 30px rgba(217,79,147,.4);display:grid;place-items:center;animation:pulse 1.6s ease-in-out infinite}
+.play svg{width:56px;height:56px;margin-left:8px}.play:active{transform:translateY(5px);box-shadow:0 3px 0 #d94f93}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.grown{position:absolute;right:6px;bottom:6px;font-size:13px;font-weight:500;color:#8a7aa0;padding:12px;border-radius:12px}
+.grown.holding{background:#ffd6ec;color:var(--ink)}
+</style>
+<section id="title" class="scene on" aria-label="Title">
+  <div class="fc" style="top:14%;animation-duration:46s;animation-delay:-20s"></div>
+  <div class="fc" style="top:30%;animation-duration:60s;animation-delay:-48s;transform:scale(.7)"></div>
+  <svg class="t-rainbow" viewBox="0 0 200 116" aria-hidden="true"><g fill="none" stroke-width="9">
+    <path d="M10 104A90 90 0 0 1 190 104" stroke="#ff5a5f"/><path d="M19 104A81 81 0 0 1 181 104" stroke="#ff9f43"/><path d="M28 104A72 72 0 0 1 172 104" stroke="#ffd93d"/><path d="M37 104A63 63 0 0 1 163 104" stroke="#6bcb77"/><path d="M46 104A54 54 0 0 1 154 104" stroke="#4d96ff"/><path d="M55 104A45 45 0 0 1 145 104" stroke="#9b5de5"/></g><g fill="#fff"><ellipse cx="32" cy="106" rx="30" ry="9"/><circle cx="22" cy="100" r="11"/><circle cx="40" cy="98" r="13"/><ellipse cx="168" cy="106" rx="30" ry="9"/><circle cx="158" cy="98" r="13"/><circle cx="178" cy="100" r="11"/></g></svg>
+  <div class="t-head"><h1>Princess Rainbow</h1><p>Animal Rescue</p></div>
+  <div class="t-hero" id="heroRider" aria-hidden="true"></div>
+  <button class="play" id="play" aria-label="Play"><svg viewBox="0 0 40 40"><path d="M10 5l26 15-26 15z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg></button>
+  <button class="grown" id="grown">Grown-ups: hold to reset</button>
+</section>
+
+<style>
+#map{background:#6cc6f2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='90'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.5' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M12 24q8-7 16 0t16 0'/%3E%3Cpath d='M82 66q8-7 16 0t16 0'/%3E%3C/g%3E%3C/svg%3E");background-size:140px 90px}
+.isle{position:absolute;width:min(27vw,15vh);aspect-ratio:100/80;transform:translate(-50%,-50%)}
+.isle svg{width:100%;height:100%;overflow:visible}
+.isle.castle{width:min(34vw,19vh);aspect-ratio:1}
+.isle.go{animation:bounce 1.3s ease-in-out infinite}
+@keyframes bounce{50%{transform:translate(-50%,-58%)}}
+.isle.wig{animation:wig .5s}
+@keyframes wig{25%{transform:translate(-50%,-50%) rotate(-9deg)}75%{transform:translate(-50%,-50%) rotate(9deg)}}
+.isle .ring{fill:none;stroke:#fff;stroke-width:3;animation:ring 1.3s ease-in-out infinite}
+@keyframes ring{50%{opacity:.2}}
+.m-rider{position:absolute;left:4%;top:8.5%;width:min(27vw,16vh);pointer-events:none}
+.m-rider svg{width:100%;height:auto;overflow:visible}
+</style>
+<section id="map" class="scene" aria-label="Map">
+  <div class="m-rider" id="mapRider" aria-hidden="true"></div>
+  <div id="isles"></div>
+</section>
+
+<style>
+#fly{background:linear-gradient(#8fd3ff,#d6f1ff 60%,#ffe6f2);touch-action:none}
+.hills{position:absolute;left:0;bottom:0;width:200%;height:24%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='120' viewBox='0 0 400 120' preserveAspectRatio='none'%3E%3Cpath d='M0 70Q50 30 100 60T200 55T300 65T400 70V120H0Z' fill='%2378c97f'/%3E%3Cpath d='M0 92Q60 66 120 88T240 84T400 92V120H0Z' fill='%234fae5f'/%3E%3C/svg%3E") repeat-x;background-size:50% 100%;animation:scroll 7s linear infinite}
+@keyframes scroll{to{transform:translateX(-50%)}}
+#flyField{position:absolute;inset:0}
+.star{position:absolute;left:0;top:0;width:var(--ss);height:var(--ss);will-change:transform;pointer-events:none}
+.star svg{width:100%;height:100%;filter:drop-shadow(0 0 6px #fff7b0)}
+#flyRider{position:absolute;left:0;top:0;will-change:transform;pointer-events:none}
+#flyRider svg{width:100%;height:auto;overflow:visible}
+.tray{position:absolute;top:24px;left:50%;transform:translateX(-50%);display:flex;gap:4px;z-index:21;pointer-events:none}
+.tray i{width:clamp(22px,6vw,30px);aspect-ratio:1;display:block}
+.tray svg{width:100%;height:100%}.tray path{fill:rgba(255,255,255,.65);stroke:#c9b8e6}
+.tray i.on path{fill:var(--gold);stroke:#f5a623}.tray i.on{animation:popin .45s}
+@keyframes popin{50%{transform:scale(1.6)}}
+.spark{position:absolute;width:18px;height:18px;margin:-9px;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);animation:spk2 .7s ease-out forwards;pointer-events:none}
+@keyframes spk2{to{transform:translate(var(--dx),var(--dy)) rotate(180deg) scale(.2);opacity:0}}
+</style>
+<section id="fly" class="scene" aria-label="Fly to the jungle">
+  <div class="fc" style="top:12%;animation-duration:9s;animation-delay:-3s"></div>
+  <div class="fc" style="top:38%;animation-duration:13s;animation-delay:-9s"></div>
+  <div class="fc" style="top:62%;animation-duration:11s;animation-delay:-1s"></div>
+  <div class="hills"></div>
+  <div id="flyField"></div>
+  <div id="flyRider" aria-hidden="true"></div>
+  <div class="tray" id="tray" aria-label="Stars caught"></div>
+</section>
+
+<style>
+#tree{background:linear-gradient(#1c6b45,#2e8b56 55%,#63c178)}
+#treeSvg{position:absolute;top:0;overflow:visible;will-change:transform}
+.branch{transform-box:fill-box;transition:transform .9s cubic-bezier(.4,-.4,.5,1),opacity .5s .5s}
+.branch.L{transform-origin:0 50%}.branch.R{transform-origin:100% 50%}
+.branch.L.gone{transform:rotate(-75deg);opacity:0}.branch.R.gone{transform:rotate(75deg);opacity:0}
+.branch .gl{fill:none;stroke:#fff59d;stroke-width:22;stroke-linejoin:round;opacity:0}
+.branch.active .gl{animation:glow .8s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.15}to{opacity:1}}
+.jglow{opacity:0}.glowing .jglow{animation:glow 1s ease-in-out infinite alternate}
+.beam{transition:opacity .4s}.beam line{transition:stroke-dashoffset .28s ease-out}
+.spk{transform-box:fill-box;transform-origin:center;animation:spk .8s ease-out forwards}
+@keyframes spk{to{transform:translate(var(--dx),var(--dy)) rotate(160deg) scale(.3);opacity:0}}
+.fx-h{animation:hup 1.3s ease-out forwards}
+@keyframes hup{to{transform:translateY(-45px);opacity:0}}
+</style>
+<section id="tree" class="scene" aria-label="The jaguar's tree">
+  <svg id="treeSvg" viewBox="0 0 400 1800" aria-hidden="true"></svg>
+</section>
+
+<style>
+#castle{background:linear-gradient(#ffd0ea,#e5dcff 50%,#c6ecff)}
+.c-bg{position:absolute;inset:0;width:100%;height:100%}
+.night{position:absolute;inset:0;z-index:1;opacity:0;transition:opacity 1s;pointer-events:none;background:radial-gradient(2px 2px at 20% 18%,#fff 50%,transparent),radial-gradient(2px 2px at 70% 12%,#fff 50%,transparent),radial-gradient(3px 3px at 84% 30%,#fff 50%,transparent),radial-gradient(2px 2px at 36% 34%,#fff 50%,transparent),radial-gradient(2px 2px at 58% 26%,#fff 50%,transparent),linear-gradient(#141b45,#2d3a7a)}
+.night.on{opacity:.88}
+.night svg{position:absolute;right:8%;top:36%;width:60px}
+.friends{position:absolute;top:80px;left:50%;transform:translateX(-50%);z-index:2;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;width:min(94%,460px);background:rgba(255,255,255,.75);padding:6px;border-radius:999px}
+.friends button{aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:inset 0 -3px 0 #eadff7}
+.friends svg{width:90%;height:90%}
+.pet{position:absolute;left:50%;bottom:140px;z-index:2;width:min(58vw,33vh);aspect-ratio:1;transform:translateX(-50%)}
+.cushion{position:absolute;left:-8%;right:-8%;bottom:-4%;height:24%;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,#dcbcff,#9b5de5);box-shadow:0 6px 0 #7a3fc4}
+#cJag{position:absolute;inset:0}#cJag svg{width:100%;height:100%;overflow:visible}
+#cJag.eat{animation:eat .35s ease-in-out 3}@keyframes eat{50%{transform:translateY(6%) rotate(-4deg)}}
+#cJag.pounce{animation:pounce .75s ease-out}@keyframes pounce{40%{transform:translate(10%,-28%) rotate(8deg)}75%{transform:translate(12%,0)}}
+#cJag.wiggle{animation:wiggle .6s}@keyframes wiggle{30%{transform:rotate(-5deg)}70%{transform:rotate(5deg)}}
+#cBowl{position:absolute;left:-34%;bottom:0;width:36%;opacity:0;transform:translateY(20px);transition:opacity .3s,transform .3s}
+#cBowl.show{opacity:1;transform:none}#cBowl .food{display:none}#cBowl.full .food{display:inline}
+#cBall{position:absolute;right:-30%;bottom:4%;width:24%;opacity:0}
+#cBall.roll{animation:roll 1.2s ease-out forwards}
+@keyframes roll{0%{opacity:1;transform:translateX(120%) rotate(0)}35%{transform:translate(40%,-90%) rotate(-200deg)}65%{opacity:1;transform:translate(-20%,0) rotate(-400deg)}100%{opacity:0;transform:translate(-90%,-40%) rotate(-600deg)}}
+.empty{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);white-space:nowrap}
+.actions{position:absolute;left:0;right:0;bottom:14px;z-index:2;display:flex;justify-content:center;gap:clamp(10px,4vw,26px)}
+.act{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:18px}
+.act span{width:clamp(64px,18vw,82px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;box-shadow:0 6px 0 rgba(59,42,74,.2)}
+.act:active span{transform:translateY(4px);box-shadow:0 2px 0 rgba(59,42,74,.2)}
+.act svg{width:62%;height:62%}
+.fl{position:absolute;pointer-events:none;z-index:3;animation:flup 1.5s ease-out forwards}
+.fl.heart{width:16%}.fl.heart svg{width:100%;height:auto}
+.fl.zz{font-size:clamp(26px,7vw,38px);color:#fff;font-weight:700;text-shadow:0 2px 0 #4d96ff}
+@keyframes flup{0%{transform:translateY(0) scale(.6);opacity:0}20%{opacity:1}100%{transform:translateY(-120px) scale(1.15);opacity:0}}
+</style>
+<section id="castle" class="scene" aria-label="Princess Rainbow's castle">
+  <svg class="c-bg" id="castleBg" viewBox="0 0 400 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <div class="night" id="cNight"><svg viewBox="0 0 60 60"><path d="M40 8a24 24 0 1 0 14 34A20 20 0 0 1 40 8z" fill="#fff3b0"/></svg></div>
+  <div class="friends" id="friends"></div>
+  <div class="pet" id="cPet">
+    <div class="cushion"></div>
+    <div id="cBowl"><svg viewBox="0 0 80 50"><path class="food" d="M14 24Q40 2 66 24Z" fill="#c0703a"/><circle class="food" cx="32" cy="16" r="5" fill="#d98a4e"/><circle class="food" cx="48" cy="14" r="5" fill="#d98a4e"/><path d="M6 22h68l-8 24H14z" fill="#4d96ff"/><rect x="4" y="18" width="72" height="9" rx="4.5" fill="#86c0ff"/></svg></div>
+    <button id="cJag" aria-label="Pet the jaguar"></button>
+    <div id="cBall"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#ffd93d"/><path d="M4 13q16 8 32 0M4 27q16-8 32 0" stroke="#ff5a5f" stroke-width="4" fill="none"/><circle cx="20" cy="20" r="18" fill="none" stroke="#e0a800" stroke-width="2"/></svg></div>
+    <button class="big empty" id="cEmpty" hidden>Go rescue!</button>
+  </div>
+  <div class="actions" id="cActions">
+    <button class="act" data-act="eat"><span style="background:#ffd93d"><svg viewBox="0 0 80 50"><path d="M14 24Q40 2 66 24Z" fill="#c0703a"/><path d="M6 22h68l-8 24H14z" fill="#4d96ff"/><rect x="4" y="18" width="72" height="9" rx="4.5" fill="#86c0ff"/></svg></span>Eat</button>
+    <button class="act" data-act="pet"><span style="background:#ff8cc3"><svg viewBox="-12 -10 24 20"><path d="M0 8C-12 0-9-9-3-7.5C-1.3-7-.4-5.6 0-4.6C.4-5.6 1.3-7 3-7.5C9-9 12 0 0 8Z" fill="#fff"/></svg></span>Pet</button>
+    <button class="act" data-act="play"><span style="background:#6bcb77"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#ffd93d"/><path d="M4 13q16 8 32 0M4 27q16-8 32 0" stroke="#ff5a5f" stroke-width="4" fill="none"/></svg></span>Play</button>
+    <button class="act" data-act="nap"><span style="background:#4d96ff"><svg viewBox="0 0 60 60"><path d="M40 8a24 24 0 1 0 14 34A20 20 0 0 1 40 8z" fill="#fff3b0"/></svg></span>Nap</button>
+  </div>
+</section>
+
+<style>
+.yay{position:absolute;inset:0;z-index:30;display:none;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 42%,#fff6fb,#ffc8e4 45%,#c9a7ff)}
+.yay.on{display:grid}
+.rays{position:absolute;left:50%;top:42%;width:200vmax;height:200vmax;margin:-100vmax 0 0 -100vmax;background:repeating-conic-gradient(rgba(255,255,255,.5) 0 9deg,transparent 9deg 18deg);animation:spin 24s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.yay-card{position:relative;text-align:center;padding:0 20px}
+.yay-pic{width:min(62vw,38vh);margin:0 auto;animation:hop 1s ease-in-out infinite}
+.yay-pic svg{width:100%;height:auto;overflow:visible}
+@keyframes hop{50%{transform:translateY(-8%)}}
+.yay h2{margin:10px 0 24px;font-size:clamp(30px,8.5vw,48px);line-height:1.05;color:#fff;text-shadow:0 3px 0 var(--purple),0 6px 14px rgba(155,93,229,.4);text-wrap:balance}
+.big{display:inline-flex;align-items:center;gap:12px;padding:14px 28px 14px 16px;border-radius:999px;background:var(--pink);color:#fff;font-size:26px;font-weight:700;box-shadow:0 7px 0 #d94f93}
+.big:active{transform:translateY(4px);box-shadow:0 3px 0 #d94f93}
+.big svg{width:52px;height:52px}
+#confetti i{position:absolute;top:-24px;width:11px;height:17px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(720deg)}}
+</style>
+<div class="yay" id="yay">
+  <div class="rays"></div>
+  <div id="confetti"></div>
+  <div class="yay-card"><div class="yay-pic" id="yayPic"></div><h2>You rescued the jaguar!</h2><button class="big" id="yayGo"><span id="yayCastle"></span>Go home</button></div>
+</div>
+
+<style>
+.topbar{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;padding:12px 14px;pointer-events:none}
+.round{pointer-events:auto;width:58px;height:58px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 4px 0 #d9c8f0,0 6px 14px rgba(59,42,74,.18)}
+.round:active{transform:translateY(3px);box-shadow:0 1px 0 #d9c8f0}
+.round svg{width:32px;height:32px}
+body[data-scene=title] .topbar{display:none}
+body[data-scene=map] #btnMap{visibility:hidden}
+.cap{position:absolute;left:50%;bottom:16px;z-index:15;width:min(92%,560px);padding:14px 20px;border-radius:24px;background:#fff;text-align:center;font-size:clamp(19px,5vw,26px);line-height:1.25;box-shadow:0 6px 0 #e6d9ff,0 10px 24px rgba(59,42,74,.2);opacity:0;transform:translate(-50%,16px);transition:opacity .3s,transform .3s;pointer-events:none}
+.cap.on{opacity:1;transform:translate(-50%,0)}
+body[data-scene=castle] .cap{bottom:auto;top:132px}
+body[data-scene=title] .cap{display:none}
+.fade{position:absolute;inset:0;z-index:40;background:#fff;opacity:0;pointer-events:none;transition:opacity .3s}
+.fade.on{opacity:1;pointer-events:auto}
+</style>
+<div class="topbar">
+  <button class="round" id="btnMap" aria-label="Go to the map"><svg viewBox="0 0 32 32"><path d="M4 8l8-3 8 3 8-3v19l-8 3-8-3-8 3z" fill="#d6efff" stroke="#4d96ff" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 5v19M20 8v19" stroke="#4d96ff" stroke-width="2"/><path d="M25 12c0 3-3.5 6-3.5 6S18 15 18 12a3.5 3.5 0 0 1 7 0z" fill="#ff5a5f"/></svg></button>
+  <button class="round" id="btnSay" aria-label="Say it again"><svg viewBox="0 0 32 32"><path d="M5 12h5l7-6v20l-7-6H5z" fill="#9b5de5"/><path d="M21 11c2 2.5 2 7.5 0 10M24.5 7.5c4.5 4.5 4.5 12.5 0 17" stroke="#9b5de5" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></button>
+</div>
+<div class="cap" id="cap" aria-live="polite"></div>
+<div class="fade" id="fade"></div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+let token=0,cur='title';
+const later=(fn,ms)=>{const t=token;return setTimeout(()=>{if(t===token)fn()},ms)};
+const ease=p=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+function tween(ms,step,done){const t0=performance.now(),t=token;const f=now=>{if(t!==token)return;const p=Math.min(1,(now-t0)/ms);step(ease(p),p);if(p<1)requestAnimationFrame(f);else if(done)done()};requestAnimationFrame(f)}
+
+/* ---------- progress (kept on this phone only) ---------- */
+let save={rescued:[]};
+try{const s=JSON.parse(localStorage.getItem('rainbow-rescue'));if(s&&Array.isArray(s.rescued))save=s}catch(e){}
+const persist=()=>{try{localStorage.setItem('rainbow-rescue',JSON.stringify(save))}catch(e){}};
+const has=id=>save.rescued.includes(id);
+
+/* ---------- sounds (made in the browser, no files) ---------- */
+let ac=null;
+function audio(){try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){ac=null}return ac}
+function tone(f,d,type,v,t0,f2){const a=audio();if(!a)return;const t=a.currentTime+(t0||0),o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v||.15,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)}
+function noise(d,f1,f2,v){const a=audio();if(!a)return;const t=a.currentTime,n=Math.floor(a.sampleRate*d),b=a.createBuffer(1,n,a.sampleRate),c=b.getChannelData(0);for(let i=0;i<n;i++)c[i]=Math.random()*2-1;const s=a.createBufferSource();s.buffer=b;const fl=a.createBiquadFilter();fl.type='bandpass';fl.Q.value=1.1;fl.frequency.setValueAtTime(f1,t);fl.frequency.exponentialRampToValueAtTime(f2,t+d*.8);const g=a.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+d*.25);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(fl);fl.connect(g);g.connect(a.destination);s.start(t);s.stop(t+d)}
+const SCALE=[523,587,659,698,784,880,988,1047];
+const SFX={
+  sparkle(){[1319,1568,2093,2637].forEach((f,i)=>tone(f,.3,'triangle',.07,i*.06))},
+  note(i){const f=SCALE[i%8];tone(f,.4,'triangle',.16);tone(f*2,.25,'sine',.05,.02)},
+  pop(){tone(520,.14,'sine',.14,0,900)},
+  zap(){tone(600,.35,'sawtooth',.04,0,1800);SFX.sparkle()},
+  whoosh(){noise(.55,300,2400,.22)},
+  flap(){noise(.4,500,1300,.12)},
+  boing(){tone(200,.3,'sine',.18,0,700)},
+  meow(){tone(700,.22,'triangle',.12,0,1100);tone(1000,.38,'triangle',.11,.2,560)},
+  chomp(){tone(240,.08,'square',.05);tone(170,.1,'square',.05,.09)},
+  fanfare(){[523,659,784].forEach((f,i)=>tone(f,.35,'triangle',.14,i*.14));tone(1047,.9,'triangle',.14,.44);tone(1319,.9,'sine',.07,.44)},
+  lullaby(){[784,659,523,659,587,523].forEach((f,i)=>tone(f,.7,'sine',.1,i*.5))},
+  purr(){const a=audio();if(!a)return;const t=a.currentTime,o=a.createOscillator(),lfo=a.createOscillator(),lg=a.createGain(),g=a.createGain(),env=a.createGain(),fl=a.createBiquadFilter();o.type='sawtooth';o.frequency.value=90;lfo.frequency.value=24;lg.gain.value=.5;g.gain.value=.5;fl.type='lowpass';fl.frequency.value=600;lfo.connect(lg);lg.connect(g.gain);o.connect(fl);fl.connect(g);g.connect(env);env.connect(a.destination);env.gain.setValueAtTime(.0001,t);env.gain.exponentialRampToValueAtTime(.3,t+.15);env.gain.exponentialRampToValueAtTime(.0001,t+1.2);o.start(t);lfo.start(t);o.stop(t+1.25);lfo.stop(t+1.25)}
+};
+
+/* ---------- read-aloud voice + caption ---------- */
+const synth=('speechSynthesis' in window)?window.speechSynthesis:null;
+let voice=null,lastLine='',capT=0;
+function pickVoice(){try{const vs=synth.getVoices(),pref=['Samantha','Karen','Moira','Tessa','Google US English','Aria','Jenny','Zira'];for(const p of pref){const v=vs.find(v=>v.name.includes(p)&&/^en/i.test(v.lang));if(v){voice=v;return}}voice=vs.find(v=>/^en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null}catch(e){}}
+if(synth){pickVoice();try{synth.addEventListener('voiceschanged',pickVoice)}catch(e){}}
+function caption(text){const c=$('#cap');c.textContent=text;c.classList.add('on');clearTimeout(capT);capT=setTimeout(()=>c.classList.remove('on'),2800+text.length*75)}
+function say(text){lastLine=text;caption(text);if(!synth)return;try{const u=new SpeechSynthesisUtterance(text);if(voice)u.voice=voice;u.lang=voice?voice.lang:'en-US';u.rate=.9;u.pitch=1.15;if(synth.speaking||synth.pending){synth.cancel();setTimeout(()=>synth.speak(u),90)}else synth.speak(u)}catch(e){}}
+const talking=()=>!!(synth&&synth.speaking);
+
+/* ---------- art ---------- */
+const RB=['#ff5a5f','#ff9f43','#ffd93d','#6bcb77','#4d96ff','#9b5de5'];
+const WING='M108 104C100 66 82 40 46 24C56 40 56 52 62 62C50 60 42 66 36 76C52 78 62 86 72 98C60 98 54 104 50 112C70 110 88 112 108 104Z';
+const HEART='M0 8C-12 0-9-9-3-7.5C-1.3-7-.4-5.6 0-4.6C.4-5.6 1.3-7 3-7.5C9-9 12 0 0 8Z';
+const STAR='<svg viewBox="0 0 40 40"><path d="M20 2l5.3 11.2 12.2 1.5-9 8.4 2.4 12.1L20 29.3 9.1 35.2l2.4-12.1-9-8.4 12.2-1.5z" fill="#ffd93d" stroke="#f5a623" stroke-width="2" stroke-linejoin="round"/><circle cx="15" cy="16" r="2.5" fill="#fff" opacity=".8"/></svg>';
+function rider(){
+  const tail=['M58 112C30 100 22 130 10 150','M58 116C34 110 30 140 20 160','M58 120C38 120 38 150 32 168','M58 124C44 130 46 158 46 172','M58 128C50 140 56 164 60 174','M60 130C58 148 68 166 76 172'];
+  const mane=['M186 40C172 42 166 58 160 72','M180 45C167 52 160 68 152 82','M175 52C162 62 154 78 146 90','M171 60C158 72 150 87 140 98','M167 68C155 82 146 95 134 104','M163 78C151 92 141 103 128 109'];
+  const st=(ds,w)=>ds.map((d,i)=>`<path d="${d}" stroke="${RB[i]}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`).join('');
+  return `<g class="r-bob">
+<g class="r-tail">${st(tail,9)}</g>
+<g transform="translate(12 -10)"><g class="r-wing r-wing2"><path d="${WING}" fill="url(#gWing2)"/></g></g>
+<path d="M88 142q-8 12 4 22M140 140q12 10 2 24" stroke="#ddd5ec" stroke-width="12" fill="none" stroke-linecap="round"/>
+<path d="M56 122C56 100 82 92 110 92C122 92 132 94 138 96C150 82 162 64 176 52L200 72C192 88 182 104 172 118C170 140 146 154 110 154C80 154 56 144 56 122Z" fill="url(#gBody)" stroke="#d6cdea" stroke-width="2" stroke-linejoin="round"/>
+<path d="M170 58C170 42 186 36 198 40C210 44 214 56 222 64C230 72 226 86 214 86C204 86 196 82 188 80C176 78 170 70 170 58Z" fill="#fff" stroke="#d6cdea" stroke-width="2"/>
+<path d="M179 46L183 25L193 41Z" fill="#fff" stroke="#d6cdea" stroke-width="2" stroke-linejoin="round"/><path d="M182 41L184 31L189 40Z" fill="#ffc6e0"/>
+${st(mane,8)}
+<path d="M196 42L216 6L206 46Z" fill="url(#gHorn)" stroke="#e0b23a" stroke-width="1.5" stroke-linejoin="round"/><path d="M199 36l8-2M202 28l7-2M205 20l6-2" stroke="#e0b23a" stroke-width="1.5" stroke-linecap="round"/>
+<ellipse cx="197" cy="61" rx="5" ry="6.5" fill="#3b2a4a"/><circle cx="199" cy="58.5" r="2" fill="#fff"/><path d="M192 55l-4-3M194 53l-2-4" stroke="#3b2a4a" stroke-width="1.6" stroke-linecap="round"/>
+<ellipse cx="206" cy="73" rx="5" ry="3" fill="#ffc0d9"/><circle cx="220" cy="73" r="1.7" fill="#c9bfdc"/><path d="M209 81q6 4 11 0" stroke="#c9bfdc" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M86 146q-12 10-4 24M158 142q16 6 12 22" stroke="#d6cdea" stroke-width="15" fill="none" stroke-linecap="round"/><path d="M86 146q-12 10-4 24M158 142q16 6 12 22" stroke="#fff" stroke-width="11" fill="none" stroke-linecap="round"/>
+<circle cx="82" cy="170" r="5" fill="#c7b6ea"/><circle cx="170" cy="164" r="5" fill="#c7b6ea"/>
+<g class="r-wing"><path d="${WING}" fill="url(#gWing)"/><path d="M62 62C76 70 90 84 100 100M72 98C84 100 96 102 104 104" stroke="#fff" stroke-opacity=".7" stroke-width="2" fill="none"/></g>
+<g class="r-girl">
+<circle cx="111" cy="50" r="15.5" fill="#f2cf6b"/>
+<path d="M101 90C92 104 88 118 90 128C104 132 126 132 140 126C138 114 132 100 127 90Z" fill="url(#gSkirt)"/>
+<path d="M103 92C102 82 104 72 110 68L120 68C125 72 127 82 126 92Z" fill="#c77dff"/>
+<g class="r-braid" fill="#f2cf6b" stroke="#d6a93e" stroke-width="1.2"><ellipse cx="100" cy="62" rx="5.6" ry="7" transform="rotate(14 100 62)"/><ellipse cx="98.5" cy="73" rx="5.3" ry="6.8" transform="rotate(-12 98.5 73)"/><ellipse cx="97" cy="84" rx="5" ry="6.6" transform="rotate(14 97 84)"/><ellipse cx="95.8" cy="95" rx="4.8" ry="6.4" transform="rotate(-12 95.8 95)"/><ellipse cx="94.8" cy="105.5" rx="4.5" ry="6" transform="rotate(14 94.8 105.5)"/><path d="M94.5 113l-5 9h10z"/></g>
+<path d="M94.5 112.5l-6.5-4.5v9zM94.5 112.5l6.5-4.5v9z" fill="#ff6fb0"/><circle cx="94.5" cy="112.5" r="2.2" fill="#ff6fb0"/>
+<path d="M122 75Q134 82 146 86" stroke="#f3c9a6" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="122" cy="74" r="6" fill="#ffc8e6"/>
+<circle cx="114" cy="53" r="14" fill="#f3c9a6"/>
+<path d="M100 53C99 38 112 33 122 36C128 38 130 44 129 50C122 44 110 44 100 53Z" fill="#f2cf6b"/><path d="M106 40C111 37 117 37 121 39" stroke="#fff3c4" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M103 40L105 29L110 35L114 25L118 35L123 29L125 40Z" fill="#ffd93d" stroke="#e0b23a" stroke-width="1" stroke-linejoin="round"/><circle cx="114" cy="34" r="2" fill="#ff5a5f"/><circle cx="107.5" cy="37" r="1.4" fill="#4d96ff"/><circle cx="120.5" cy="37" r="1.4" fill="#6bcb77"/>
+<circle cx="110" cy="54" r="1.9" fill="#3b2a4a"/><circle cx="119" cy="54" r="1.9" fill="#3b2a4a"/><circle cx="106.5" cy="59" r="2.6" fill="#ffb3c1" opacity=".8"/><circle cx="122.5" cy="59" r="2.6" fill="#ffb3c1" opacity=".8"/>
+<path d="M111 60q4 3.5 8 0" stroke="#c0675a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+</g></g>`;
+}
+function jag(state,id){
+  const ros=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#e3901f" stroke="#5b3216" stroke-width="2.4" stroke-dasharray="${(r*1.4).toFixed(1)} ${(r*.7).toFixed(1)}"/><circle cx="${x}" cy="${y}" r="${(r*.32).toFixed(1)}" fill="#5b3216"/>`;
+  return `<g class="jag ${state||''}"${id?` id="${id}"`:''}>
+<path d="M112 134C142 134 152 106 136 92" stroke="#f2a93b" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M140 100C142 96 140 93 136 92" stroke="#5b3216" stroke-width="12" fill="none" stroke-linecap="round"/>
+<ellipse cx="80" cy="114" rx="38" ry="36" fill="#f2a93b"/><ellipse cx="80" cy="124" rx="21" ry="25" fill="#fde7bd"/>
+${ros(52,104,7)}${ros(108,102,7)}${ros(54,128,6)}${ros(106,128,6)}
+<ellipse cx="63" cy="147" rx="14" ry="9" fill="#f6b54e"/><ellipse cx="97" cy="147" rx="14" ry="9" fill="#f6b54e"/><path d="M58 150v-5M64 151v-6M92 150v-5M98 151v-6" stroke="#c97f1c" stroke-width="2" stroke-linecap="round"/>
+<circle cx="51" cy="34" r="12" fill="#f2a93b"/><circle cx="51" cy="35" r="6" fill="#5b3216"/><circle cx="109" cy="34" r="12" fill="#f2a93b"/><circle cx="109" cy="35" r="6" fill="#5b3216"/>
+<circle cx="80" cy="64" r="35" fill="#f2a93b"/>
+${ros(80,38,5)}<circle cx="62" cy="42" r="3" fill="#5b3216"/><circle cx="98" cy="42" r="3" fill="#5b3216"/><circle cx="50" cy="64" r="3.2" fill="#5b3216"/><circle cx="110" cy="64" r="3.2" fill="#5b3216"/>
+<ellipse cx="80" cy="80" rx="19" ry="13" fill="#fff3dd"/><path d="M73 72Q80 68 87 72Q85 78 80 79Q75 78 73 72Z" fill="#6b3a1e"/>
+<path d="M61 80H49M61 85l-11 4M99 80h12M99 85l11 4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+<g class="j-eyes"><ellipse cx="66" cy="60" rx="6.5" ry="8" fill="#2c1a0e"/><ellipse cx="94" cy="60" rx="6.5" ry="8" fill="#2c1a0e"/><circle cx="68.5" cy="57" r="2.4" fill="#fff"/><circle cx="96.5" cy="57" r="2.4" fill="#fff"/></g>
+<path class="j-zz" d="M59 61q7 6 14 0M87 61q7 6 14 0" stroke="#2c1a0e" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+<g class="j-sad"><path d="M57 50L70 45M103 50L90 45" stroke="#5b3216" stroke-width="3" stroke-linecap="round"/><path d="M72 90Q80 84 88 90" stroke="#6b3a1e" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>
+<path class="j-tear" d="M61 70q-5 9 0 12q5-3 0-12Z" fill="#7fd0ff"/>
+<g class="j-happy"><path d="M72 84Q76 90 80 85Q84 90 88 84" stroke="#6b3a1e" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="55" cy="77" rx="6" ry="3.5" fill="#ff8fab" opacity=".6"/><ellipse cx="105" cy="77" rx="6" ry="3.5" fill="#ff8fab" opacity=".6"/></g>
+</g>`;
+}
+const jagFace=()=>`<circle cx="24" cy="24" r="13" fill="#f2a93b"/><circle cx="24" cy="25" r="6.5" fill="#5b3216"/><circle cx="76" cy="24" r="13" fill="#f2a93b"/><circle cx="76" cy="25" r="6.5" fill="#5b3216"/><circle cx="50" cy="54" r="38" fill="#f2a93b"/><circle cx="50" cy="27" r="4" fill="#5b3216"/><circle cx="25" cy="52" r="3.5" fill="#5b3216"/><circle cx="75" cy="52" r="3.5" fill="#5b3216"/><ellipse cx="50" cy="72" rx="20" ry="14" fill="#fff3dd"/><path d="M43 64Q50 60 57 64Q55 70 50 71Q45 70 43 64Z" fill="#6b3a1e"/><ellipse cx="36" cy="50" rx="6" ry="7.5" fill="#2c1a0e"/><ellipse cx="64" cy="50" rx="6" ry="7.5" fill="#2c1a0e"/><circle cx="38" cy="47" r="2.2" fill="#fff"/><circle cx="66" cy="47" r="2.2" fill="#fff"/><path d="M42 77Q46 82 50 78Q54 82 58 77" stroke="#6b3a1e" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+const cloudQ=()=>`<ellipse cx="52" cy="70" rx="34" ry="7" fill="#d9ccf2" opacity=".8"/><circle cx="34" cy="54" r="16" fill="#fff"/><circle cx="54" cy="44" r="20" fill="#fff"/><circle cx="72" cy="56" r="14" fill="#fff"/><rect x="22" y="52" width="62" height="16" rx="8" fill="#fff"/><text x="53" y="64" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="26" fill="#b28be8">?</text>`;
+function castleArt(){
+  let c=`<path d="M38 24V6M162 24V6M100 4V-14" stroke="#7a5a9a" stroke-width="2.5"/><path d="M38 6l16 6-16 6z" fill="#ff5a5f"/><path d="M162 6l16 6-16 6z" fill="#4d96ff"/><path d="M100-14l16 6-16 6z" fill="#ffd93d"/>
+<path d="M12 74L38 22L64 74Z" fill="#9b5de5"/><path d="M136 74L162 22L188 74Z" fill="#9b5de5"/>
+<rect x="20" y="72" width="36" height="112" rx="3" fill="#ffc2e2"/><rect x="144" y="72" width="36" height="112" rx="3" fill="#ffc2e2"/>
+<rect x="78" y="44" width="44" height="60" fill="#ffd9ee"/><path d="M70 46L100 2L130 46Z" fill="#c77dff"/><rect x="50" y="96" width="100" height="88" fill="#ffd9ee"/>`;
+  for(let x=50;x<150;x+=22)c+=`<rect x="${x}" y="86" width="12" height="12" fill="#ffd9ee"/>`;
+  c+=`<path d="M31 104a7 7 0 0 1 14 0v14h-14zM155 104a7 7 0 0 1 14 0v14h-14z" fill="#8ecae6"/><path d="M100 82C88 74 91 64 97 65.5C98.5 66 99.5 67 100 68C100.5 67 101.5 66 103 65.5C109 64 112 74 100 82Z" fill="#ff5a8a"/>`;
+  c+=RB.map((col,i)=>`<path d="M${66+i*3} 184a${34-i*3} ${34-i*3} 0 0 1 ${68-i*6} 0" stroke="${col}" stroke-width="3" fill="none"/>`).join('');
+  return c+`<path d="M84 184v-22a16 16 0 0 1 32 0v22z" fill="#b5838d"/>`;
+}
+const starPath=(x,y,r)=>{let p='';for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,rr=k%2?r*.45:r;p+=(k?'L':'M')+(x+Math.cos(a)*rr).toFixed(1)+' '+(y+Math.sin(a)*rr).toFixed(1)}return p+'Z'};
+
+/* ---------- scenes ---------- */
+const ANIMALS=[
+  {id:'jaguar',c:'#3f9a57',x:50,y:73},{id:'seal',c:'#eef7ff',x:18,y:30},{id:'wolf',c:'#4f8f5a',x:50,y:30},{id:'panda',c:'#9ad46f',x:82,y:30},
+  {id:'peacock',c:'#c39bf0',x:18,y:44.5},{id:'tiger',c:'#2f8a4a',x:50,y:44.5},{id:'giraffe',c:'#e9c46a',x:82,y:44.5},
+  {id:'cheetah',c:'#d7c36a',x:18,y:59},{id:'leopard',c:'#c9a27e',x:50,y:59},{id:'flamingo',c:'#ffb3cf',x:82,y:59}
+];
+let quietMap=false;
+function go(name){
+  token++;const t=token;F.run=false;
+  $('#yay').classList.remove('on');$('#confetti').innerHTML='';
+  $('#fade').classList.add('on');
+  setTimeout(()=>{if(t!==token)return;document.querySelectorAll('.scene').forEach(s=>s.classList.toggle('on',s.id===name));document.body.dataset.scene=cur=name;if(ENTER[name])ENTER[name]();$('#fade').classList.remove('on')},320);
+}
+
+/* map */
+const tree=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><rect x="-2.5" y="-10" width="5" height="12" rx="2" fill="#7b4a22"/><circle cx="0" cy="-17" r="10" fill="#2e7d32"/><circle cx="-6" cy="-12" r="7" fill="#43a047"/><circle cx="6" cy="-13" r="7" fill="#388e3c"/></g>`;
+function isleSVG(a,locked){
+  let s=`<ellipse cx="50" cy="60" rx="49" ry="15" fill="#fff" opacity=".35"/><ellipse cx="50" cy="56" rx="45" ry="16" fill="#f6dfa4"/><ellipse cx="50" cy="51" rx="40" ry="14" fill="${a.c}"/>`;
+  if(a.id==='jaguar'){
+    if(!has('jaguar'))s=`<ellipse class="ring" cx="50" cy="54" rx="52" ry="22"/>`+s;
+    s+=tree(24,50,1)+tree(77,48,1)+tree(50,40,1.25)+`<g transform="translate(37 23) scale(.26)">${jagFace()}</g>`;
+    s+=has('jaguar')?`<g transform="translate(82 12) scale(1.5)"><path d="${HEART}" fill="#ff5a8a" stroke="#fff" stroke-width="1.5"/></g>`:`<g transform="translate(82 10)"><circle r="11" fill="#fff" stroke="#ff5a5f" stroke-width="2.5"/><text y="6" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="17" fill="#ff5a5f">!</text></g>`;
+  }
+  if(locked)s+=`<g transform="translate(0 -15)">${cloudQ()}</g>`;
+  return `<svg viewBox="0 0 100 80">${s}</svg>`;
+}
+const castleIsle=()=>`<svg viewBox="0 0 100 100"><ellipse cx="50" cy="88" rx="49" ry="12" fill="#fff" opacity=".35"/><ellipse cx="50" cy="84" rx="45" ry="13" fill="#f6dfa4"/><ellipse cx="50" cy="80" rx="40" ry="11" fill="#9be38f"/><g transform="translate(15 13) scale(.35)">${castleArt()}</g></svg>`;
+function enterMap(){
+  const h=[`<button class="isle castle${has('jaguar')?' go':''}" data-id="castle" style="left:50%;top:15%" aria-label="Princess Rainbow's castle">${castleIsle()}</button>`];
+  for(const a of ANIMALS){const locked=a.id!=='jaguar';h.push(`<button class="isle${!locked&&!has('jaguar')?' go':''}" data-id="${a.id}" style="left:${a.x}%;top:${a.y}%" aria-label="${locked?'Mystery island':'Jungle island'}">${isleSVG(a,locked)}</button>`)}
+  $('#isles').innerHTML=h.join('');
+  if(quietMap){quietMap=false;return}
+  say(has('jaguar')?"The jaguar is safe at the castle! Tap the castle to visit, or tap the jungle to rescue again.":"The jaguar needs our help! Tap the jungle island.");
+}
+$('#isles').addEventListener('click',e=>{
+  const b=e.target.closest('.isle');if(!b)return;const id=b.dataset.id;
+  if(id==='castle'){SFX.pop();go('castle');return}
+  if(id==='jaguar'){SFX.sparkle();go('fly');return}
+  SFX.pop();b.classList.remove('wig');void b.offsetWidth;b.classList.add('wig');
+  say(has('jaguar')?"Someone is hiding in the clouds! We'll find out who very soon.":"Someone is hiding in the clouds! Let's help the jaguar first.");
+});
+
+/* fly */
+const F={run:false};
+function sparks(parent,x,y,n){for(let k=0;k<n;k++){const a=k/n*Math.PI*2,d=40+Math.random()*30,sp=document.createElement('span');sp.className='spark';sp.style.cssText=`left:${x}px;top:${y}px;background:${RB[k%6]};--dx:${(Math.cos(a)*d).toFixed(0)}px;--dy:${(Math.sin(a)*d).toFixed(0)}px`;parent.appendChild(sp);setTimeout(()=>sp.remove(),800)}}
+function enterFly(){
+  const sc=$('#fly');F.W=sc.clientWidth;F.H=sc.clientHeight;
+  F.rs=Math.min(F.W*.38,F.H*.26);F.rh=F.rs*200/240;F.ss=clamp(F.W*.13,46,72);
+  $('#flyField').innerHTML='';$('#flyField').style.setProperty('--ss',F.ss+'px');
+  $('#flyRider').style.width=F.rs+'px';
+  $('#tray').innerHTML=Array.from({length:8},()=>`<i>${STAR}</i>`).join('');
+  Object.assign(F,{run:true,stars:[],got:0,spawn:1.2,idle:0,t:0,x:F.W*.3,y:F.H*.5,tx:F.W*.3,ty:F.H*.5,last:performance.now()});
+  say("Let's fly to the jungle! Touch the screen, and Magical will follow your finger. Fly right onto the stars to catch eight!");
+  requestAnimationFrame(flyLoop);
+}
+function flyPointer(e){if(!F.run)return;const b=$('#fly').getBoundingClientRect();F.tx=clamp(e.clientX-b.left+F.rs*.1,F.rs*.45,F.W*.78);F.ty=clamp(e.clientY-b.top-F.rh*.35,F.H*.2,F.H*.84);F.idle=0}
+$('#fly').addEventListener('pointerdown',flyPointer);$('#fly').addEventListener('pointermove',flyPointer);
+function flyLoop(now){
+  if(!F.run)return;
+  const dt=Math.min(.05,(now-F.last)/1000);F.last=now;F.t+=dt;F.idle+=dt;
+  F.spawn-=dt;
+  if(F.spawn<=0&&F.got<8){const el=document.createElement('div');el.className='star';el.innerHTML=STAR;$('#flyField').appendChild(el);F.stars.push({el,x:F.W+F.ss,y:F.H*(.24+Math.random()*.52),p:Math.random()*6});F.spawn=1.05}
+  if(F.idle>10&&F.got<8){F.idle=0;say('Put your finger on the screen, and fly Magical right onto a star!')}
+  const py=F.y,k=Math.min(1,dt*6);F.x+=(F.tx-F.x)*k;F.y+=(F.ty-F.y)*k;
+  const tilt=clamp((F.y-py)/Math.max(dt,.001)*.04,-16,16);
+  $('#flyRider').style.transform=`translate(${F.x-F.rs/2}px,${F.y-F.rh/2}px) rotate(${tilt}deg)`;
+  const cx=F.x+F.rs*.1,cy=F.y,R=F.rs*.25+F.ss*.25;
+  for(const s of F.stars){
+    if(s.dead)continue;
+    s.x-=F.W*.22*dt;
+    const yy=s.y+Math.sin(F.t*2.2+s.p)*10,d=Math.hypot(cx-s.x,cy-yy);
+    if(d<R&&F.got<8){collect(s,yy);continue}
+    s.el.style.transform=`translate(${s.x-F.ss/2}px,${yy-F.ss/2}px) rotate(${(F.t*90+s.p*50).toFixed(1)}deg)`;
+    if(s.x<-F.ss){s.dead=true;s.el.remove()}
+  }
+  F.stars=F.stars.filter(s=>!s.dead);
+  requestAnimationFrame(flyLoop);
+}
+function collect(s,yy){
+  s.dead=true;s.el.remove();sparks($('#flyField'),s.x,yy,8);
+  const slot=$('#tray').children[F.got];if(slot)slot.classList.add('on');
+  SFX.note(F.got);
+  const w=['One','Two','Three','Four','Five','Six','Seven','Eight'][F.got];F.got++;
+  if(F.got>=8){SFX.fanfare();say('Eight stars! We made it to the jungle!');later(()=>go('tree'),2600)}
+  else if(!talking())say(w+'!');
+}
+
+/* tree */
+const TR={B:[1380,1110,840,570],side:['L','R','L','R'],i:0,magY:1530,cam:0,s:1,vh:800,phase:'',pets:0};
+const PRAISE=['Swoosh! Great job!',"Wow! Magical's horn is so strong!",'Amazing! Just one more branch!','You did it! All the branches are gone!'];
+function branchMarkup(i,y,side){
+  const L=side==='L',X=x=>L?x:460-x;
+  const d=`M${X(100)} ${y-16}C${X(200)} ${y-24} ${X(300)} ${y-14} ${X(390)} ${y-5}L${X(390)} ${y+4}C${X(300)} ${y+6} ${X(200)} ${y+10} ${X(100)} ${y+16}Z`;
+  const lv=[[170,-14],[230,-19],[290,-12],[345,-9],[388,-4],[255,7],[325,8]].map(([x,dy],k)=>`<ellipse cx="${X(x)}" cy="${y+dy}" rx="${16+(k%3)*4}" ry="${9+(k%2)*3}" transform="rotate(${L?-20+k*12:20-k*12} ${X(x)} ${y+dy})" fill="${['#43a047','#66bb6a','#2e7d32'][k%3]}"/>`).join('');
+  return `<g class="branch ${side}" id="br${i}"><path class="gl" d="${d}"/><path d="${d}" fill="#7b4a22" stroke="#5a3417" stroke-width="2"/>${lv}</g><rect data-hit="${i}" x="${L?100:70}" y="${y-45}" width="290" height="90" fill="transparent"/>`;
+}
+function treeMarkup(){
+  let seed=11;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+  let s=`<rect width="400" height="1800" fill="url(#gJungle)"/>`;
+  for(let k=0;k<60;k++){const x=rnd()*420-10,y=rnd()*1800,r=26+rnd()*44;s+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(0)}" fill="${rnd()<.5?'#2a8452':'#38975d'}" opacity=".5"/>`}
+  for(let k=0;k<7;k++){const x=130+k*34+rnd()*14,l=260+rnd()*520,y0=rnd()*1100;s+=`<path d="M${x.toFixed(0)} ${y0.toFixed(0)}q${(rnd()*24-12).toFixed(0)} ${(l/2).toFixed(0)} 0 ${l.toFixed(0)}" stroke="#2f7d3c" stroke-width="3" fill="none" opacity=".6"/>`}
+  s+=`<rect x="352" y="0" width="70" height="1800" fill="url(#gBark)"/><path d="M18 1800L34 150Q72 128 112 150L120 1800Z" fill="url(#gBark)"/>`;
+  for(let y=200;y<1700;y+=140)s+=`<path d="M52 ${y}q8 30 0 60M88 ${y+60}q-8 30 0 60M374 ${y+30}q8 30 0 60" stroke="#5a3417" stroke-width="3" fill="none" opacity=".5" stroke-linecap="round"/>`;
+  s+=`<path d="M0 1712Q100 1684 200 1708T400 1700V1800H0Z" fill="#3f8f3a"/><path d="M0 1740Q120 1716 240 1738T400 1734V1800H0Z" fill="#4fa548"/>`;
+  for(const x of [150,230,310])s+=`<path d="M${x} 1748q-14-30-30-36M${x} 1748q0-34 4-46M${x} 1748q14-28 30-34" stroke="#66bb6a" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+  s+=[[20,60,90],[110,20,80],[200,50,95],[300,10,85],[390,60,90],[60,150,70],[340,150,70],[180,130,55]].map(([x,y,r],k)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${['#2e7d32','#388e3c','#43a047'][k%3]}"/>`).join('');
+  s+=`<path d="M100 286C180 280 260 287 336 296L336 304C260 307 180 310 100 316Z" fill="#7b4a22" stroke="#5a3417" stroke-width="2"/><ellipse cx="320" cy="290" rx="18" ry="9" fill="#43a047" transform="rotate(-15 320 290)"/><ellipse cx="140" cy="280" rx="16" ry="8" fill="#66bb6a" transform="rotate(-25 140 280)"/>`;
+  s+=`<g id="tJagWrap" transform="translate(176 166) scale(.8)"><circle class="jglow" cx="80" cy="96" r="84" fill="url(#gGlowR)" pointer-events="none"/>${jag('','tJag')}</g>`;
+  TR.B.forEach((y,i)=>s+=branchMarkup(i,y,TR.side[i]));
+  return s+`<g id="tMag" transform="translate(160 1455) scale(.75)">${rider()}</g><g id="tFx"></g>`;
+}
+function treeLayout(){const sc=$('#tree'),W=sc.clientWidth,H=sc.clientHeight,ww=Math.min(W,H*.62),sv=$('#treeSvg');TR.s=ww/400;TR.vh=H/TR.s;sv.style.width=ww+'px';sv.style.height=1800*TR.s+'px';sv.style.left=(W-ww)/2+'px';setCam(TR.cam)}
+function setCam(c){TR.cam=clamp(c,0,Math.max(0,1800-TR.vh));$('#treeSvg').style.transform=`translateY(${-TR.cam*TR.s}px)`}
+const camFor=y=>y-TR.vh*.6;
+function setMag(y){TR.magY=y;$('#tMag').setAttribute('transform',`translate(160 ${y-75}) scale(.75)`)}
+function enterTree(){
+  $('#treeSvg').innerHTML=treeMarkup();
+  Object.assign(TR,{i:0,pets:0,miss:0,phase:'intro'});
+  treeLayout();setMag(1530);setCam(0);
+  say('Oh no! The jaguar is stuck way up in the tree!');later(SFX.meow,600);
+  later(()=>{const from=TR.cam,to=camFor(1530);tween(2200,p=>setCam(from+(to-from)*p),()=>{say("Branches are in the way. Tap the glowing branch, and Magical's horn will move it!");activate(0)})},3200);
+}
+function activate(i){$('#br'+i).classList.add('active');TR.phase='zap';later(()=>{if(TR.phase==='zap'&&TR.i===i)say('Tap the glowing branch to move it!')},9000)}
+function flyTo(y,done){const from=TR.magY;SFX.flap();tween(1300,p=>{const yy=from+(y-from)*p;setMag(yy);setCam(camFor(yy))},done)}
+function beam(x1,y1,x2,y2){
+  const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy),nx=-dy/len,ny=dx/len;
+  let s=`<g class="beam"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#fff" stroke-width="28" stroke-linecap="round" opacity=".55" stroke-dasharray="${len}" stroke-dashoffset="${len}"/>`;
+  RB.forEach((c,k)=>{const o=(k-2.5)*3.8;s+=`<line x1="${x1+nx*o}" y1="${y1+ny*o}" x2="${x2+nx*o}" y2="${y2+ny*o}" stroke="${c}" stroke-width="4.2" stroke-linecap="round" stroke-dasharray="${len}" stroke-dashoffset="${len}"/>`});
+  const fx=$('#tFx');fx.insertAdjacentHTML('beforeend',s+'</g>');const g=fx.lastElementChild;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>g.querySelectorAll('line').forEach(l=>l.style.strokeDashoffset=0)));
+  setTimeout(()=>g.style.opacity=0,700);setTimeout(()=>g.remove(),1150);
+}
+function svgSparks(x,y,n){let s='';for(let k=0;k<n;k++){const a=k/n*Math.PI*2,d=50+Math.random()*40;s+=`<path class="spk" d="${starPath(x,y,9)}" fill="${RB[k%6]}" style="--dx:${(Math.cos(a)*d).toFixed(0)}px;--dy:${(Math.sin(a)*d).toFixed(0)}px"/>`}const fx=$('#tFx');fx.insertAdjacentHTML('beforeend',`<g>${s}</g>`);const g=fx.lastElementChild;setTimeout(()=>g.remove(),900)}
+function svgHearts(x,y,n){let s='';for(let k=0;k<n;k++)s+=`<g transform="translate(${(x+(Math.random()*60-30)).toFixed(0)} ${(y+(Math.random()*30-15)).toFixed(0)}) scale(2)"><path class="fx-h" d="${HEART}" fill="#ff5a8a" style="animation-delay:${k*.12}s"/></g>`;const fx=$('#tFx');fx.insertAdjacentHTML('beforeend',`<g>${s}</g>`);const g=fx.lastElementChild;setTimeout(()=>g.remove(),1800)}
+function zap(){
+  TR.phase='busy';TR.miss=0;const i=TR.i,y=TR.B[i],br=$('#br'+i);br.classList.remove('active');
+  const hit=document.querySelector(`[data-hit="${i}"]`);if(hit)hit.remove();
+  beam(320.5,TR.magY-70.5,270,y);SFX.zap();
+  later(()=>{br.classList.add('gone');SFX.whoosh();svgSparks(270,y,10)},280);
+  later(()=>say(PRAISE[i]),700);
+  later(()=>{TR.i++;flyTo(TR.i<4?TR.B[TR.i]+150:420,()=>{if(TR.i<4)activate(TR.i);else{TR.phase='pet';$('#tJagWrap').classList.add('glowing');say('You found the jaguar! The jaguar is scared. Tap the jaguar to give gentle pets.')}})},1300);
+}
+function pet(){
+  TR.pets++;TR.miss=0;svgHearts(240,230,3);SFX.purr();const j=$('#tJag');
+  if(TR.pets===1){j.classList.add('calm');say('Aww. That feels nice.')}
+  else if(TR.pets===2){j.classList.add('happy');say('Look! The jaguar is smiling!')}
+  else{TR.phase='busy';$('#tJagWrap').classList.remove('glowing');say('The jaguar feels safe now. Hop on, little jaguar!');later(jumpOn,1800)}
+}
+function jumpOn(){
+  const w=$('#tJagWrap');SFX.boing();
+  tween(900,(p,raw)=>{const x=176,y=166+(355-166)*p-80*Math.sin(Math.PI*raw),k=.8+(.42-.8)*p;w.setAttribute('transform',`translate(${x} ${y.toFixed(1)}) scale(${k.toFixed(3)})`)},()=>{
+    w.remove();$('#tMag .r-girl').insertAdjacentHTML('beforebegin',`<g transform="translate(21 14) scale(.56)">${jag('happy')}</g>`);
+    SFX.sparkle();svgSparks(250,TR.magY-20,10);later(celebrate,900);
+  });
+}
+function miss(line){TR.miss++;tone(330,.16,'sine',.08,0,240);if(TR.miss%2===0)say(line)}
+$('#tree').addEventListener('pointerdown',e=>{
+  if(TR.phase==='zap'){const h=e.target.closest('[data-hit]');if(h&&+h.dataset.hit===TR.i)zap();else miss('Tap the glowing branch!')}
+  else if(TR.phase==='pet'){if(e.target.closest('#tJag'))pet();else miss('Tap the jaguar!')}
+});
+function celebrate(){
+  if(!has('jaguar')){save.rescued.push('jaguar');persist()}
+  $('#yay').classList.add('on');SFX.fanfare();
+  const cf=$('#confetti');let h='';for(let k=0;k<40;k++)h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;background:${RB[k%6]};animation-duration:${(2+Math.random()*2).toFixed(2)}s;animation-delay:${(Math.random()*.8).toFixed(2)}s"></i>`;cf.innerHTML=h;
+  say("Hooray! You rescued the jaguar! Let's take the jaguar home to the castle.");
+}
+$('#yayGo').addEventListener('click',()=>{SFX.sparkle();go('castle')});
+
+/* castle */
+const C={busy:false};
+function castleBg(){
+  let s=`<rect y="-200" width="400" height="900" fill="url(#gCSky)"/><g fill="none" stroke-width="9" opacity=".75">${RB.map((c,i)=>`<path d="M${30+i*9} 400A${170-i*9} ${170-i*9} 0 0 1 ${370-i*9} 400" stroke="${c}"/>`).join('')}</g>`;
+  s+=`<g fill="#fff" opacity=".9"><ellipse cx="70" cy="110" rx="40" ry="14"/><circle cx="60" cy="100" r="16"/><circle cx="82" cy="98" r="12"/><ellipse cx="330" cy="70" rx="36" ry="12"/><circle cx="322" cy="62" r="14"/><circle cx="342" cy="60" r="10"/></g>`;
+  s+=`<path d="M0 430Q100 380 200 420T400 410V700H0Z" fill="#9be38f"/><g transform="translate(70 172) scale(1.3)">${castleArt()}</g><path d="M0 470Q200 440 400 470V700H0Z" fill="#7fd67a"/>`;
+  let seed=5;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+  for(let k=0;k<26;k++){const x=rnd()*400,y=490+rnd()*200,c=['#ff8cc3','#ffd93d','#fff','#c77dff'][k%4];s+=`<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)})"><circle r="4" cx="-4" fill="${c}"/><circle r="4" cx="4" fill="${c}"/><circle r="4" cy="-4" fill="${c}"/><circle r="4" cy="4" fill="${c}"/><circle r="3" fill="#ffb703"/></g>`}
+  return s;
+}
+function renderFriends(){$('#friends').innerHTML=ANIMALS.map(a=>`<button data-f="${a.id}" aria-label="${has(a.id)?a.id:'Mystery friend'}"><svg viewBox="0 0 100 100">${has(a.id)?jagFace():cloudQ()}</svg></button>`).join('')}
+function enterCastle(){
+  if(!$('#castleBg').firstChild)$('#castleBg').innerHTML=castleBg();
+  renderFriends();C.busy=false;$('#cNight').classList.remove('on');
+  const got=has('jaguar');
+  $('#cJag').innerHTML=got?`<svg viewBox="0 0 160 160">${jag('happy')}</svg>`:'';
+  $('#cJag').className='';$('#cBowl').className='';$('#cBall').className='';
+  $('#cEmpty').hidden=got;$('#cActions').style.visibility=got?'visible':'hidden';
+  say(got?'Welcome home! The jaguar lives in the castle now. You can eat, pet, play, or nap.':"This is Princess Rainbow's castle. No animals live here yet. Let's go rescue the jaguar!");
+}
+function floaty(kind,n){const P=$('#cPet');for(let k=0;k<n;k++){const el=document.createElement('span');el.className='fl '+kind;el.style.left=(25+Math.random()*45)+'%';el.style.top=(10+Math.random()*20)+'%';el.style.animationDelay=k*.15+'s';el.innerHTML=kind==='heart'?`<svg viewBox="-12 -10 24 20"><path d="${HEART}" fill="#ff5a8a"/></svg>`:'Z';P.appendChild(el);setTimeout(()=>el.remove(),1500+k*150)}}
+function act(k){
+  if(C.busy||!has('jaguar'))return;C.busy=true;
+  const J=$('#cJag'),done=ms=>later(()=>{C.busy=false},ms);
+  const restart=(el,c)=>{el.classList.remove(c);void el.offsetWidth;el.classList.add(c)};
+  if(k==='pet'){SFX.purr();say('Purr! The jaguar loves you!');floaty('heart',5);restart(J,'wiggle');done(1300)}
+  if(k==='eat'){const B=$('#cBowl');B.classList.add('show','full');say('Yum, yum! The jaguar loves dinner!');later(()=>{J.classList.add('eat');[0,350,700].forEach(t=>later(SFX.chomp,t))},700);later(()=>{B.classList.remove('full');J.classList.remove('eat');SFX.sparkle()},1900);later(()=>B.classList.remove('show'),2900);done(3000)}
+  if(k==='play'){restart($('#cBall'),'roll');SFX.boing();say('Pounce! The jaguar loves to play!');later(()=>{restart(J,'pounce');SFX.boing()},750);done(1700)}
+  if(k==='nap'){const t=token,jg=J.querySelector('.jag');$('#cNight').classList.add('on');jg.classList.add('sleepy');SFX.lullaby();say('Shh. The jaguar is taking a nap. Sweet dreams!');
+    const z=setInterval(()=>{if(t!==token||!jg.classList.contains('sleepy')){clearInterval(z);return}floaty('zz',1)},700);
+    later(()=>{jg.classList.remove('sleepy');$('#cNight').classList.remove('on');SFX.sparkle();say('Good morning, jaguar!')},5200);done(5600)}
+}
+$('#cActions').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)act(b.dataset.act)});
+$('#cJag').addEventListener('click',()=>act('pet'));
+$('#cEmpty').addEventListener('click',()=>go('map'));
+$('#friends').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;if(has(b.dataset.f))act('pet');else{SFX.pop();say("Who will we rescue next? It's a surprise!")}});
+
+/* shared controls */
+const ENTER={map:enterMap,fly:enterFly,tree:enterTree,castle:enterCastle};
+document.getElementById('stage').addEventListener('pointerdown',()=>audio(),{passive:true});
+$('#play').addEventListener('click',()=>{
+  audio();SFX.sparkle();quietMap=true;
+  say(has('jaguar')?"Hi! I'm Princess Rainbow, and this is Magical, my alicorn. Where should we fly today?":"Hi! I'm Princess Rainbow, and this is Magical, my alicorn. The jaguar needs our help! Tap the jungle island.");
+  go('map');
+});
+$('#btnMap').addEventListener('click',()=>{SFX.pop();go('map')});
+$('#btnSay').addEventListener('click',()=>{if(lastLine)say(lastLine)});
+let holdT;const gr=$('#grown');
+gr.addEventListener('pointerdown',()=>{gr.classList.add('holding');holdT=setTimeout(()=>{save={rescued:[]};persist();gr.classList.remove('holding');gr.textContent='All reset!';setTimeout(()=>gr.textContent='Grown-ups: hold to reset',1800)},2000)});
+['pointerup','pointerleave','pointercancel'].forEach(ev=>gr.addEventListener(ev,()=>{clearTimeout(holdT);gr.classList.remove('holding')}));
+window.addEventListener('resize',()=>{if(cur==='tree')treeLayout();if(cur==='fly'){const sc=$('#fly');F.W=sc.clientWidth;F.H=sc.clientHeight}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&synth)synth.cancel()});
+
+const R=`<svg viewBox="0 0 240 200">${rider()}</svg>`;
+$('#heroRider').innerHTML=R;$('#mapRider').innerHTML=R;$('#flyRider').innerHTML=R;
+$('#yayPic').innerHTML=`<svg viewBox="0 0 160 160">${jag('happy')}</svg>`;
+$('#yayCastle').innerHTML=`<svg viewBox="0 -16 200 216">${castleArt()}</svg>`;
+}
+</script>
+</body>
+</html>
