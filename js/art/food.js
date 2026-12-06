@@ -1,0 +1,14 @@
+/* Castle food, drawn in an 80×50 box. Parts with class "food" fade away when eaten. */
+const plate = '<ellipse cx="40" cy="42" rx="36" ry="7" fill="#fff" stroke="#d9c8f0" stroke-width="2"/>';
+const shrimp = (x, y, r) => `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-9 4a10 10 0 1 1 14 -10" stroke="#ff8a7a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M5-6l6-3M5-6l7 1" stroke="#ff6f5f" stroke-width="2" stroke-linecap="round"/><path d="M-7 1l3-3M-2-4l3-2" stroke="#ffc1b5" stroke-width="1.5"/></g>`;
+const stalk = (x, h, r) => `<g transform="rotate(${r} ${x} 46)"><rect x="${x - 3.5}" y="${46 - h}" width="7" height="${h}" rx="3" fill="#6cc04a"/>${[.33, .66].map(f => `<rect x="${x - 4.5}" y="${46 - h * f}" width="9" height="3" rx="1.5" fill="#4a9a33"/>`).join('')}<path d="M${x} ${48 - h}q12-8 20-4q-10 7-20 4z" fill="#8fdc6a"/></g>`;
+const leaf = (x, y, r, c) => `<path d="M0 0q10-10 22 0q-12 9-22 0z" fill="${c}" transform="translate(${x} ${y}) rotate(${r})"/>`;
+export const FOOD = {
+  bowl: `<path class="food" d="M14 24Q40 2 66 24Z" fill="#c0703a"/><circle class="food" cx="32" cy="16" r="5" fill="#d98a4e"/><circle class="food" cx="48" cy="14" r="5" fill="#d98a4e"/><path d="M6 22h68l-8 24H14z" fill="#4d96ff"/><rect x="4" y="18" width="72" height="9" rx="4.5" fill="#86c0ff"/><path d="M34 32c-3-2-2-5 1-4.5.6.2 1 .6 1.2 1 .2-.4.6-.8 1.2-1 3-.5 4 2.5 1 4.5l-2.2 1.5z" fill="#fff"/>`,
+  shrimp: `${plate}<g class="food">${shrimp(24, 32, -10)}${shrimp(42, 28, 20)}${shrimp(58, 34, -30)}</g>`,
+  bamboo: `<g class="food">${stalk(26, 40, -14)}${stalk(40, 46, 0)}${stalk(54, 38, 14)}</g><path d="M22 34h36" stroke="#ff6fb0" stroke-width="5" stroke-linecap="round"/>`,
+  leaves: `<path d="M8 40Q40 30 74 14" stroke="#7b4a22" stroke-width="4" fill="none" stroke-linecap="round"/><g class="food">${leaf(16, 36, -40, '#6bcb77')}${leaf(28, 34, 20, '#4fae5f')}${leaf(40, 28, -50, '#7fd67a')}${leaf(50, 26, 15, '#5cbf6a')}${leaf(60, 20, -40, '#6bcb77')}${leaf(66, 16, 25, '#4fae5f')}</g>`,
+  berries: `<path d="M10 26h60l-6 20H16z" fill="#d89a5a"/><path d="M14 32h52M16 39h48" stroke="#b97a3e" stroke-width="2"/><path d="M10 26q30-26 60 0" stroke="#b97a3e" stroke-width="3" fill="none"/><g class="food"><circle cx="26" cy="22" r="6" fill="#9b5de5"/><circle cx="38" cy="19" r="6" fill="#ff5a5f"/><circle cx="50" cy="22" r="6" fill="#4d6dff"/><circle cx="32" cy="25" r="5" fill="#ff5a8a"/><circle cx="45" cy="25" r="5" fill="#9b5de5"/><circle cx="36" cy="16" r="1.6" fill="#fff" opacity=".7"/></g>`,
+  fish: `${plate}<g class="food"><path d="M16 32q20-16 40 0q-20 14-40 0z" fill="#7fb9e8"/><path d="M54 32l14-9v18z" fill="#5f9fd6"/><circle cx="24" cy="30" r="2.4" fill="#2c3a4a"/><path d="M34 26q4 6 0 12M42 26q4 6 0 12" stroke="#a9d3f5" stroke-width="2" fill="none"/></g>`,
+};
+export const foodSVG = k => `<svg viewBox="0 0 80 50">${FOOD[k]}</svg>`;

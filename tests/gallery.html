@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<!-- Dev-only art gallery: every baby in every state. Open /tests/gallery.html?only=panda,wolf -->
+<html lang="en"><head><meta charset="utf-8"><title>Baby gallery</title>
+<style>
+body{margin:0;padding:10px;font:14px system-ui;background:#f4eefc;color:#3b2a4a}
+.row{display:flex;gap:8px;align-items:flex-end;margin:0 0 12px;flex-wrap:wrap}
+.row h3{width:100%;margin:4px 0}
+figure{margin:0;text-align:center;font-size:11px}
+figure svg{display:block;background:#fff;border-radius:8px;overflow:visible}
+.baby .b-happy,.baby .b-zz{display:none}.baby.happy .b-happy{display:inline}.baby.happy .b-sad,.baby.happy .b-tear,.baby.calm .b-tear{display:none}.baby.sleepy .b-eyes{display:none}.baby.sleepy .b-zz{display:inline}
+</style></head><body>
+<div id="defs"></div><div id="out"></div>
+<script type="module">
+import { ART } from '../js/art/animals/index.js';
+import { rider } from '../js/art/rider.js';
+const html = await (await fetch('../index.html')).text();
+const d = new DOMParser().parseFromString(html, 'text/html').querySelector('svg defs');
+document.getElementById('defs').innerHTML = `<svg width="0" height="0" style="position:absolute">${d ? d.outerHTML : ''}</svg>`;
+const only = new URLSearchParams(location.search).get('only');
+const ids = only ? only.split(',') : Object.keys(ART);
+const fig = (svg, label) => `<figure>${svg}<figcaption>${label}</figcaption></figure>`;
+let h = '';
+for (const id of ids) {
+  const A = ART[id];
+  h += `<div class="row"><h3>${id}</h3>`;
+  for (const st of ['', 'calm', 'happy', 'sleepy', 'happy sleepy'])
+    h += fig(`<svg width="160" height="160" viewBox="0 0 160 160">${A.body(st)}</svg>`, st || 'sad');
+  h += fig(`<svg width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#fff6e8"/>${A.face()}</svg>`, 'face');
+  h += fig(`<svg width="34" height="34" viewBox="0 0 100 100">${A.face()}</svg>`, 'face small');
+  h += fig(`<svg width="240" height="200" viewBox="0 0 240 200">${rider(A.body('happy'))}</svg>`, 'riding');
+  if (id === 'cheetah') for (const b of ['stars', 'hearts', 'rainbow']) h += fig(`<svg width="160" height="160" viewBox="0 0 160 160">${A.body('happy', '', { bandage: b })}${A.paw ? `<circle cx="${A.paw.x}" cy="${A.paw.y}" r="3" fill="red"/>` : ''}</svg>`, b);
+  if (id === 'peacock') for (const t of ['gray', 'none']) h += fig(`<svg width="160" height="160" viewBox="0 0 160 160">${A.body('', '', { tail: t })}</svg>`, 'tail ' + t);
+  if (id === 'seal' && A.nose) h += fig(`<svg width="160" height="160" viewBox="0 0 160 160">${A.body('happy')}<circle cx="${A.nose.x}" cy="${A.nose.y - 14}" r="14" fill="#ffd93d" opacity=".8"/></svg>`, 'ball on nose');
+  h += `</div>`;
+}
+document.getElementById('out').innerHTML = h;
+document.body.dataset.ready = '1';
+</script></body></html>
