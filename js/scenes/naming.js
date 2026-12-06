@@ -36,7 +36,7 @@ $('#abc').addEventListener('click', e => {
   const v = input.value;
   setValue(v + (v && !v.endsWith(' ') ? k.toLowerCase() : k));
   SFX.pop();
-  if (k !== ' ') say(`${k}! ${LETTER_SOUNDS[k]}.`);
+  if (k !== ' ') say('letter', { letter: k, sound: LETTER_SOUNDS[k] });
 });
 $('#nBack').addEventListener('click', () => { setValue(input.value.slice(0, -1)); SFX.boop(); });
 

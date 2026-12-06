@@ -3,9 +3,9 @@
 import { $, G, go, later, loop, say, talking, SFX, save, clamp } from '../core.js';
 import { byId } from '../levels.js';
 import { STAR } from '../art/common.js';
+import { NUMW } from '../voice.js';
 import { sparks } from '../helpers/fx.js';
 
-const NUMW = ['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
 const F = { run: false };
 const BUMP = '<svg viewBox="0 0 120 70"><g fill="#9aa3b5"><circle cx="34" cy="40" r="22"/><circle cx="62" cy="30" r="28"/><circle cx="90" cy="42" r="20"/><rect x="18" y="40" width="88" height="24" rx="12"/></g><g fill="#b9c0cf"><circle cx="56" cy="24" r="14"/><circle cx="32" cy="36" r="10"/></g><circle cx="48" cy="44" r="3.4" fill="#5a6274"/><circle cx="72" cy="44" r="3.4" fill="#5a6274"/><path d="M54 52q6 5 12 0" stroke="#5a6274" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>';
 

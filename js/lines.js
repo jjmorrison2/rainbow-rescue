@@ -1,5 +1,6 @@
-/* Every spoken line. Slots: {name} = the baby's name (or "Baby Jaguar"), {Baby}/{baby} = the name or
-   "The/the baby jaguar", {animal}, {place}, {n}, {color}, {wrong}, {num}, {food}.
+/* Every spoken line (voice clips for them live in /audio; tools/make-voice.mjs makes them).
+   Slots: {name} = the baby's name (or "Baby Jaguar"), {Baby}/{baby} = the name or "The/the baby jaguar",
+   {animal}, {place}, {n}, {color}, {wrong}, {num}, {food}, {letter}, {sound}.
    Rule: 12 words or fewer, one instruction per line, warm and simple, never negative. */
 export const LINES = {
   /* title + map */
@@ -34,6 +35,7 @@ export const LINES = {
   name_ask: 'What should we name the baby {animal}?',
   name_need: 'The baby {animal} needs a name!',
   name_keys: 'Tap the letters to spell a name.',
+  letter: '{letter}! {sound}.',                    // an ABC key: "B! buh, like ball."
   name_hi: 'Hi, {name}! Welcome to the castle!',
   name_skip: 'Hi, {name}! Welcome to the castle!',
 
@@ -155,10 +157,6 @@ export const LINES = {
   wolf_done: 'The stars light the way!',
   wolf_howl: 'Awoo! {Baby} says hello!',
 };
-
-/* Keys that have a recorded or pre-generated file in /audio/<key>.mp3 (SPEC §11).
-   Add a key here after dropping its file into /audio. Lines that use a typed name always use the voice. */
-export const RECORDED = [];
 
 /* The big ABC keyboard on the naming screen says each letter's sound and a word. */
 export const LETTER_SOUNDS = {

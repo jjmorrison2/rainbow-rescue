@@ -1,7 +1,8 @@
 /* Core: scene token + timers, save data, sounds, and the read-aloud voice.
    Every timer and animation goes through later()/every()/tween()/loop(): they stop when the scene changes. */
-import { LINES, RECORDED } from './lines.js';
+import { LINES } from './lines.js';
 import { LEVELS, byId } from './levels.js';
+import { babyWords, fill, clipId, defaultName as defaultNameOf } from './voice.js';
 
 export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -104,13 +105,9 @@ export function markRescued(id) {
   persist();
   return true;
 }
-const cap1 = s => s.charAt(0).toUpperCase() + s.slice(1);
-export const defaultName = id => 'Baby ' + cap1(byId[id].animal);
+export const defaultName = id => defaultNameOf(byId[id]);
 /* Words for narration slots: {name} {Baby} {baby} {animal} {Animal}. A named baby is called by its name. */
-export function babyVars(id, extra = {}) {
-  const a = byId[id].animal, n = save.names[id];
-  return { animal: a, Animal: cap1(a), name: n || defaultName(id), Baby: n || 'The baby ' + a, baby: n || 'the baby ' + a, _named: !!n, ...extra };
-}
+export const babyVars = (id, extra = {}) => ({ ...babyWords(byId[id], save.names[id]), ...extra });
 
 /* ---------- sounds (made in the browser, no files) ---------- */
 let ac = null;
@@ -223,13 +220,10 @@ export function caption(text) {
   clearTimeout(capT); capT = setTimeout(() => c.classList.remove('on'), 2800 + text.length * 75);
 }
 const NAME_SLOT = /\{(name|Baby|baby)\}/;
-export function line(key, vars = {}) {
-  const t = LINES[key] != null ? LINES[key] : key;
-  return t.replace(/\{(\w+)\}/g, (m, k) => vars[k] != null ? vars[k] : m);
-}
+export const line = fill;
 function stopSpeech() {
   gen++; Q = []; playing = null;
-  if (player) { try { player.pause(); } catch (e) { /* ignore */ } player = null; }
+  if (player) { try { player.onended = null; player.stop(); } catch (e) { /* ignore */ } player = null; }
   if (synth && (synth.speaking || synth.pending)) { try { synth.cancel(); } catch (e) { /* ignore */ } cancelledAt = performance.now(); }
 }
 function tts(text, done) {
@@ -244,28 +238,70 @@ function tts(text, done) {
   } catch (e) { /* no voice: the caption still shows */ }
   setTimeout(fin, 1800 + text.split(' ').length * 520);   // safety net when onend never fires
 }
-function playFile(url, text, done) {
-  try {
-    const a = new Audio(url); player = a;
-    let fired = false; const fin = () => { if (!fired) { fired = true; done(); } };
-    a.onended = fin; a.onerror = () => { if (!fired) { fired = true; tts(text, done); } };
-    const p = a.play(); if (p && p.catch) p.catch(() => a.onerror());
-  } catch (e) { tts(text, done); }
+
+/* ---------- pre-made voice clips ----------
+   tools/make-voice.mjs writes audio/<key>-<fingerprint>.mp3 and audio/manifest.json. A clip plays only when its
+   words are exactly the words in the caption; anything else (a typed name, a changed line) uses the phone's
+   voice. Clips play through Web Audio, which the Play tap unlocks; if a clip can't load or start, the phone's
+   voice says the line instead, so the game never goes quiet. */
+const AUDIO_DIR = (G.debug && (location.search.match(/[?&]audio=([\w\-/]+)/) || [])[1]) || 'audio';
+let CLIPS = new Set(), clipsV = '';
+const BUFS = new Map();               // url -> Promise<AudioBuffer>, the most recent 60
+export const voiceReady = fetch(`${AUDIO_DIR}/manifest.json`, { cache: 'no-cache' })
+  .then(r => r.ok ? r.json() : null)
+  .then(m => { if (m && Array.isArray(m.clips)) { CLIPS = new Set(m.clips); clipsV = encodeURIComponent(m.v || ''); } })
+  .catch(() => { /* no clips: the phone's voice reads every line */ });
+const clipUrl = id => `${AUDIO_DIR}/${id}.mp3${clipsV ? '?v=' + clipsV : ''}`;
+function clipBuffer(url) {
+  let p = BUFS.get(url);
+  if (!p) {
+    const a = audio(); if (!a) return Promise.reject(new Error('no Web Audio'));
+    p = fetch(url).then(r => { if (!r.ok) throw new Error('clip ' + r.status); return r.arrayBuffer(); })
+      .then(b => new Promise((ok, no) => {                                    // the callback form works on old Safari too;
+        const r = a.decodeAudioData(b, ok, no); if (r && r.catch) r.catch(no);  // newer browsers also return a promise
+      }));
+    p.catch(() => BUFS.delete(url));
+    BUFS.set(url, p);
+    if (BUFS.size > 60) BUFS.delete(BUFS.keys().next().value);
+  }
+  return p;
+}
+function playClip(url, ln, done) {
+  const my = gen, a = audio(), t0 = performance.now();
+  let settled = false;
+  const fallBack = () => { if (settled || my !== gen) return; settled = true; ln.via += '>tts'; tts(ln.text, done); };
+  if (!a) { fallBack(); return; }
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* iPhone: play even on silent */ }
+  clipBuffer(url).then(buf => {
+    if (settled || my !== gen) return;
+    if (performance.now() - t0 > 2500) { fallBack(); return; }                // too slow to load: don't lag the caption
+    const s = a.createBufferSource(), startedAt = a.currentTime;
+    s.buffer = buf; s.connect(a.destination);
+    const fin = () => { if (player === s) player = null; if (!settled && my === gen) { settled = true; done(); } };
+    s.onended = fin; player = s; s.start();
+    setTimeout(() => {                                                       // sound never started (audio suspended)
+      if (!settled && my === gen && a.currentTime === startedAt) { s.onended = null; try { s.stop(); } catch (e) { /* ignore */ } player = null; fallBack(); }
+    }, 500);
+    setTimeout(fin, buf.duration * 1000 + 1500);                             // safety net when onended never fires
+  }, fallBack);
 }
 function next() {
   const ln = Q.shift(); if (!ln) { playing = null; return; }
   playing = ln; caption(ln.text);
   const my = gen, done = () => { if (my === gen) { playing = null; next(); } };
-  const canRecord = !(ln.named && ln.vars._named);
-  if (canRecord && RECORDINGS.has(ln.key)) playFile(RECORDINGS.get(ln.key), ln.text, done);
-  else if (canRecord && RECORDED.includes(ln.key)) playFile(`audio/${ln.key}.mp3`, ln.text, done);
+  const family = !(ln.named && ln.vars._named) && RECORDINGS.get(ln.key);     // family recordings are per line, so not for typed names
+  ln.via = family ? 'family' : CLIPS.has(ln.id) ? 'clip' : 'tts';
+  if (G.debug) (window.__voiceLog = window.__voiceLog || []).push(ln);
+  if (family) playClip(family, ln, done);
+  else if (ln.via === 'clip') playClip(clipUrl(ln.id), ln, done);
   else tts(ln.text, done);
 }
 /* say('key', vars) speaks one line. say(['k1', ['k2', vars2]], vars) speaks several in order.
    {queue:true} adds to what is already being said instead of interrupting it. */
 export function say(key, vars = {}, { queue = false } = {}) {
   const items = (Array.isArray(key) ? key : [key]).map(k => Array.isArray(k) ? { key: k[0], vars: k[1] || vars } : { key: k, vars });
-  const lines = items.map(it => ({ key: it.key, vars: it.vars, text: line(it.key, it.vars), named: NAME_SLOT.test(LINES[it.key] || '') }));
+  const lines = items.map(it => { const text = fill(it.key, it.vars); return { key: it.key, vars: it.vars, text, id: clipId(it.key, text), named: NAME_SLOT.test(LINES[it.key] || '') }; });
+  for (const l of lines) if (CLIPS.has(l.id)) clipBuffer(clipUrl(l.id)).catch(() => { /* falls back when played */ });   // start loading now
   if (queue && (playing || Q.length)) { lastGroup = lastGroup.concat(lines); Q.push(...lines); return; }
   lastGroup = lines;
   stopSpeech(); Q = lines.slice(); next();

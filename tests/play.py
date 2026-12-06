@@ -11,7 +11,7 @@ each target is really tappable at that spot), makes one deliberate miss per leve
 and checks the celebration, naming, castle, party, replay, migration, grown-up and reduced-motion paths.
 """
 import re
-import argparse, os, socket, subprocess, sys, time
+import argparse, math, os, shutil, socket, struct, subprocess, sys, time, wave
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -285,6 +285,57 @@ def easier_check(browser):
     ok(js(pg, "document.getElementById('yay').classList.contains('on')"), 'flamingo level finished by tapping empty space')
     pg.close()
 
+# ---------------------------------------------------------------- voice clips
+def voice_coverage_check(pg):
+    print('voice clips: every line spoken with default words is in the clip list')
+    r = js(pg, """async () => {
+      const { voiceList } = await import('./js/voice-list.js');
+      const ids = new Set(voiceList().map(c => c.id)), log = window.__voiceLog || [];
+      const plain = log.filter(l => !(l.named && l.vars && l.vars._custom));
+      const missing = [...new Set(plain.filter(l => !ids.has(l.id)).map(l => l.key + ': ' + l.text))];
+      return { spoken: log.length, keys: new Set(log.map(l => l.key)).size, typed: log.length - plain.length, missing };
+    }""")
+    print(f"  ({r['spoken']} lines spoken, {r['keys']} different lines, {r['typed']} with a typed name)")
+    ok(r['spoken'] > 100 and r['typed'] > 0, 'the playthrough spoke plenty of lines, some with typed names')
+    ok(not r['missing'], 'no spoken line is missing from the clip list' + ('' if not r['missing'] else ': ' + '; '.join(r['missing'][:8])))
+
+def beep_wav(path, secs=.25):
+    with wave.open(path, 'wb') as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(22050)
+        w.writeframes(b''.join(struct.pack('<h', int(6000 * math.sin(2 * math.pi * 440 * i / 22050))) for i in range(int(22050 * secs))))
+
+def voice_clip_check(browser):
+    print('voice clips: a clip plays, a broken clip falls back to the phone voice')
+    fix = os.path.join(ROOT, 'tests', '_voicefix')
+    shutil.rmtree(fix, ignore_errors=True); os.makedirs(fix)
+    pg = new_page(browser)
+    try:
+        pg.goto(URL); pg.evaluate('localStorage.clear()')
+        ids = js(pg, """async () => {
+          const v = await import('./js/voice.js'), { LEVELS } = await import('./js/levels.js');
+          const j = v.babyWords(LEVELS[0], '');
+          return { hi: v.clipId('hi', v.fill('hi')), next: v.clipId('map_next', v.fill('map_next', j)) };
+        }""")
+        beep_wav(os.path.join(fix, ids['hi'] + '.mp3'))
+        with open(os.path.join(fix, ids['next'] + '.mp3'), 'wb') as f:
+            f.write(b'this is not audio' * 40)
+        with open(os.path.join(fix, 'manifest.json'), 'w') as f:
+            f.write('{"v": "t1", "voice": "test", "clips": ["%s", "%s"]}' % (ids['hi'], ids['next']))
+        pg.goto(URL + '&audio=tests/_voicefix'); pg.wait_for_timeout(400)
+        pg.click('#play', force=True); wait_scene(pg, 'map')
+        wait_for(pg, "(window.__voiceLog || []).some(l => l.key === 'map_next' && l.via.includes('>'))", 10, 'map_next fallback')
+        log = js(pg, "window.__voiceLog.map(l => [l.key, l.via])")
+        ok(['hi', 'clip'] in log, 'the hello line plays its clip')
+        ok(['map_next', 'clip>tts'] in log, 'a clip that will not decode falls back to the phone voice')
+        pg.click('#btnSay'); pg.wait_for_timeout(300)
+        ok(js(pg, "window.__voiceLog.filter(l => l.key === 'hi').map(l => l.via).join()") == 'clip,clip', 'the say-again button plays the clip again')
+        js(pg, "__game.setLevel(2); __game.save.names.jaguar = 'Snow'; __game.go('castle', {sel: 'jaguar'})"); wait_scene(pg, 'castle'); pg.wait_for_timeout(400)
+        typed = js(pg, "window.__voiceLog.filter(l => l.text.includes('Snow')).map(l => l.via)")
+        ok(typed and all(v == 'tts' for v in typed), 'lines with a typed name use the phone voice')
+    finally:
+        pg.close()
+        shutil.rmtree(fix, ignore_errors=True)
+
 def run():
     srv = subprocess.Popen([sys.executable, '-m', 'http.server', str(PORT)], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     time.sleep(.7)
@@ -299,7 +350,9 @@ def run():
                 party_checks(pg)
             castle_checks(pg, levels)
             replay_check(pg)
+            voice_coverage_check(pg)
             pg.close()
+            voice_clip_check(browser)
             migration_check(browser)
             grownup_check(browser)
             easier_check(browser)
