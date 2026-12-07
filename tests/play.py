@@ -332,6 +332,44 @@ def voice_clip_check(browser):
         js(pg, "__game.setLevel(2); __game.save.names.jaguar = 'Snow'; __game.go('castle', {sel: 'jaguar'})"); wait_scene(pg, 'castle'); pg.wait_for_timeout(400)
         typed = js(pg, "window.__voiceLog.filter(l => l.text.includes('Snow')).map(l => l.via)")
         ok(typed and all(v == 'tts' for v in typed), 'lines with a typed name use the phone voice')
+        js(pg, """async () => {                    // the page goes into the background, then a timer says a line
+          const c = await import('./js/core.js');
+          window.__hid = true; Object.defineProperty(document, 'hidden', { configurable: true, get: () => window.__hid });
+          document.dispatchEvent(new Event('visibilitychange'));
+          window.__voiceLog.length = 0; c.say('hi'); }""")
+        pg.wait_for_timeout(700)
+        ok(js(pg, "window.__voiceLog.length") == 0, 'a hidden page stays quiet: the line waits')
+        js(pg, "window.__hid = false; document.dispatchEvent(new Event('visibilitychange'))")
+        wait_for(pg, "window.__voiceLog.some(l => l.key === 'hi')", 4, 'the waiting line')
+        ok(js(pg, "window.__voiceLog.map(l => l.key + ':' + l.via).join()") == 'hi:clip', 'the waiting line plays its clip when the page comes back')
+        pg.close()
+
+        print('voice clips: a stalled download, the iPhone speech unlock, and the test-only folder switch')
+        pg = new_page(browser)
+        pg.add_init_script("""if (window.speechSynthesis) {      // note whether each speak() runs during a click handler
+          let inClick = false; document.addEventListener('click', () => { inClick = true; setTimeout(() => { inClick = false; }, 0); }, true);
+          const sp = speechSynthesis.speak.bind(speechSynthesis);
+          window.__speakInTap = []; speechSynthesis.speak = u => { __speakInTap.push(inClick); return sp(u); }; }""")
+        held = []
+        pg.route('**/' + ids['hi'] + '.mp3*', lambda r: held.append(r))         # this download never answers (until the end)
+        pg.goto(URL + '&audio=tests/_voicefix'); pg.evaluate('localStorage.clear()'); pg.reload(); pg.wait_for_timeout(400)
+        t0 = time.time()
+        pg.click('#play', force=True)
+        wait_for(pg, "(window.__voiceLog || []).some(l => l.key === 'map_next')", 6, 'the line after a stalled clip')
+        ok(time.time() - t0 < 5 and js(pg, "window.__voiceLog.find(l => l.key === 'hi').via") == 'clip>tts',
+           'a clip that never downloads falls back after 2.5 s and the next line still plays')
+        if js(pg, "!!window.speechSynthesis"):
+            ok(js(pg, "window.__speakInTap[0] === true"), 'the Play tap speaks once inside the tap, so iPhone allows the phone voice later')
+        for r in held:                                                   # answer it now, so no route is left hanging
+            try: r.continue_()
+            except Exception: pass
+        pg.unroute_all(behavior='ignoreErrors')
+        pg.close()
+        pg = new_page(browser)
+        seen = []
+        pg.on('request', lambda r: seen.append(r.url) if 'manifest.json' in r.url else None)
+        pg.goto(URL + '&audio=//127.0.0.1:%d/tests/_voicefix' % PORT); pg.wait_for_timeout(500)
+        ok(seen and all(u.startswith('http://localhost:%d/audio/' % PORT) for u in seen), 'the test-only audio folder switch never loads from another site')
     finally:
         pg.close()
         shutil.rmtree(fix, ignore_errors=True)

@@ -112,9 +112,18 @@ export const babyVars = (id, extra = {}) => ({ ...babyWords(byId[id], save.names
 /* ---------- sounds (made in the browser, no files) ---------- */
 let ac = null;
 export function audio() {
-  try { if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch (e) { ac = null; }
+  if (document.hidden) return null;                    // a locked phone or a background tab stays quiet
+  try {
+    if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === 'suspended') {
+      const r = ac.resume();
+      if (r && r.then) r.then(() => { if (document.hidden) suspendAudio(); }, () => { /* ignore */ });   // hidden while resuming
+    }
+  } catch (e) { ac = null; }
   return ac;
 }
+/* When the page is hidden. The next tap (or sound) resumes it. On iPhone this also stops the game showing as "Now Playing". */
+export function suspendAudio() { try { if (ac && ac.state !== 'closed') ac.suspend(); } catch (e) { /* ignore */ } }
 export function tone(f, d, type, v, t0, f2, lp) {
   const a = audio(); if (!a) return;
   const t = a.currentTime + (t0 || 0), o = a.createOscillator(), g = a.createGain();
@@ -236,7 +245,19 @@ function tts(text, done) {
     const go = () => synth.speak(u);
     if (performance.now() - cancelledAt < 90) setTimeout(go, 90); else go();   // iOS drops a line spoken right after cancel()
   } catch (e) { /* no voice: the caption still shows */ }
-  setTimeout(fin, 1800 + text.split(' ').length * 520);   // safety net when onend never fires
+  /* Safety net when onend never fires. If the voice is still talking (a long typed name), wait for it, up to
+     8 s more, so a clip for the next line can't start on top of it. */
+  const est = 1800 + text.split(' ').length * 520, t0 = performance.now();
+  const safety = () => { if (fired) return; if (synth.speaking && performance.now() - t0 < est + 8000) setTimeout(safety, 250); else fin(); };
+  setTimeout(safety, est);
+}
+/* iPhone: the phone's voice works only after speak() has run inside a tap. A clip may say the first line, so the
+   Play tap speaks a silent word first; then every line that falls back to the phone's voice can be heard. */
+let speechUnlocked = false;
+export function unlockSpeech() {
+  if (speechUnlocked || !synth) return;
+  speechUnlocked = true;
+  try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; synth.speak(u); } catch (e) { /* ignore */ }
 }
 
 /* ---------- pre-made voice clips ----------
@@ -244,10 +265,10 @@ function tts(text, done) {
    words are exactly the words in the caption; anything else (a typed name, a changed line) uses the phone's
    voice. Clips play through Web Audio, which the Play tap unlocks; if a clip can't load or start, the phone's
    voice says the line instead, so the game never goes quiet. */
-const AUDIO_DIR = (G.debug && (location.search.match(/[?&]audio=([\w\-/]+)/) || [])[1]) || 'audio';
+const AUDIO_DIR = ((G.debug && location.search.match(/[?&]audio=([\w-]+(?:\/[\w-]+)*)(?:&|$)/)) || [])[1] || 'audio';   // tests: a folder on this site
 let CLIPS = new Set(), clipsV = '';
 const BUFS = new Map();               // url -> Promise<AudioBuffer>, the most recent 60
-export const voiceReady = fetch(`${AUDIO_DIR}/manifest.json`, { cache: 'no-cache' })
+fetch(`${AUDIO_DIR}/manifest.json`, { cache: 'no-cache' })
   .then(r => r.ok ? r.json() : null)
   .then(m => { if (m && Array.isArray(m.clips)) { CLIPS = new Set(m.clips); clipsV = encodeURIComponent(m.v || ''); } })
   .catch(() => { /* no clips: the phone's voice reads every line */ });
@@ -256,25 +277,32 @@ function clipBuffer(url) {
   let p = BUFS.get(url);
   if (!p) {
     const a = audio(); if (!a) return Promise.reject(new Error('no Web Audio'));
-    p = fetch(url).then(r => { if (!r.ok) throw new Error('clip ' + r.status); return r.arrayBuffer(); })
-      .then(b => new Promise((ok, no) => {                                    // the callback form works on old Safari too;
-        const r = a.decodeAudioData(b, ok, no); if (r && r.catch) r.catch(no);  // newer browsers also return a promise
-      }));
-    p.catch(() => BUFS.delete(url));
+    p = new Promise((ok, no) => {
+      const ctl = window.AbortController ? new AbortController() : null;
+      const kill = setTimeout(() => { if (ctl) ctl.abort(); no(new Error('clip timeout')); }, 9000);   // a stalled download gives up
+      fetch(url, ctl ? { signal: ctl.signal } : {})
+        .then(r => { if (!r.ok) throw new Error('clip ' + r.status); return r.arrayBuffer(); })
+        .then(b => new Promise((ok2, no2) => {                                // the callback form works on old Safari too;
+          const r = a.decodeAudioData(b, ok2, no2); if (r && r.catch) r.catch(no2);   // newer browsers also return a promise
+        }))
+        .then(buf => { clearTimeout(kill); ok(buf); }, e => { clearTimeout(kill); no(e); });
+    });
+    p.catch(() => { if (BUFS.get(url) === p) BUFS.delete(url); });           // a failed clip is tried again next time
     BUFS.set(url, p);
     if (BUFS.size > 60) BUFS.delete(BUFS.keys().next().value);
   }
   return p;
 }
 function playClip(url, ln, done) {
-  const my = gen, a = audio(), t0 = performance.now();
+  const my = gen, a = audio();
   let settled = false;
   const fallBack = () => { if (settled || my !== gen) return; settled = true; ln.via += '>tts'; tts(ln.text, done); };
   if (!a) { fallBack(); return; }
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* iPhone: play even on silent */ }
+  const slow = setTimeout(fallBack, 2500);                                   // still loading: don't let the caption run ahead
   clipBuffer(url).then(buf => {
+    clearTimeout(slow);
     if (settled || my !== gen) return;
-    if (performance.now() - t0 > 2500) { fallBack(); return; }                // too slow to load: don't lag the caption
     const s = a.createBufferSource(), startedAt = a.currentTime;
     s.buffer = buf; s.connect(a.destination);
     const fin = () => { if (player === s) player = null; if (!settled && my === gen) { settled = true; done(); } };
@@ -282,10 +310,14 @@ function playClip(url, ln, done) {
     setTimeout(() => {                                                       // sound never started (audio suspended)
       if (!settled && my === gen && a.currentTime === startedAt) { s.onended = null; try { s.stop(); } catch (e) { /* ignore */ } player = null; fallBack(); }
     }, 500);
-    setTimeout(fin, buf.duration * 1000 + 1500);                             // safety net when onended never fires
-  }, fallBack);
+    setTimeout(() => {                                                       // safety net when onended never fires
+      if (player === s) { s.onended = null; try { s.stop(); } catch (e) { /* ignore */ } }   // e.g. paused by a phone call
+      fin();
+    }, buf.duration * 1000 + 1500);
+  }, () => { clearTimeout(slow); fallBack(); });
 }
 function next() {
+  if (document.hidden) { playing = null; return; }          // a locked phone or a background tab stays quiet: lines wait
   const ln = Q.shift(); if (!ln) { playing = null; return; }
   playing = ln; caption(ln.text);
   const my = gen, done = () => { if (my === gen) { playing = null; next(); } };
@@ -306,6 +338,7 @@ export function say(key, vars = {}, { queue = false } = {}) {
   lastGroup = lines;
   stopSpeech(); Q = lines.slice(); next();
 }
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !playing && Q.length) next(); });   // say the waiting lines
 export function sayAgain() { if (lastGroup.length) { const g = lastGroup; stopSpeech(); lastGroup = g; Q = g.slice(); next(); } }
 export const talking = () => !!(playing || Q.length || (synth && synth.speaking));
 export function shush() { stopSpeech(); }

@@ -1,5 +1,5 @@
 /* Boot: registers the scenes, wires the shared controls, and draws the title screen. */
-import { $, G, ENTER, LEAVE, go, audio, say, sayAgain, SFX, save, persist, nextLevel, babyVars, shush } from './core.js';
+import { $, G, ENTER, LEAVE, go, audio, say, sayAgain, SFX, save, persist, nextLevel, babyVars, shush, unlockSpeech, suspendAudio } from './core.js';
 import { LEVELS } from './levels.js';
 import { riderSVG } from './art/rider.js';
 import { castleIcon } from './art/scenes.js';
@@ -18,7 +18,7 @@ document.getElementById('stage').addEventListener('pointerdown', () => audio(), 
 $('#play').addEventListener('click', () => {
   audio(); SFX.sparkle(); mapOpts.quiet = true;
   const nl = nextLevel();
-  /* iOS: the first speech must start inside this tap */
+  unlockSpeech();                  // iOS: the phone's voice must first speak inside a tap, even when a clip plays
   say(nl ? ['hi', ['map_next', babyVars(nl.id)]] : ['hi', 'hi_where']);
   go('map');
 });
@@ -27,7 +27,7 @@ $('#btnHome').innerHTML = castleIcon();
 $('#btnHome').addEventListener('click', () => { SFX.pop(); go('castle'); });
 $('#btnSay').addEventListener('click', () => sayAgain());
 window.addEventListener('resize', () => { layoutLevel(); layoutMap(); if (G.cur === 'fly') sizeFly(); });
-document.addEventListener('visibilitychange', () => { if (document.hidden) shush(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { shush(); suspendAudio(); } });
 
 const R = riderSVG();
 $('#heroRider').innerHTML = R; $('#mapRider').innerHTML = R; $('#flyRider').innerHTML = R;
