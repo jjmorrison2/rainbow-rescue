@@ -58,6 +58,20 @@ for (let i = 0; i < rest.length; i++) {
 if (cmd !== 'sample' && positional.length) fail(`Unexpected: ${positional.join(' ')}\n${USAGE}`);
 const voiceName = v => (/-/.test(v) ? v : `en-US-Chirp3-HD-${v}`);
 const rate = Number(flags.rate ?? 0.9);
+
+/* ---------- how to say a few made-up words ----------
+   The voice misreads letter sounds: "fff" comes out as "eff eff eff", "juh" as nothing, "wuh" as "double-you".
+   Google takes a pronunciation (IPA) for a word, but only one with a vowel in it and no length marks, so a long
+   "fff" can't be made: the nearest is the sound plus a light "uh" (as the game already says "buh" and "duh").
+   "make" remakes a clip when its entry here changes. */
+const SAY_AS = {
+  juh: 'dʒʌ', wuh: 'wʌ', huh: 'hʌ', kwuh: 'kwʌ', ih: 'ɪ',
+  fff: 'fʌ', sss: 'sʌ', vvv: 'vʌ', lll: 'lʌ', mmm: 'mmmə', nnn: 'nʌ', rrr: 'ɹʌ', zzz: 'zʌ', ks: 'əks',
+};
+const sayAs = text => Object.entries(SAY_AS).flatMap(([w, ipa]) => {
+  const m = text.match(new RegExp(`(?<![\\p{L}'])${w}(?![\\p{L}'])`, 'iu'));
+  return m ? [[m[0], ipa]] : [];
+});
 if (!(rate >= 0.25 && rate <= 2)) fail('--rate must be between 0.25 and 2 (1 is normal speed).');
 
 let voiceList;
@@ -150,7 +164,9 @@ const needKey = () => process.env.GOOGLE_TTS_KEY || fail('Set GOOGLE_TTS_KEY to 
 async function synth(text, voice) {
   const key = needKey();
   const name = voiceName(voice), languageCode = name.split('-').slice(0, 2).join('-');
-  const body = JSON.stringify({ input: { text }, voice: { languageCode, name }, audioConfig: { audioEncoding: 'MP3', speakingRate: rate, sampleRateHertz: 24000 } });
+  const input = { text }, say = sayAs(text);
+  if (say.length) input.customPronunciations = { pronunciations: say.map(([phrase, pronunciation]) => ({ phrase, phoneticEncoding: 'PHONETIC_ENCODING_IPA', pronunciation })) };
+  const body = JSON.stringify({ input, voice: { languageCode, name }, audioConfig: { audioEncoding: 'MP3', speakingRate: rate, sampleRateHertz: 24000 } });
   for (let tryNo = 1; ; tryNo++) {
     let retry, msg;
     try {
@@ -234,6 +250,7 @@ if (cmd === 'list') {
   const voice = flags.voice || man.voice;
   if (!voice) fail('Choose a voice: make --voice Sulafat');
   const want = `${voiceName(voice)}@${rate}`, before = man.voice ? `${man.voice}@${man.rate}` : null;
+  const wantOf = c => want + sayAs(c.text).map(([w, ipa]) => ` ${w}=${ipa}`).join('');   // voice, speed and any SAY_AS
   const only = flags.only || '';
   if (before && before !== want && (man.clips || []).length && !flags.switch) {
     fail(`The clips so far are in ${man.voice} at speed ${man.rate}. To change every clip to ${voiceName(voice)} at speed ${rate}, add --switch.\n(Or add --voice ${man.voice} --rate ${man.rate} to keep them.)`);
@@ -247,18 +264,18 @@ if (cmd === 'list') {
   const measuring = hasFfmpeg();
   if (!measuring) console.log('ffmpeg is not installed, so clips are not measured: they play at their own volume, and cut-off clips are not retaken.');
   else {                                                          // measure clips made before measuring existed, or by another copy
-    const unmeasured = list.filter(c => made[c.id] === want && levels[c.id]?.at !== want && existsSync(mp3(c.id)));
+    const unmeasured = list.filter(c => made[c.id] === wantOf(c) && levels[c.id]?.at !== wantOf(c) && existsSync(mp3(c.id)));
     if (unmeasured.length) {
       console.log(`Measuring ${unmeasured.length} clips...`);
-      await pool(unmeasured, 4, async c => { const m = await measure(mp3(c.id)); if (m) levels[c.id] = { at: want, ...m }; }, () => {});
+      await pool(unmeasured, 4, async c => { const m = await measure(mp3(c.id)); if (m) levels[c.id] = { at: wantOf(c), ...m }; }, () => {});
       saveLevels();
     }
   }
-  const fresh = c => flags.force || redo.has(c.id) || !existsSync(mp3(c.id)) || made[c.id] !== want;
+  const fresh = c => flags.force || redo.has(c.id) || !existsSync(mp3(c.id)) || made[c.id] !== wantOf(c);
   const todo = list.filter(c => redo.has(c.id) || ((!only || c.key.startsWith(only)) && fresh(c)));
   if (flags.retake) {
     if (!measuring) fail('--retake needs ffmpeg, to hear which clips are cut off.');
-    for (const c of list) if ((!only || c.key.startsWith(only)) && !todo.includes(c) && made[c.id] === want && levels[c.id]?.at === want && faults(levels[c.id]) > 0) todo.push({ ...c, old: levels[c.id] });
+    for (const c of list) if ((!only || c.key.startsWith(only)) && !todo.includes(c) && made[c.id] === wantOf(c) && levels[c.id]?.at === wantOf(c) && faults(levels[c.id]) > 0) todo.push({ ...c, old: levels[c.id] });
   }
   if (todo.length) needKey();
   if (todo.length) console.log(`Making ${todo.length} clips (${chars(todo)} characters) in ${voiceName(voice)} at speed ${rate}.`);
@@ -280,11 +297,11 @@ if (cmd === 'list') {
     await pool(todo, 4, async c => {
       const best = await takes(c);
       if (best.audio) {
-        if (made[c.id] !== undefined && made[c.id] !== want) { made[c.id] = 'pending'; saveMade(); }   // about to replace a clip in another voice
+        if (made[c.id] !== undefined && made[c.id] !== wantOf(c)) { made[c.id] = 'pending'; saveMade(); }   // about to replace a clip in another voice
         await writeWhole(mp3(c.id), best.audio); wrote++;
       }
-      made[c.id] = want; saveMade();
-      if (best.m) levels[c.id] = { at: want, ...best.m }; else delete levels[c.id];
+      made[c.id] = wantOf(c); saveMade();
+      if (best.m) levels[c.id] = { at: wantOf(c), ...best.m }; else delete levels[c.id];
       saveLevels();
     }, n => { if (n % 25 === 0 || n === todo.length) console.log(`  ${n}/${todo.length}`); });
   } catch (e) { err = e; }
@@ -295,9 +312,9 @@ if (cmd === 'list') {
   }
   if (todo.length || flags.prune || seeded) { saveMade(); if (measuring) saveLevels(); }
   /* The game plays only clips that are on disk and in the chosen voice and speed, each at its own volume and start. */
-  const clips = list.filter(c => existsSync(mp3(c.id)) && made[c.id] === want).map(c => c.id);
+  const ready = list.filter(c => existsSync(mp3(c.id)) && made[c.id] === wantOf(c)), clips = ready.map(c => c.id);
   const adj = {};
-  for (const id of clips) { const a = levels[id]?.at === want ? adjust(levels[id]) : null; if (a) adj[id] = a; }
+  for (const c of ready) { const a = levels[c.id]?.at === wantOf(c) ? adjust(levels[c.id]) : null; if (a) adj[c.id] = a; }
   const keep = err && !wrote;                                    // a run that failed before making anything changes nothing
   const same = !wrote && man.voice === voiceName(voice) && man.rate === rate && JSON.stringify(man.clips) === JSON.stringify(clips)
     && JSON.stringify(man.adj || {}) === JSON.stringify(adj);
