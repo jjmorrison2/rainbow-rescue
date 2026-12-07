@@ -65,7 +65,7 @@ const rate = Number(flags.rate ?? 0.9);
    "fff" can't be made: the nearest is the sound plus a light "uh" (as the game already says "buh" and "duh").
    "make" remakes a clip when its entry here changes. */
 const SAY_AS = {
-  juh: 'dʒʌ', wuh: 'wʌ', huh: 'hʌ', kwuh: 'kwʌ', ih: 'ɪ',
+  juh: 'dʒʌ', wuh: 'wʌ', huh: 'hʌ', kwuh: 'kwʌ', ih: 'ɪh',             // a plain 'ɪ' is dropped: "I! like igloo"
   fff: 'fʌ', sss: 'sʌ', vvv: 'vʌ', lll: 'lʌ', mmm: 'mmmə', nnn: 'nʌ', rrr: 'ɹʌ', zzz: 'zʌ', ks: 'əks',
 };
 const sayAs = text => Object.entries(SAY_AS).flatMap(([w, ipa]) => {
