@@ -309,6 +309,11 @@ def voice_clip_check(browser):
     fix = os.path.join(ROOT, 'tests', '_voicefix')
     shutil.rmtree(fix, ignore_errors=True); os.makedirs(fix)
     pg = new_page(browser)
+    pg.add_init_script("""(() => {                 // note where each clip starts and the volumes it ramps to
+      const st = AudioBufferSourceNode.prototype.start, rp = AudioParam.prototype.linearRampToValueAtTime;
+      AudioBufferSourceNode.prototype.start = function (w, o) { (window.__starts = window.__starts || []).push(o || 0); return st.apply(this, arguments); };
+      AudioParam.prototype.linearRampToValueAtTime = function (v) { (window.__ramps = window.__ramps || []).push(v); return rp.apply(this, arguments); };
+    })()""")
     try:
         pg.goto(URL); pg.evaluate('localStorage.clear()')
         ids = js(pg, """async () => {
@@ -316,17 +321,19 @@ def voice_clip_check(browser):
           const j = v.babyWords(LEVELS[0], '');
           return { hi: v.clipId('hi', v.fill('hi')), next: v.clipId('map_next', v.fill('map_next', j)) };
         }""")
-        beep_wav(os.path.join(fix, ids['hi'] + '.mp3'))
+        beep_wav(os.path.join(fix, ids['hi'] + '.mp3'), .6)
         with open(os.path.join(fix, ids['next'] + '.mp3'), 'wb') as f:
             f.write(b'this is not audio' * 40)
         with open(os.path.join(fix, 'manifest.json'), 'w') as f:
-            f.write('{"v": "t1", "voice": "test", "clips": ["%s", "%s"]}' % (ids['hi'], ids['next']))
+            f.write('{"v": "t1", "voice": "test", "clips": ["%s", "%s"], "adj": {"%s": [-6, 0.2]}}' % (ids['hi'], ids['next'], ids['hi']))
         pg.goto(URL + '&audio=tests/_voicefix'); pg.wait_for_timeout(400)
         pg.click('#play', force=True); wait_scene(pg, 'map')
         wait_for(pg, "(window.__voiceLog || []).some(l => l.key === 'map_next' && l.via.includes('>'))", 10, 'map_next fallback')
         log = js(pg, "window.__voiceLog.map(l => [l.key, l.via])")
         ok(['hi', 'clip'] in log, 'the hello line plays its clip')
         ok(['map_next', 'clip>tts'] in log, 'a clip that will not decode falls back to the phone voice')
+        ok(0.2 in js(pg, "window.__starts || []") and any(abs(v - 0.501) < .01 for v in js(pg, "window.__ramps || []")),
+           'a clip plays at its own volume and from its own start point (manifest adj)')
         pg.click('#btnSay'); pg.wait_for_timeout(300)
         ok(js(pg, "window.__voiceLog.filter(l => l.key === 'hi').map(l => l.via).join()") == 'clip,clip', 'the say-again button plays the clip again')
         js(pg, "__game.setLevel(2); __game.save.names.jaguar = 'Snow'; __game.go('castle', {sel: 'jaguar'})"); wait_scene(pg, 'castle'); pg.wait_for_timeout(400)

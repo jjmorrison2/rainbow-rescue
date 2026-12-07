@@ -1,0 +1,5231 @@
+{
+ "hi_where-14o8y1q": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.5,
+  "tp": -4.6,
+  "start": 0.46,
+  "end": -28,
+  "pause": 0.11,
+  "len": 2.26
+ },
+ "map_next-sg9mx": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.4,
+  "tp": -5.7,
+  "start": 0.12,
+  "end": -15.6,
+  "pause": 0.37,
+  "len": 4.85
+ },
+ "hi-1qdogk4": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.4,
+  "tp": -2.7,
+  "start": 0.13,
+  "end": -33.2,
+  "pause": 0.4,
+  "len": 5.45
+ },
+ "map_next-1piy1uc": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.7,
+  "tp": -6.1,
+  "start": 0.12,
+  "end": -32.3,
+  "pause": 0.72,
+  "len": 4.66
+ },
+ "map_next-airarh": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.1,
+  "tp": -3.6,
+  "start": 0.52,
+  "end": -35.1,
+  "pause": 0.53,
+  "len": 4.75
+ },
+ "map_next-19f0sac": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.8,
+  "tp": -4.6,
+  "start": 0.13,
+  "end": -26.2,
+  "pause": 0.53,
+  "len": 4.2
+ },
+ "map_next-1sjtygc": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.3,
+  "tp": -5.2,
+  "start": 0.1,
+  "end": -20.4,
+  "pause": 0.39,
+  "len": 5.45
+ },
+ "map_next-1pxwa37": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.2,
+  "tp": -3.3,
+  "start": 0.52,
+  "end": -35.8,
+  "pause": 0.92,
+  "len": 5.71
+ },
+ "map_next-1u02o3j": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.5,
+  "tp": -4.1,
+  "start": 0.52,
+  "end": -34.7,
+  "pause": 1.08,
+  "len": 5.45
+ },
+ "map_next-18pyito": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22,
+  "tp": -5,
+  "start": 0.13,
+  "end": -26.7,
+  "pause": 0.26,
+  "len": 4.25
+ },
+ "map_next-vy0e9p": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.5,
+  "tp": -1.5,
+  "start": 0.48,
+  "end": -24.2,
+  "pause": 0.89,
+  "len": 5.16
+ },
+ "map_next-6mfz6y": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.7,
+  "tp": -4.4,
+  "start": 0.13,
+  "end": -33.2,
+  "pause": 0.31,
+  "len": 3.86
+ },
+ "map_next-pftf11": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.9,
+  "tp": -5.6,
+  "start": 0.09,
+  "end": -26.3,
+  "pause": 0.31,
+  "len": 5.16
+ },
+ "map_next-fqoa76": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.6,
+  "tp": -3,
+  "start": 0.09,
+  "end": -21.9,
+  "pause": 0.63,
+  "len": 4.2
+ },
+ "map_next-86pa3e": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.1,
+  "tp": -3.7,
+  "start": 0.27,
+  "end": -25.8,
+  "pause": 0.8,
+  "len": 4.46
+ },
+ "map_next-10jt1rx": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.1,
+  "tp": -2.6,
+  "start": 0.13,
+  "end": -30.8,
+  "pause": 0.23,
+  "len": 4.2
+ },
+ "map_next-1p9gtp0": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.7,
+  "tp": -2.4,
+  "start": 0.06,
+  "end": -29.6,
+  "pause": 1.11,
+  "len": 4.56
+ },
+ "map_next-lbzeng": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.4,
+  "tp": -5.9,
+  "start": 0.11,
+  "end": -25.9,
+  "pause": 0.54,
+  "len": 4.3
+ },
+ "map_next-1ekh8l9": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.9,
+  "tp": -5.4,
+  "start": 0.11,
+  "end": -39.4,
+  "pause": 0.74,
+  "len": 4.25
+ },
+ "map_next-1rv33xj": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.4,
+  "tp": -4.8,
+  "start": 0.13,
+  "end": -44.9,
+  "pause": 0.5,
+  "len": 3.82
+ },
+ "map_safe-tpxkjk": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.7,
+  "tp": -4.9,
+  "start": 0.1,
+  "end": -22.8,
+  "pause": 0.23,
+  "len": 2.66
+ },
+ "map_next-1tmnmd7": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.9,
+  "tp": -3.9,
+  "start": 0.12,
+  "end": -22.2,
+  "pause": 1.19,
+  "len": 5.95
+ },
+ "map_safe-19nz2ux": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -23.2,
+  "tp": -7.8,
+  "start": 0.46,
+  "end": -21.6,
+  "pause": 0.05,
+  "len": 2.9
+ },
+ "map_next-5oft8m": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.7,
+  "tp": -3.5,
+  "start": 0.44,
+  "end": -25.9,
+  "pause": 0.5,
+  "len": 3.86
+ },
+ "map_safe-159ok7t": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.5,
+  "tp": -3.5,
+  "start": 0.09,
+  "end": -25.2,
+  "pause": 0.09,
+  "len": 2.5
+ },
+ "map_safe-1081y68": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.2,
+  "tp": -6,
+  "start": 0.47,
+  "end": -19.8,
+  "pause": 0.07,
+  "len": 2.62
+ },
+ "map_safe-c9t91t": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -23.1,
+  "tp": -7.5,
+  "start": 0.11,
+  "end": -19.8,
+  "pause": 0.11,
+  "len": 2.21
+ },
+ "map_safe-4nynef": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -23.1,
+  "tp": -5.5,
+  "start": 0.13,
+  "end": -25.5,
+  "pause": 0.13,
+  "len": 2.62
+ },
+ "map_safe-pnwzpc": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.1,
+  "tp": -3.5,
+  "start": 0.47,
+  "end": -35.6,
+  "pause": 0.09,
+  "len": 2.81
+ },
+ "map_safe-1ebxddz": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.8,
+  "tp": -4.5,
+  "start": 0.13,
+  "end": -43.6,
+  "pause": 0.08,
+  "len": 2.86
+ },
+ "map_safe-1y0tpvu": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.8,
+  "tp": -4.2,
+  "start": 0.12,
+  "end": -30.7,
+  "pause": 0.3,
+  "len": 2.81
+ },
+ "map_safe-9wsjoz": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22,
+  "tp": -5.8,
+  "start": 0.84,
+  "end": -36.3,
+  "pause": 0.26,
+  "len": 3.6
+ },
+ "map_all-7ope5g": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.8,
+  "tp": -1.8,
+  "start": 0.09,
+  "end": -33.8,
+  "pause": 0.76,
+  "len": 3.82
+ },
+ "map_locked-1qkex6s": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -17.7,
+  "tp": -1.3,
+  "start": 0.11,
+  "end": -42.3,
+  "pause": 0.57,
+  "len": 4.61
+ },
+ "map_locked-d59n6h": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.3,
+  "tp": -3.2,
+  "start": 0.1,
+  "end": -22.1,
+  "pause": 0.58,
+  "len": 5.06
+ },
+ "map_locked-1ma9uid": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22,
+  "tp": -4.6,
+  "start": 0.11,
+  "end": -29.7,
+  "pause": 0.35,
+  "len": 4.42
+ },
+ "map_locked-bd7ll0": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.8,
+  "tp": -4.5,
+  "start": 0.11,
+  "end": -40.8,
+  "pause": 0.43,
+  "len": 4.61
+ },
+ "map_locked-ujd525": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -23.2,
+  "tp": -7.1,
+  "start": 0.07,
+  "end": -36.9,
+  "pause": 0.24,
+  "len": 4.94
+ },
+ "map_locked-8ktm3i": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.4,
+  "tp": -2.8,
+  "start": 0.11,
+  "end": -31.3,
+  "pause": 0.51,
+  "len": 4.61
+ },
+ "map_locked-v722h5": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.3,
+  "tp": -2.8,
+  "start": 0.1,
+  "end": -25.5,
+  "pause": 0.59,
+  "len": 5.16
+ },
+ "map_locked-1huvw66": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.5,
+  "tp": -4,
+  "start": 0.13,
+  "end": -28.7,
+  "pause": 0.72,
+  "len": 5.5
+ },
+ "map_locked-1hz6j2g": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.1,
+  "tp": -2.5,
+  "start": 0.11,
+  "end": -32.2,
+  "pause": 0.53,
+  "len": 4.94
+ },
+ "map_locked-gerl27": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.1,
+  "tp": -5,
+  "start": 0.11,
+  "end": -43.5,
+  "pause": 0.57,
+  "len": 5.02
+ },
+ "map_locked-10kv1zv": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.2,
+  "tp": -4.1,
+  "start": 0.09,
+  "end": -40.3,
+  "pause": 0.49,
+  "len": 4.46
+ },
+ "map_locked-r0aowc": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21,
+  "tp": -5.6,
+  "start": 0.11,
+  "end": -25.6,
+  "pause": 0.54,
+  "len": 4.06
+ },
+ "map_locked-qwmzqv": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.1,
+  "tp": -3.6,
+  "start": 0.13,
+  "end": -24.9,
+  "pause": 0.52,
+  "len": 4.3
+ },
+ "map_locked-104q031": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.3,
+  "tp": -5.1,
+  "start": 0.09,
+  "end": -13.8,
+  "pause": 0.49,
+  "len": 4.51
+ },
+ "map_locked-7u1owg": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.5,
+  "tp": -5.7,
+  "start": 0.11,
+  "end": -32.8,
+  "pause": 0.49,
+  "len": 4.46
+ },
+ "map_locked-1blub14": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.4,
+  "tp": -5.4,
+  "start": 0.12,
+  "end": -18.2,
+  "pause": 0.33,
+  "len": 4.9
+ },
+ "map_locked-193xf4d": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.3,
+  "tp": -4.4,
+  "start": 0.11,
+  "end": -34.4,
+  "pause": 0.63,
+  "len": 4.7
+ },
+ "map_locked-118sy4a": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.9,
+  "tp": -2.6,
+  "start": 0.12,
+  "end": -17,
+  "pause": 0.42,
+  "len": 4.85
+ },
+ "map_locked-fwr3o6": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.2,
+  "tp": -4.5,
+  "start": 0.08,
+  "end": -29.9,
+  "pause": 0.77,
+  "len": 4.85
+ },
+ "map_locked-1dozuob": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.5,
+  "tp": -3.8,
+  "start": 0.11,
+  "end": -22.6,
+  "pause": 0.48,
+  "len": 4.1
+ },
+ "map_unlock-4z5b74": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -18.7,
+  "tp": -1.3,
+  "start": 0.1,
+  "end": -43.6,
+  "pause": 1.08,
+  "len": 6.05
+ },
+ "map_unlock-904ou3": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.1,
+  "tp": -2,
+  "start": 0.1,
+  "end": -31.6,
+  "pause": 0.48,
+  "len": 4.94
+ },
+ "map_unlock-18nkyrj": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -18.5,
+  "tp": -1.1,
+  "start": 0.06,
+  "end": -43.5,
+  "pause": 0.7,
+  "len": 4.25
+ },
+ "map_unlock-1n4szs8": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -17.8,
+  "tp": -0.3,
+  "start": 0.1,
+  "end": -27.2,
+  "pause": 0.6,
+  "len": 4.7
+ },
+ "map_unlock-9hhlw0": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.4,
+  "tp": -2,
+  "start": 0.1,
+  "end": -20.3,
+  "pause": 0.91,
+  "len": 5.45
+ },
+ "map_unlock-96viol": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -18.9,
+  "tp": -0.2,
+  "start": 0.1,
+  "end": -32.6,
+  "pause": 0.79,
+  "len": 5.3
+ },
+ "map_unlock-1ixkshq": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.1,
+  "tp": -5.2,
+  "start": 0.11,
+  "end": -28.1,
+  "pause": 0.69,
+  "len": 5.86
+ },
+ "map_unlock-1u0jrpt": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.4,
+  "tp": -2.5,
+  "start": 0.11,
+  "end": -25.4,
+  "pause": 0.65,
+  "len": 4.85
+ },
+ "map_unlock-fc1zbc": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.1,
+  "tp": 0.2,
+  "start": 0.1,
+  "end": -18.8,
+  "pause": 0.67,
+  "len": 5.06
+ },
+ "map_unlock-1kllf0b": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.9,
+  "tp": -3,
+  "start": 0.11,
+  "end": -27.1,
+  "pause": 0.8,
+  "len": 6.1
+ },
+ "map_unlock-1ww3nzi": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.6,
+  "tp": -2.5,
+  "start": 0.11,
+  "end": -29.3,
+  "pause": 0.61,
+  "len": 5.9
+ },
+ "map_unlock-ymaoqj": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.7,
+  "tp": -4.4,
+  "start": 0.1,
+  "end": -27.8,
+  "pause": 0.88,
+  "len": 4.75
+ },
+ "map_unlock-2lry1f": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.2,
+  "tp": -3.1,
+  "start": 0.06,
+  "end": -14.6,
+  "pause": 0.64,
+  "len": 4.75
+ },
+ "map_unlock-3gc5bk": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.6,
+  "tp": -4.5,
+  "start": 0.11,
+  "end": -37.6,
+  "pause": 0.42,
+  "len": 5.26
+ },
+ "map_unlock-1rg1anv": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.6,
+  "tp": -1.8,
+  "start": 0.09,
+  "end": -25.2,
+  "pause": 0.68,
+  "len": 4.85
+ },
+ "map_unlock-1sbza5": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -18.8,
+  "tp": -3.2,
+  "start": 0.1,
+  "end": -29.3,
+  "pause": 0.41,
+  "len": 4.61
+ },
+ "map_unlock-9svqlk": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.3,
+  "tp": -2.5,
+  "start": 0.11,
+  "end": -23.6,
+  "pause": 0.69,
+  "len": 5.06
+ },
+ "map_unlock-aoz8z6": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.6,
+  "tp": -3.3,
+  "start": 0.11,
+  "end": -23.3,
+  "pause": 0.82,
+  "len": 6.1
+ },
+ "map_unlock-1ft4vkm": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.6,
+  "tp": -2.2,
+  "start": 0.11,
+  "end": -34.8,
+  "pause": 0.65,
+  "len": 5.5
+ },
+ "map_again-91r1g8": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.8,
+  "tp": -5.5,
+  "start": 0.18,
+  "end": -37.5,
+  "pause": 0.25,
+  "len": 3.26
+ },
+ "map_unlock-qeb189": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.9,
+  "tp": -5,
+  "start": 0.09,
+  "end": -24.1,
+  "pause": 0.6,
+  "len": 5.86
+ },
+ "map_again-a3l27p": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.5,
+  "tp": -6.6,
+  "start": 0.11,
+  "end": -36.1,
+  "pause": 0.12,
+  "len": 2.21
+ },
+ "map_again-thf2ig": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22,
+  "tp": -3.7,
+  "start": 0.06,
+  "end": -18,
+  "pause": 0.08,
+  "len": 2.06
+ },
+ "map_again-htt782": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22,
+  "tp": -4.9,
+  "start": 0.12,
+  "end": -19.8,
+  "pause": 0.12,
+  "len": 2.26
+ },
+ "map_again-pe88de": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.7,
+  "tp": -5,
+  "start": 0.11,
+  "end": -32.5,
+  "pause": 0.08,
+  "len": 2.02
+ },
+ "map_again-11t9i2o": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.3,
+  "tp": -5.3,
+  "start": 0.12,
+  "end": -20.8,
+  "pause": 0.09,
+  "len": 2.11
+ },
+ "map_again-1jin93p": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.3,
+  "tp": -4.9,
+  "start": 0.11,
+  "end": -18.6,
+  "pause": 0.09,
+  "len": 1.85
+ },
+ "map_again-co8iwr": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.8,
+  "tp": -5,
+  "start": 0.06,
+  "end": -26.6,
+  "pause": 0.11,
+  "len": 2.06
+ },
+ "map_again-mizdny": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.7,
+  "tp": -4.1,
+  "start": 0.06,
+  "end": -19.2,
+  "pause": 0.26,
+  "len": 2.26
+ },
+ "map_again-o5oc2d": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.4,
+  "tp": -3.8,
+  "start": 0.06,
+  "end": -16.5,
+  "pause": 0.17,
+  "len": 2.06
+ },
+ "fly_go-11vbqng": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.9,
+  "tp": -5.7,
+  "start": 0.47,
+  "end": -27.1,
+  "pause": 0.21,
+  "len": 3.1
+ },
+ "fly_go-1mz70pd": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.5,
+  "tp": -2.6,
+  "start": 0.11,
+  "end": -33,
+  "pause": 0.13,
+  "len": 1.56
+ },
+ "fly_go-1d75tc0": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.9,
+  "tp": -4.1,
+  "start": 0.45,
+  "end": -35.3,
+  "pause": 0.23,
+  "len": 2.66
+ },
+ "fly_go-1uy1gbr": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22,
+  "tp": -4.4,
+  "start": 0.11,
+  "end": -19.3,
+  "pause": 0.12,
+  "len": 2.16
+ },
+ "fly_go-1qvauid": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.1,
+  "tp": -7.2,
+  "start": 0.11,
+  "end": -43.1,
+  "pause": 0.19,
+  "len": 2.21
+ },
+ "fly_go-1h6yf00": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.1,
+  "tp": -4.2,
+  "start": 0.47,
+  "end": -28,
+  "pause": 0.18,
+  "len": 3
+ },
+ "fly_go-1cvqvat": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.8,
+  "tp": -2.5,
+  "start": 0.11,
+  "end": -14,
+  "pause": 0.14,
+  "len": 2.26
+ },
+ "fly_go-dvg2mz": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.4,
+  "tp": -5.7,
+  "start": 0.06,
+  "end": -26.4,
+  "pause": 0.12,
+  "len": 2.21
+ },
+ "fly_go-16ykgb": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.6,
+  "tp": -2.6,
+  "start": 0.47,
+  "end": -27.6,
+  "pause": 0.11,
+  "len": 2.66
+ },
+ "fly_go-o27f4b": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.1,
+  "tp": -3.3,
+  "start": 0.11,
+  "end": -31,
+  "pause": 0.13,
+  "len": 2.81
+ },
+ "fly_catch-k0bezm": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.1,
+  "tp": -3.3,
+  "start": 0.66,
+  "end": -37,
+  "pause": 0.32,
+  "len": 3.96
+ },
+ "fly_catch-14wn19y": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -23.5,
+  "tp": -9,
+  "start": 0.55,
+  "end": -25.2,
+  "pause": 0.09,
+  "len": 3.74
+ },
+ "fly_catch-1diwv2v": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.2,
+  "tp": -4.7,
+  "start": 0.21,
+  "end": -19.2,
+  "pause": 0.08,
+  "len": 2.86
+ },
+ "fly_idle-1pitf1g": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20,
+  "tp": -5.2,
+  "start": 0.09,
+  "end": -16.6,
+  "pause": 0.39,
+  "len": 3.41
+ },
+ "fly_done-wjtxvj": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.9,
+  "tp": -2.1,
+  "start": 0.11,
+  "end": -33,
+  "pause": 0.55,
+  "len": 3.55
+ },
+ "fly_how-7n1hrp": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.8,
+  "tp": -5.1,
+  "start": 0.09,
+  "end": -23.9,
+  "pause": 0.65,
+  "len": 3.7
+ },
+ "fly_done-1plpwwg": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.9,
+  "tp": -4.5,
+  "start": 0.1,
+  "end": -39,
+  "pause": 0.36,
+  "len": 3.41
+ },
+ "fly_bump-t2d0uq": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.5,
+  "tp": -2.4,
+  "start": 0.87,
+  "end": -47.2,
+  "pause": 1.48,
+  "len": 4.15
+ },
+ "fly_done-blkc36": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.1,
+  "tp": -4.3,
+  "start": 0.11,
+  "end": -30.2,
+  "pause": 0.39,
+  "len": 3.05
+ },
+ "fly_done-1et3lku": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.6,
+  "tp": -3.5,
+  "start": 0.06,
+  "end": -21.5,
+  "pause": 0.25,
+  "len": 3
+ },
+ "fly_done-16epbo": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.2,
+  "tp": -4.4,
+  "start": 0.11,
+  "end": -24.7,
+  "pause": 0.31,
+  "len": 4.51
+ },
+ "fly_done-1tb0alv": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.4,
+  "tp": -5.7,
+  "start": 0.06,
+  "end": -33.5,
+  "pause": 0.23,
+  "len": 2.76
+ },
+ "fly_done-el81yo": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.7,
+  "tp": -5.8,
+  "start": 0.1,
+  "end": -30.2,
+  "pause": 0.37,
+  "len": 3.86
+ },
+ "fly_done-ypfp9u": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20,
+  "tp": -4.8,
+  "start": 0.1,
+  "end": -30.3,
+  "pause": 0.26,
+  "len": 3.65
+ },
+ "fly_done-135zf6q": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -18.6,
+  "tp": -2.3,
+  "start": 0.09,
+  "end": -35,
+  "pause": 0.63,
+  "len": 3.55
+ },
+ "fly_done-15053mw": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.9,
+  "tp": -4.1,
+  "start": 0.06,
+  "end": -15.2,
+  "pause": 0.41,
+  "len": 3.46
+ },
+ "pet_ask-1og6k77": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.3,
+  "tp": -3.4,
+  "start": 0.1,
+  "end": -20.8,
+  "pause": 0.6,
+  "len": 5.95
+ },
+ "pet_ask-160xh9t": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.8,
+  "tp": -2.8,
+  "start": 0.11,
+  "end": -33.7,
+  "pause": 0.6,
+  "len": 5.86
+ },
+ "pet_ask-1wmd9pb": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.8,
+  "tp": -6.2,
+  "start": 0.42,
+  "end": -30.3,
+  "pause": 0.52,
+  "len": 6.31
+ },
+ "pet_ask-12b6z6d": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.3,
+  "tp": -3,
+  "start": 0.42,
+  "end": -21.4,
+  "pause": 0.93,
+  "len": 7.9
+ },
+ "pet_ask-93ul3v": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.4,
+  "tp": -3.3,
+  "start": 0.97,
+  "end": -26.3,
+  "pause": 1.1,
+  "len": 6.46
+ },
+ "pet_ask-16j6v9b": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21,
+  "tp": -2,
+  "start": 0.89,
+  "end": -22.6,
+  "pause": 0.36,
+  "len": 6.74
+ },
+ "pet_ask-mmk8o3": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.4,
+  "tp": -3.6,
+  "start": 0.57,
+  "end": -26.1,
+  "pause": 0.93,
+  "len": 6.86
+ },
+ "pet_ask-1xuvg77": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.8,
+  "tp": -2.9,
+  "start": 0.49,
+  "end": -34.7,
+  "pause": 0.67,
+  "len": 5.26
+ },
+ "pet_ask-121gl03": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.7,
+  "tp": -2.9,
+  "start": 0.53,
+  "end": -35.5,
+  "pause": 0.73,
+  "len": 5.9
+ },
+ "pet_ask-e3r1sz": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.5,
+  "tp": -4.5,
+  "start": 0.97,
+  "end": -29.3,
+  "pause": 0.59,
+  "len": 6.46
+ },
+ "pet_ask-9tni4f": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -23.8,
+  "tp": -3.4,
+  "start": 0.18,
+  "end": -28.2,
+  "pause": 0.55,
+  "len": 6.46
+ },
+ "pet_ask-t8uurr": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.1,
+  "tp": -4.2,
+  "start": 0.51,
+  "end": -24.1,
+  "pause": 0.63,
+  "len": 5.5
+ },
+ "pet_ask-k43nmh": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22,
+  "tp": -4.5,
+  "start": 0.11,
+  "end": -45.9,
+  "pause": 0.49,
+  "len": 5.5
+ },
+ "pet_ask-17k923": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -23.6,
+  "tp": -4.2,
+  "start": 0.67,
+  "end": -18.9,
+  "pause": 0.56,
+  "len": 8.45
+ },
+ "pet_ask-1jtcp1v": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.3,
+  "tp": -2.2,
+  "start": 0.46,
+  "end": -25.3,
+  "pause": 0.73,
+  "len": 6.86
+ },
+ "pet_ask-vvw3y3": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.9,
+  "tp": -3.2,
+  "start": 0.47,
+  "end": -25.3,
+  "pause": 0.89,
+  "len": 6.1
+ },
+ "pet_ask-db7fp7": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.8,
+  "tp": -4.3,
+  "start": 0.97,
+  "end": -23,
+  "pause": 0.9,
+  "len": 6.36
+ },
+ "pet_ask-1napu3": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -23.4,
+  "tp": -6.4,
+  "start": 0.57,
+  "end": -26.4,
+  "pause": 0.85,
+  "len": 5.35
+ },
+ "pet_ask-80hvwb": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.5,
+  "tp": -5.1,
+  "start": 0.55,
+  "end": -17.3,
+  "pause": 0.29,
+  "len": 5.95
+ },
+ "pet_ask-1qdft4d": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.1,
+  "tp": -2.6,
+  "start": 0.09,
+  "end": -23.4,
+  "pause": 0.61,
+  "len": 5.02
+ },
+ "pet_hint-1r5b1qm": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.4,
+  "tp": -4,
+  "start": 0.77,
+  "end": -23.6,
+  "pause": 0.16,
+  "len": 3.86
+ },
+ "pet_hint-j6vdi7": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -23.2,
+  "tp": -6.2,
+  "start": 0.1,
+  "end": -38.8,
+  "pause": 0.26,
+  "len": 3.36
+ },
+ "pet_hint-1jec54v": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -23.1,
+  "tp": -6.3,
+  "start": 0.41,
+  "end": -19,
+  "pause": 0.25,
+  "len": 3.5
+ },
+ "pet_hint-1t6tvei": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.5,
+  "tp": -5.8,
+  "start": 0.19,
+  "end": -21.2,
+  "pause": 0.11,
+  "len": 3.26
+ },
+ "pet_hint-1kvsfr1": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.8,
+  "tp": -1.1,
+  "start": 0.09,
+  "end": -23,
+  "pause": 0.25,
+  "len": 2.76
+ },
+ "pet_hint-1qjqoct": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.6,
+  "tp": -4.6,
+  "start": 0.1,
+  "end": -32.8,
+  "pause": 0.21,
+  "len": 3.31
+ },
+ "pet_hint-14i98si": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -23.2,
+  "tp": -6.5,
+  "start": 0.1,
+  "end": -42.6,
+  "pause": 0.3,
+  "len": 3.82
+ },
+ "pet_hint-ejv043": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.8,
+  "tp": -1.3,
+  "start": 0.09,
+  "end": -25,
+  "pause": 0.29,
+  "len": 2.76
+ },
+ "pet_hint-jkq3xq": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -24,
+  "tp": -6.1,
+  "start": 0.6,
+  "end": -19.1,
+  "pause": 0.12,
+  "len": 3.46
+ },
+ "pet_hint-9yb2z8": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -24.1,
+  "tp": -5.5,
+  "start": 0.53,
+  "end": -25.5,
+  "pause": 0.24,
+  "len": 4.46
+ },
+ "pet_hint-eeky8g": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.4,
+  "tp": 0,
+  "start": 0.49,
+  "end": -33,
+  "pause": 0.11,
+  "len": 3.1
+ },
+ "pet_hint-5kfkd0": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.7,
+  "tp": -4,
+  "start": 0.09,
+  "end": -22.8,
+  "pause": 0.2,
+  "len": 2.76
+ },
+ "pet_hint-blhhz": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -23.1,
+  "tp": -6.3,
+  "start": 0.09,
+  "end": -22.8,
+  "pause": 0.14,
+  "len": 3.05
+ },
+ "pet_hint-ncusj7": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22,
+  "tp": -3.8,
+  "start": 0.1,
+  "end": -26.9,
+  "pause": 0.19,
+  "len": 3.31
+ },
+ "pet_hint-168ic5x": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.3,
+  "tp": -2.8,
+  "start": 0.09,
+  "end": -33.2,
+  "pause": 0.17,
+  "len": 2.95
+ },
+ "pet_hint-1xhzr4r": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.8,
+  "tp": -7.6,
+  "start": 0.09,
+  "end": -24.4,
+  "pause": 0.2,
+  "len": 2.62
+ },
+ "pet_hint-1232sv2": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.9,
+  "tp": -6.1,
+  "start": 0.1,
+  "end": -22.3,
+  "pause": 0.23,
+  "len": 3.55
+ },
+ "pet_hint-yuslrt": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22,
+  "tp": -0.6,
+  "start": 0.2,
+  "end": -24.3,
+  "pause": 0.27,
+  "len": 3.05
+ },
+ "pet_hint-j55g1s": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.7,
+  "tp": -4.5,
+  "start": 0.49,
+  "end": -41.3,
+  "pause": 0.25,
+  "len": 3.41
+ },
+ "pet_hint-12vuk7q": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.5,
+  "tp": -4.7,
+  "start": 0.09,
+  "end": -26.4,
+  "pause": 0.4,
+  "len": 3.86
+ },
+ "pet_1-1woh6rx": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -23.5,
+  "tp": -6.3,
+  "start": 0.88,
+  "end": -25.3,
+  "pause": 0.58,
+  "len": 3.46
+ },
+ "pet_2-1xnkq6t": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.6,
+  "tp": -5.9,
+  "start": 0.46,
+  "end": -32.8,
+  "pause": 0.57,
+  "len": 3.5
+ },
+ "pet_2-1c91gsp": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.6,
+  "tp": -3.8,
+  "start": 0.07,
+  "end": -27,
+  "pause": 0.6,
+  "len": 3
+ },
+ "pet_2-1pv792q": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -18.5,
+  "tp": -3.6,
+  "start": 0.09,
+  "end": -17.5,
+  "pause": 1.1,
+  "len": 3.46
+ },
+ "pet_2-11ky0r6": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -18.7,
+  "tp": -3.7,
+  "start": 0.1,
+  "end": -24,
+  "pause": 0.99,
+  "len": 3.41
+ },
+ "pet_2-1hlvk5h": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.4,
+  "tp": -2.5,
+  "start": 0.11,
+  "end": -17.3,
+  "pause": 0.79,
+  "len": 2.71
+ },
+ "pet_2-yb1dcw": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.4,
+  "tp": -7.6,
+  "start": 0.06,
+  "end": -21.6,
+  "pause": 0.59,
+  "len": 2.5
+ },
+ "pet_2-1ghdmgg": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.4,
+  "tp": -5.6,
+  "start": 0.06,
+  "end": -25.9,
+  "pause": 0.46,
+  "len": 2.45
+ },
+ "pet_2-1arn21t": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.7,
+  "tp": -2.8,
+  "start": 0.06,
+  "end": -16.7,
+  "pause": 0.68,
+  "len": 2.5
+ },
+ "pet_2-1q5w4bu": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.1,
+  "tp": -4.8,
+  "start": 0.1,
+  "end": -12.7,
+  "pause": 0.59,
+  "len": 2.95
+ },
+ "pet_2-10u3ipq": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.3,
+  "tp": -4.8,
+  "start": 0.1,
+  "end": -22.7,
+  "pause": 0.46,
+  "len": 2.81
+ },
+ "pet_2-1dorl7v": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.3,
+  "tp": -4.7,
+  "start": 0.09,
+  "end": -11.5,
+  "pause": 1.02,
+  "len": 3.26
+ },
+ "pet_2-8hjf3j": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.8,
+  "tp": -3.4,
+  "start": 0.06,
+  "end": -14.6,
+  "pause": 0.81,
+  "len": 2.45
+ },
+ "pet_2-tytdrv": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.1,
+  "tp": -5,
+  "start": 0.07,
+  "end": -21.3,
+  "pause": 0.34,
+  "len": 3.41
+ },
+ "pet_2-196ndce": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21,
+  "tp": -3.6,
+  "start": 0.1,
+  "end": -16.9,
+  "pause": 0.67,
+  "len": 2.86
+ },
+ "pet_2-1mzetpi": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20,
+  "tp": -2.3,
+  "start": 0.12,
+  "end": -31.9,
+  "pause": 0.92,
+  "len": 3.41
+ },
+ "pet_2-rabae5": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.5,
+  "tp": -8.3,
+  "start": 0.1,
+  "end": -22.7,
+  "pause": 0.42,
+  "len": 2.81
+ },
+ "pet_2-1rxohx": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19,
+  "tp": -3,
+  "start": 0.07,
+  "end": -15,
+  "pause": 1,
+  "len": 3.5
+ },
+ "pet_2-1t1ffy0": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -18.6,
+  "tp": -0.1,
+  "start": 0.11,
+  "end": -32.1,
+  "pause": 0.59,
+  "len": 3.22
+ },
+ "pet_2-1n9wo8k": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -17.4,
+  "tp": -0.2,
+  "start": 0.46,
+  "end": -32,
+  "pause": 0.57,
+  "len": 3.86
+ },
+ "pet_3-aoafx9": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.8,
+  "tp": -4,
+  "start": 0.12,
+  "end": -21.6,
+  "pause": 0.51,
+  "len": 3.65
+ },
+ "pet_3-1bybhvy": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.9,
+  "tp": -2.8,
+  "start": 0.46,
+  "end": -34.9,
+  "pause": 0.47,
+  "len": 4.1
+ },
+ "pet_2-grfu27": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.3,
+  "tp": -3.4,
+  "start": 0.06,
+  "end": -19.8,
+  "pause": 0.46,
+  "len": 2.02
+ },
+ "pet_3-ldph01": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.6,
+  "tp": -3.9,
+  "start": 0.45,
+  "end": -34.5,
+  "pause": 0.38,
+  "len": 3.55
+ },
+ "pet_3-15p3j7q": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.7,
+  "tp": -4.5,
+  "start": 0.12,
+  "end": -43.7,
+  "pause": 0.53,
+  "len": 4.15
+ },
+ "pet_3-hyn44u": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.1,
+  "tp": -1.8,
+  "start": 0.12,
+  "end": -26.5,
+  "pause": 0.42,
+  "len": 3.86
+ },
+ "pet_3-1ygwjl2": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.1,
+  "tp": -3.4,
+  "start": 0.47,
+  "end": -24.5,
+  "pause": 0.57,
+  "len": 3.91
+ },
+ "pet_3-1g7hwqv": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -17.9,
+  "tp": -1.3,
+  "start": 0.12,
+  "end": -29.9,
+  "pause": 0.38,
+  "len": 2.95
+ },
+ "pet_3-zyb1ln": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20,
+  "tp": -1.5,
+  "start": 0.09,
+  "end": -31.7,
+  "pause": 0.36,
+  "len": 3
+ },
+ "pet_3-ps56xd": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -18.3,
+  "tp": -1.2,
+  "start": 0.09,
+  "end": -27.7,
+  "pause": 0.58,
+  "len": 3.46
+ },
+ "pet_3-ox40ug": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19,
+  "tp": -1.4,
+  "start": 0.12,
+  "end": -27.4,
+  "pause": 0.63,
+  "len": 3.36
+ },
+ "pet_3-11luzop": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21,
+  "tp": -5.7,
+  "start": 0.09,
+  "end": -27.7,
+  "pause": 0.72,
+  "len": 3.46
+ },
+ "pet_3-n66sz4": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.1,
+  "tp": -0.2,
+  "start": 0.11,
+  "end": -33.1,
+  "pause": 0.68,
+  "len": 3.46
+ },
+ "pet_3-dtw5eg": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.2,
+  "tp": -1.4,
+  "start": 0.11,
+  "end": -19.2,
+  "pause": 0.75,
+  "len": 3.26
+ },
+ "pet_3-g0zyz2": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -18.6,
+  "tp": -0.3,
+  "start": 0.44,
+  "end": -25.8,
+  "pause": 0.36,
+  "len": 3.65
+ },
+ "pet_3-e3k0nl": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.7,
+  "tp": -5.9,
+  "start": 0.47,
+  "end": -41.3,
+  "pause": 0.21,
+  "len": 3.26
+ },
+ "pet_3-1k1dh3l": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -18.9,
+  "tp": -3.6,
+  "start": 0.1,
+  "end": -33.4,
+  "pause": 0.37,
+  "len": 3
+ },
+ "pet_3-e4vvie": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20,
+  "tp": -2.4,
+  "start": 0.41,
+  "end": -46.4,
+  "pause": 0.57,
+  "len": 4.15
+ },
+ "pet_3-15izn8": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.4,
+  "tp": -6.1,
+  "start": 0.1,
+  "end": -35.1,
+  "pause": 0.79,
+  "len": 3.26
+ },
+ "pet_3-15us9dv": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.4,
+  "tp": -1.5,
+  "start": 0.11,
+  "end": -37.1,
+  "pause": 0.73,
+  "len": 3.82
+ },
+ "pet_3-99ltvz": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.1,
+  "tp": -4.4,
+  "start": 0.1,
+  "end": -42.5,
+  "pause": 0.33,
+  "len": 2.95
+ },
+ "yay-z8xn93": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.6,
+  "tp": -3.9,
+  "start": 0.13,
+  "end": -32.1,
+  "pause": 0.48,
+  "len": 3.65
+ },
+ "yay-1n495bi": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.5,
+  "tp": -4.1,
+  "start": 0.16,
+  "end": -25.8,
+  "pause": 0.59,
+  "len": 3.5
+ },
+ "yay-ma8kxu": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.1,
+  "tp": -1.4,
+  "start": 0.13,
+  "end": -38.6,
+  "pause": 0.64,
+  "len": 3.6
+ },
+ "yay-od7huv": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20,
+  "tp": -4.4,
+  "start": 0.14,
+  "end": -27.9,
+  "pause": 0.71,
+  "len": 4.06
+ },
+ "yay-18uztni": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.6,
+  "tp": -5.1,
+  "start": 0.12,
+  "end": -33.3,
+  "pause": 0.93,
+  "len": 4.66
+ },
+ "yay-a1h4ep": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.6,
+  "tp": -3.8,
+  "start": 0.15,
+  "end": -27.3,
+  "pause": 0.89,
+  "len": 3.86
+ },
+ "yay-1wgukmy": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.2,
+  "tp": -5.5,
+  "start": 0.13,
+  "end": -31.3,
+  "pause": 0.68,
+  "len": 3.41
+ },
+ "yay-j9em41": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.1,
+  "tp": -2.7,
+  "start": 0.15,
+  "end": -31,
+  "pause": 0.55,
+  "len": 3.31
+ },
+ "yay-8pnhf8": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.3,
+  "tp": -3.9,
+  "start": 0.15,
+  "end": -33.8,
+  "pause": 0.5,
+  "len": 3.05
+ },
+ "yay-15v4avc": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.3,
+  "tp": -3.5,
+  "start": 0.15,
+  "end": -30,
+  "pause": 0.71,
+  "len": 3.36
+ },
+ "yay-wt6hv": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.3,
+  "tp": -4.4,
+  "start": 0.17,
+  "end": -34.3,
+  "pause": 0.67,
+  "len": 3.14
+ },
+ "yay-85z9r": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -18,
+  "tp": -2.4,
+  "start": 0.12,
+  "end": -32.5,
+  "pause": 0.32,
+  "len": 3
+ },
+ "yay-94wgbn": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.6,
+  "tp": -3,
+  "start": 0.12,
+  "end": -26.7,
+  "pause": 0.38,
+  "len": 2.81
+ },
+ "yay-z36siz": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.4,
+  "tp": -2.9,
+  "start": 0.17,
+  "end": -20.4,
+  "pause": 0.51,
+  "len": 3.22
+ },
+ "yay-1isyw3w": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.5,
+  "tp": -3.6,
+  "start": 0.17,
+  "end": -31.6,
+  "pause": 0.43,
+  "len": 2.86
+ },
+ "yay-l9iz9m": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.1,
+  "tp": -4,
+  "start": 0.15,
+  "end": -30.7,
+  "pause": 0.72,
+  "len": 3.5
+ },
+ "yay-1gxhuw9": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -18.3,
+  "tp": -1.9,
+  "start": 0.13,
+  "end": -17.8,
+  "pause": 0.69,
+  "len": 3
+ },
+ "yay-1hlvqx4": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.4,
+  "tp": -3,
+  "start": 0.12,
+  "end": -39.4,
+  "pause": 0.74,
+  "len": 3.22
+ },
+ "yay-r664ve": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20,
+  "tp": -4.2,
+  "start": 0.14,
+  "end": -27.5,
+  "pause": 0.71,
+  "len": 3.22
+ },
+ "yay-1qw9w9h": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.8,
+  "tp": -5.3,
+  "start": 0.13,
+  "end": -37.5,
+  "pause": 0.35,
+  "len": 3
+ },
+ "yay_name-mpwhyj": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.6,
+  "tp": -4.8,
+  "start": 0.06,
+  "end": -18.6,
+  "pause": 0.07,
+  "len": 2.16
+ },
+ "yay_name-exfwm2": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.6,
+  "tp": -4.4,
+  "start": 0.06,
+  "end": -19.3,
+  "pause": 0.16,
+  "len": 2.5
+ },
+ "yay_name-10m7kfl": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.8,
+  "tp": -5.1,
+  "start": 0.06,
+  "end": -9.2,
+  "pause": 0.16,
+  "len": 3
+ },
+ "yay_name-12obuk5": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.8,
+  "tp": -6.5,
+  "start": 0.11,
+  "end": -25.6,
+  "pause": 0.09,
+  "len": 2.35
+ },
+ "yay_name-1d1aemz": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.9,
+  "tp": -4.8,
+  "start": 0.06,
+  "end": -18.2,
+  "pause": 0.12,
+  "len": 2.16
+ },
+ "yay_name-f94i89": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.2,
+  "tp": -7.5,
+  "start": 0.11,
+  "end": -37.1,
+  "pause": 0.08,
+  "len": 2.21
+ },
+ "yay_name-1ts294": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.5,
+  "tp": -3.1,
+  "start": 0.06,
+  "end": -7,
+  "pause": 0.13,
+  "len": 2.9
+ },
+ "yay_name-vivrt3": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -23.4,
+  "tp": -5.9,
+  "start": 0.11,
+  "end": -13.6,
+  "pause": 0.08,
+  "len": 2.06
+ },
+ "yay_name-14yvp06": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.8,
+  "tp": -6.2,
+  "start": 0.11,
+  "end": -16.6,
+  "pause": 0.2,
+  "len": 2.76
+ },
+ "yay_name-shanr2": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.6,
+  "tp": -4.9,
+  "start": 0.47,
+  "end": -39.4,
+  "pause": 0.1,
+  "len": 3.05
+ },
+ "yay_home-1x0b85s": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -26.1,
+  "tp": -8.3,
+  "start": 0.06,
+  "end": -18.2,
+  "pause": 0.05,
+  "len": 2.66
+ },
+ "yay_home-8zwoe3": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -23.3,
+  "tp": -5.6,
+  "start": 0.45,
+  "end": -25.5,
+  "pause": 0.07,
+  "len": 3.86
+ },
+ "yay_home-1g6g2mw": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.9,
+  "tp": -6.8,
+  "start": 0.45,
+  "end": -21.6,
+  "pause": 0.1,
+  "len": 3.05
+ },
+ "yay_home-9rjc96": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.6,
+  "tp": -3.7,
+  "start": 0.11,
+  "end": -32.5,
+  "pause": 0.1,
+  "len": 3.05
+ },
+ "yay_home-24jynu": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.7,
+  "tp": -2.9,
+  "start": 0.11,
+  "end": -29.3,
+  "pause": 0.14,
+  "len": 3
+ },
+ "yay_home-qqq93v": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.7,
+  "tp": -5,
+  "start": 0.06,
+  "end": -13.8,
+  "pause": 0.13,
+  "len": 2.4
+ },
+ "yay_home-192car4": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -23.7,
+  "tp": -7.2,
+  "start": 0.11,
+  "end": -34.5,
+  "pause": 0.2,
+  "len": 3.05
+ },
+ "yay_home-6eb4m9": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.5,
+  "tp": -4.3,
+  "start": 0.06,
+  "end": -17.6,
+  "pause": 0.12,
+  "len": 2.4
+ },
+ "yay_home-ijyee3": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -23,
+  "tp": -6.1,
+  "start": 0.07,
+  "end": -24.1,
+  "pause": 0.52,
+  "len": 4.15
+ },
+ "name_ask-1dtq1yd": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20,
+  "tp": -6.1,
+  "start": 0.46,
+  "end": -29.7,
+  "pause": 0.15,
+  "len": 3.55
+ },
+ "yay_home-1dpyfo6": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.9,
+  "tp": -4,
+  "start": 0.46,
+  "end": -27,
+  "pause": 0.14,
+  "len": 3.86
+ },
+ "name_ask-19gkwlk": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.9,
+  "tp": -7.8,
+  "start": 0.44,
+  "end": -35.6,
+  "pause": 0.15,
+  "len": 2.86
+ },
+ "name_ask-9rtzj7": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -23,
+  "tp": -7.7,
+  "start": 0.81,
+  "end": -43.1,
+  "pause": 0.15,
+  "len": 3.86
+ },
+ "name_ask-d7s0r7": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.8,
+  "tp": -4.7,
+  "start": 0.47,
+  "end": -27,
+  "pause": 0.14,
+  "len": 3.7
+ },
+ "name_ask-rx4mo1": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -24.1,
+  "tp": -7.7,
+  "start": 0.44,
+  "end": -33.6,
+  "pause": 0.08,
+  "len": 2.81
+ },
+ "name_ask-1bahfka": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.3,
+  "tp": -5.9,
+  "start": 0.47,
+  "end": -27,
+  "pause": 0.06,
+  "len": 2.81
+ },
+ "name_ask-1o4e9uk": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -23.4,
+  "tp": -8.6,
+  "start": 0.45,
+  "end": -36.6,
+  "pause": 0.05,
+  "len": 2.76
+ },
+ "name_ask-1r1h2d9": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.5,
+  "tp": -4,
+  "start": 0.26,
+  "end": -27.1,
+  "pause": 0.16,
+  "len": 2.81
+ },
+ "name_ask-a8h2br": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.3,
+  "tp": -7.1,
+  "start": 0.39,
+  "end": -19.7,
+  "pause": 0.05,
+  "len": 2.71
+ },
+ "name_ask-1e0u0w4": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.7,
+  "tp": -7.8,
+  "start": 0.46,
+  "end": -40,
+  "pause": 0.11,
+  "len": 3
+ },
+ "name_need-1mc3h6t": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.2,
+  "tp": -6.2,
+  "start": 0.11,
+  "end": -32,
+  "pause": 0.14,
+  "len": 2.06
+ },
+ "name_need-16n1qti": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.8,
+  "tp": -4.2,
+  "start": 0.12,
+  "end": -26.2,
+  "pause": 0.08,
+  "len": 2.5
+ },
+ "name_need-14fv750": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.6,
+  "tp": -6.7,
+  "start": 0.11,
+  "end": -21.7,
+  "pause": 0.08,
+  "len": 2.35
+ },
+ "name_need-16p2ark": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.6,
+  "tp": -8.5,
+  "start": 0.11,
+  "end": -28.8,
+  "pause": 0.1,
+  "len": 2.3
+ },
+ "name_need-156pz33": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.4,
+  "tp": -5.4,
+  "start": 0.04,
+  "end": -27.9,
+  "pause": 0.1,
+  "len": 2.16
+ },
+ "name_need-1cg7md6": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21,
+  "tp": -7.3,
+  "start": 0.04,
+  "end": -19.5,
+  "pause": 0.17,
+  "len": 2.06
+ },
+ "name_need-uaxz7m": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -17.8,
+  "tp": -3.7,
+  "start": 0.09,
+  "end": -25.3,
+  "pause": 0.08,
+  "len": 2.21
+ },
+ "name_need-1susivw": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.7,
+  "tp": -3.6,
+  "start": 0.11,
+  "end": -19.8,
+  "pause": 0.12,
+  "len": 2.02
+ },
+ "name_need-xxp7y5": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -18.2,
+  "tp": -4.9,
+  "start": 0.11,
+  "end": -32.8,
+  "pause": 0.24,
+  "len": 2.71
+ },
+ "name_need-1lb0whx": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.6,
+  "tp": -5.2,
+  "start": 0.04,
+  "end": -16.5,
+  "pause": 0.15,
+  "len": 2.86
+ },
+ "name_keys-bvmqw3": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.2,
+  "tp": -4.5,
+  "start": 0.64,
+  "end": -34.4,
+  "pause": 0.15,
+  "len": 3.36
+ },
+ "letter-91nkhb": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.5,
+  "tp": -5.4,
+  "start": 0.51,
+  "end": -25.8,
+  "pause": 0.28,
+  "len": 3.26
+ },
+ "letter-1bjnaqk": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.5,
+  "tp": -7.8,
+  "start": 0.06,
+  "end": -25.7,
+  "pause": 0.41,
+  "len": 3.41
+ },
+ "letter-h8vyq9": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -18.6,
+  "tp": -0.6,
+  "start": 0.06,
+  "end": -23.4,
+  "pause": 0.44,
+  "len": 2.62
+ },
+ "letter-1e2jgss": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.4,
+  "tp": -5.7,
+  "start": 0.07,
+  "end": -32.1,
+  "pause": 0.61,
+  "len": 3.14
+ },
+ "letter-10htld0": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.4,
+  "tp": -3.9,
+  "start": 0.18,
+  "end": -19.8,
+  "pause": 0.45,
+  "len": 3.5
+ },
+ "letter-gki8z9": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -23.4,
+  "tp": -6.5,
+  "start": 0.43,
+  "end": -25.3,
+  "pause": 0.74,
+  "len": 3.55
+ },
+ "letter-awq7y5": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.2,
+  "tp": -4,
+  "start": 0.1,
+  "end": -27,
+  "pause": 0.38,
+  "len": 2.81
+ },
+ "letter-ouobtx": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.8,
+  "tp": -1.4,
+  "start": 0.48,
+  "end": -37.2,
+  "pause": 1.21,
+  "len": 5.35
+ },
+ "letter-1bu4ce2": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.8,
+  "tp": -4.3,
+  "start": 0.82,
+  "end": -27.3,
+  "pause": 0.13,
+  "len": 2.81
+ },
+ "letter-1cc0h1d": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -17.7,
+  "tp": -2.3,
+  "start": 0.78,
+  "end": -39,
+  "pause": 0.49,
+  "len": 2.66
+ },
+ "letter-19b0v4x": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.6,
+  "tp": -3.6,
+  "start": 0.33,
+  "end": -45,
+  "pause": 0.84,
+  "len": 4.06
+ },
+ "letter-12xmn8o": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.2,
+  "tp": -5.1,
+  "start": 0.15,
+  "end": -24.3,
+  "pause": 0.53,
+  "len": 2.86
+ },
+ "letter-jozcwt": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.6,
+  "tp": -3.3,
+  "start": 0.28,
+  "end": -27.6,
+  "pause": 0.22,
+  "len": 2.76
+ },
+ "letter-1y7k345": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -17.4,
+  "tp": -1.5,
+  "start": 0.5,
+  "end": -39.2,
+  "pause": 0.07,
+  "len": 3.86
+ },
+ "letter-1o073c5": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22,
+  "tp": -0.4,
+  "start": 0.5,
+  "end": -25.5,
+  "pause": 0.47,
+  "len": 3.6
+ },
+ "letter-1hvz36u": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.4,
+  "tp": -2.6,
+  "start": 0.18,
+  "end": -23.8,
+  "pause": 0.52,
+  "len": 3.5
+ },
+ "letter-yxonzr": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.9,
+  "tp": -6,
+  "start": 0.1,
+  "end": -22,
+  "pause": 0.96,
+  "len": 4.7
+ },
+ "letter-3w8nvv": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.2,
+  "tp": -5.7,
+  "start": 0.4,
+  "end": -25.1,
+  "pause": 0.45,
+  "len": 4.51
+ },
+ "letter-qdot87": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.2,
+  "tp": -3.9,
+  "start": 0.09,
+  "end": -30.8,
+  "pause": 0.36,
+  "len": 3.7
+ },
+ "letter-lpzf10": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.2,
+  "tp": -4.7,
+  "start": 0.07,
+  "end": -31.6,
+  "pause": 0.18,
+  "len": 2.5
+ },
+ "letter-1srb3j9": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.4,
+  "tp": -6.5,
+  "start": 0.1,
+  "end": -29.1,
+  "pause": 0.31,
+  "len": 2.3
+ },
+ "letter-nuieom": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -26.2,
+  "tp": -8.5,
+  "start": 0.06,
+  "end": -19.2,
+  "pause": 0.48,
+  "len": 3.96
+ },
+ "letter-t924y1": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -23.8,
+  "tp": -7,
+  "start": 0.43,
+  "end": -27.5,
+  "pause": 0.44,
+  "len": 3.91
+ },
+ "letter-1fj20gc": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -23.2,
+  "tp": -3.2,
+  "start": 0.46,
+  "end": -28.3,
+  "pause": 0.21,
+  "len": 2.9
+ },
+ "letter-1n81rqd": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22,
+  "tp": -5.5,
+  "start": 0.46,
+  "end": -31.2,
+  "pause": 0.52,
+  "len": 4.42
+ },
+ "name_hi-1q09ogn": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.5,
+  "tp": -4.1,
+  "start": 0.14,
+  "end": -23.4,
+  "pause": 0.13,
+  "len": 2.76
+ },
+ "letter-i3qt3t": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -17.6,
+  "tp": -5,
+  "start": 0.04,
+  "end": -15.4,
+  "pause": 0.08,
+  "len": 3.14
+ },
+ "name_hi-pgnnye": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.2,
+  "tp": -3.8,
+  "start": 0.11,
+  "end": -28.7,
+  "pause": 0.26,
+  "len": 3
+ },
+ "name_hi-kwo2ty": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.4,
+  "tp": -4.6,
+  "start": 0.11,
+  "end": -30,
+  "pause": 0.47,
+  "len": 2.9
+ },
+ "name_hi-h4oaiw": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.5,
+  "tp": -4.1,
+  "start": 0.14,
+  "end": -28.4,
+  "pause": 0.2,
+  "len": 3.86
+ },
+ "name_hi-g2bvfk": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.1,
+  "tp": -4,
+  "start": 0.12,
+  "end": -25.8,
+  "pause": 0.84,
+  "len": 3.91
+ },
+ "name_hi-u637cs": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.8,
+  "tp": -4.6,
+  "start": 0.14,
+  "end": -24.1,
+  "pause": 0.4,
+  "len": 2.66
+ },
+ "name_hi-1f4s337": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -18.9,
+  "tp": -2.5,
+  "start": 0.13,
+  "end": -26.6,
+  "pause": 0.31,
+  "len": 3.31
+ },
+ "name_hi-dxcxsy": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.2,
+  "tp": -3.9,
+  "start": 0.12,
+  "end": -185.2,
+  "pause": 0.61,
+  "len": 3.74
+ },
+ "name_hi-1pt6297": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -18.6,
+  "tp": -1.8,
+  "start": 0.12,
+  "end": -32.1,
+  "pause": 0.47,
+  "len": 3.65
+ },
+ "name_skip-h4oaiw": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.9,
+  "tp": -5.5,
+  "start": 0.12,
+  "end": -34.4,
+  "pause": 0.19,
+  "len": 3.46
+ },
+ "name_hi-1wd87t": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19,
+  "tp": -2.9,
+  "start": 0.14,
+  "end": -38.3,
+  "pause": 0.59,
+  "len": 3.05
+ },
+ "name_skip-1q09ogn": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.6,
+  "tp": -5.9,
+  "start": 0.12,
+  "end": -20.3,
+  "pause": 0.3,
+  "len": 3.46
+ },
+ "name_skip-pgnnye": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20,
+  "tp": -3.7,
+  "start": 0.16,
+  "end": -32.1,
+  "pause": 0.37,
+  "len": 2.66
+ },
+ "name_skip-u637cs": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.1,
+  "tp": -4.6,
+  "start": 0.12,
+  "end": -13.6,
+  "pause": 0.15,
+  "len": 2.45
+ },
+ "name_skip-kwo2ty": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.4,
+  "tp": -4.6,
+  "start": 0.11,
+  "end": -30,
+  "pause": 0.47,
+  "len": 2.9
+ },
+ "name_skip-g2bvfk": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22,
+  "tp": -5.3,
+  "start": 0.14,
+  "end": -23.8,
+  "pause": 0.27,
+  "len": 2.81
+ },
+ "name_skip-1wd87t": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.1,
+  "tp": -5.8,
+  "start": 0.11,
+  "end": -25,
+  "pause": 0.33,
+  "len": 3.36
+ },
+ "name_skip-1f4s337": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -18.9,
+  "tp": -2.5,
+  "start": 0.13,
+  "end": -26.6,
+  "pause": 0.31,
+  "len": 3.31
+ },
+ "name_skip-1pt6297": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20,
+  "tp": -3.7,
+  "start": 0.14,
+  "end": -27,
+  "pause": 0.6,
+  "len": 3
+ },
+ "castle_go-d182qh": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20,
+  "tp": -3.3,
+  "start": 0.12,
+  "end": -40.7,
+  "pause": 0.07,
+  "len": 2.45
+ },
+ "name_skip-dxcxsy": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.4,
+  "tp": -3.1,
+  "start": 0.14,
+  "end": -32.5,
+  "pause": 0.52,
+  "len": 3.05
+ },
+ "castle_empty-asjppy": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.8,
+  "tp": -3.1,
+  "start": 0.56,
+  "end": -27.7,
+  "pause": 0.5,
+  "len": 6.1
+ },
+ "castle_go-yu2omk": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.3,
+  "tp": -5.2,
+  "start": 0.06,
+  "end": -17.1,
+  "pause": 0.19,
+  "len": 2.45
+ },
+ "castle_go-dequjr": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.4,
+  "tp": -6.7,
+  "start": 0.06,
+  "end": -18.8,
+  "pause": 0.07,
+  "len": 1.94
+ },
+ "castle_go-1u7aq8k": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.2,
+  "tp": -6.9,
+  "start": 0.06,
+  "end": -14,
+  "pause": 0.1,
+  "len": 2.16
+ },
+ "castle_go-1ydnyi5": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.2,
+  "tp": -5.7,
+  "start": 0.11,
+  "end": -32.6,
+  "pause": 0.16,
+  "len": 2.71
+ },
+ "castle_go-1hp38k4": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.5,
+  "tp": -6.5,
+  "start": 0.06,
+  "end": -29.9,
+  "pause": 0.09,
+  "len": 2.16
+ },
+ "castle_go-1sfqp0z": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -23.3,
+  "tp": -7.3,
+  "start": 0.06,
+  "end": -25.1,
+  "pause": 0.06,
+  "len": 1.85
+ },
+ "castle_go-7f7tfg": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.9,
+  "tp": -5.6,
+  "start": 0.12,
+  "end": -25,
+  "pause": 0.13,
+  "len": 2.62
+ },
+ "castle_go-1biemf9": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.9,
+  "tp": -4.3,
+  "start": 0.18,
+  "end": -38.3,
+  "pause": 0.25,
+  "len": 3.36
+ },
+ "castle_go-1g4848e": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.7,
+  "tp": -5.1,
+  "start": 0.11,
+  "end": -20.4,
+  "pause": 0.08,
+  "len": 2.62
+ },
+ "castle_go-8t0n0l": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22,
+  "tp": -6.1,
+  "start": 0.11,
+  "end": -18.6,
+  "pause": 0.06,
+  "len": 1.85
+ },
+ "castle_go-cdf2jq": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.1,
+  "tp": -4.4,
+  "start": 0.18,
+  "end": -37.3,
+  "pause": 0.25,
+  "len": 3.26
+ },
+ "castle_go-1gc2p3h": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.1,
+  "tp": -5.6,
+  "start": 0.11,
+  "end": -28.2,
+  "pause": 0.1,
+  "len": 2.26
+ },
+ "castle_go-tg9wvy": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.5,
+  "tp": -5,
+  "start": 0.11,
+  "end": -29.2,
+  "pause": 0.08,
+  "len": 2.66
+ },
+ "castle_go-1faa5z0": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.8,
+  "tp": -3.7,
+  "start": 0.1,
+  "end": -22.4,
+  "pause": 0.06,
+  "len": 2.26
+ },
+ "castle_go-1hv6wak": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.9,
+  "tp": -6.1,
+  "start": 0.06,
+  "end": -20.3,
+  "pause": 0.06,
+  "len": 1.85
+ },
+ "castle_go-1kq0d4b": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -23.6,
+  "tp": -6.2,
+  "start": 0.06,
+  "end": -21.8,
+  "pause": 0.38,
+  "len": 2.26
+ },
+ "castle_go-12jdz4d": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.5,
+  "tp": -5.9,
+  "start": 0.11,
+  "end": -26.3,
+  "pause": 0.08,
+  "len": 2.45
+ },
+ "castle_go-out2dj": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22,
+  "tp": -6.6,
+  "start": 0.11,
+  "end": -19.8,
+  "pause": 0.1,
+  "len": 2.45
+ },
+ "castle_new-1ab6j2": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.8,
+  "tp": -3.5,
+  "start": 0.11,
+  "end": -18.2,
+  "pause": 0.73,
+  "len": 4.25
+ },
+ "castle_go-1s3auqq": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.6,
+  "tp": -4.7,
+  "start": 0.12,
+  "end": -24.5,
+  "pause": 0.13,
+  "len": 2.3
+ },
+ "castle_new-16jkwoj": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.1,
+  "tp": -4,
+  "start": 0.09,
+  "end": -28.3,
+  "pause": 0.7,
+  "len": 3.6
+ },
+ "castle_new-1tyun1i": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.4,
+  "tp": -3.2,
+  "start": 0.09,
+  "end": -17.9,
+  "pause": 0.68,
+  "len": 3.46
+ },
+ "castle_new-16bmote": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.8,
+  "tp": -2.3,
+  "start": 0.09,
+  "end": -24.7,
+  "pause": 0.7,
+  "len": 3.6
+ },
+ "castle_new-yqw0so": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.7,
+  "tp": -2.6,
+  "start": 0.09,
+  "end": -30.6,
+  "pause": 0.67,
+  "len": 3.82
+ },
+ "castle_new-8f0067": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.6,
+  "tp": -3.3,
+  "start": 0.11,
+  "end": -26.3,
+  "pause": 0.68,
+  "len": 4.06
+ },
+ "castle_new-109za30": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19,
+  "tp": -0.5,
+  "start": 0.11,
+  "end": -27.6,
+  "pause": 0.39,
+  "len": 3.55
+ },
+ "castle_new-1xuij4n": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.9,
+  "tp": -5,
+  "start": 0.11,
+  "end": -23.5,
+  "pause": 0.56,
+  "len": 4.06
+ },
+ "castle_new-1to6pup": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21,
+  "tp": -4.1,
+  "start": 0.08,
+  "end": -17.8,
+  "pause": 0.61,
+  "len": 3.41
+ },
+ "castle_new-1e1gwpk": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -18.1,
+  "tp": -0.3,
+  "start": 0.11,
+  "end": -35.5,
+  "pause": 0.6,
+  "len": 3.6
+ },
+ "castle_back-1dhi837": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -17.7,
+  "tp": -3.1,
+  "start": 0.06,
+  "end": -16.6,
+  "pause": 0.15,
+  "len": 1.85
+ },
+ "castle_friends-1detsar": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.4,
+  "tp": -5.3,
+  "start": 0.82,
+  "end": -21.2,
+  "pause": 0.14,
+  "len": 2.66
+ },
+ "castle_hello-11nku43": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.6,
+  "tp": -1.7,
+  "start": 0.2,
+  "end": -29.2,
+  "pause": 0.07,
+  "len": 1.3
+ },
+ "castle_acts-1954obp": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.5,
+  "tp": -5.5,
+  "start": 0.07,
+  "end": -31.7,
+  "pause": 0.34,
+  "len": 2.86
+ },
+ "castle_hello-h2kxph": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.1,
+  "tp": -1.7,
+  "start": 0.16,
+  "end": -38.4,
+  "pause": 0.08,
+  "len": 1.25
+ },
+ "castle_hello-1hsozvu": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -23.4,
+  "tp": -4.7,
+  "start": 0.1,
+  "end": -21.9,
+  "pause": 0.12,
+  "len": 1.2
+ },
+ "castle_hello-1w0h7cl": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -16.8,
+  "tp": -1.2,
+  "start": 0.16,
+  "end": -38,
+  "pause": 0.03,
+  "len": 1.25
+ },
+ "castle_hello-fw4fso": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -18,
+  "tp": -1.7,
+  "start": 0.16,
+  "end": -26,
+  "pause": 0.05,
+  "len": 1.3
+ },
+ "castle_hello-1ku6mev": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.9,
+  "tp": -3.9,
+  "start": 0.12,
+  "end": -28.5,
+  "pause": 0.05,
+  "len": 1.06
+ },
+ "castle_hello-10in2ba": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.2,
+  "tp": -5.6,
+  "start": 0.16,
+  "end": -12.6,
+  "pause": 0.03,
+  "len": 1.1
+ },
+ "castle_hello-ul1svv": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -17.5,
+  "tp": -2.2,
+  "start": 0.13,
+  "end": -28.4,
+  "pause": 0.08,
+  "len": 1.46
+ },
+ "castle_hello-1put6gx": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19,
+  "tp": -4.4,
+  "start": 0.12,
+  "end": -20.8,
+  "pause": 0.02,
+  "len": 1.46
+ },
+ "castle_hello-1qdt5u6": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.4,
+  "tp": -4.7,
+  "start": 0.11,
+  "end": -30,
+  "pause": 0.1,
+  "len": 1.2
+ },
+ "castle_mystery-1fz9wec": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.1,
+  "tp": -6.3,
+  "start": 0.15,
+  "end": -29.4,
+  "pause": 0.5,
+  "len": 2.95
+ },
+ "eat-fkd4iq": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.8,
+  "tp": -4.1,
+  "start": 0.12,
+  "end": -13.8,
+  "pause": 0.39,
+  "len": 3.6
+ },
+ "eat-c4dj9g": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.3,
+  "tp": -5.6,
+  "start": 0.09,
+  "end": -24.4,
+  "pause": 0.29,
+  "len": 3.46
+ },
+ "eat-3ba938": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.8,
+  "tp": -7.9,
+  "start": 0.06,
+  "end": -22,
+  "pause": 0.32,
+  "len": 3.5
+ },
+ "eat-163tjs4": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22,
+  "tp": -7.2,
+  "start": 0.06,
+  "end": -14.1,
+  "pause": 0.34,
+  "len": 3.5
+ },
+ "eat-1fenhf0": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.9,
+  "tp": -5.9,
+  "start": 0.06,
+  "end": -24.8,
+  "pause": 0.71,
+  "len": 4.25
+ },
+ "eat-1wdtbnu": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.8,
+  "tp": -5.1,
+  "start": 0.05,
+  "end": -14.2,
+  "pause": 0.74,
+  "len": 3.46
+ },
+ "eat-8ofsrf": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.9,
+  "tp": -5.8,
+  "start": 0.47,
+  "end": -31.5,
+  "pause": 0.51,
+  "len": 3.5
+ },
+ "eat-uwuqjf": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -18.1,
+  "tp": -4,
+  "start": 0.11,
+  "end": -10.8,
+  "pause": 0.35,
+  "len": 3.5
+ },
+ "eat-1sgtgrp": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21,
+  "tp": -5.8,
+  "start": 0.09,
+  "end": -31.5,
+  "pause": 0.47,
+  "len": 3.86
+ },
+ "eat-j8lg2s": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.2,
+  "tp": -3.8,
+  "start": 0.47,
+  "end": -32.2,
+  "pause": 0.91,
+  "len": 4.25
+ },
+ "pet-fbyx3j": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -18.2,
+  "tp": -2.8,
+  "start": 0.11,
+  "end": -22.1,
+  "pause": 0.1,
+  "len": 1.85
+ },
+ "pet-mhnucq": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -23.4,
+  "tp": -7,
+  "start": 0.13,
+  "end": -33,
+  "pause": 0.21,
+  "len": 2.26
+ },
+ "eat_fact_flamingo-nopkgh": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.4,
+  "tp": -6,
+  "start": 0.6,
+  "end": -21.2,
+  "pause": 0.16,
+  "len": 3.22
+ },
+ "pet-q38eiy": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -23.2,
+  "tp": -9.5,
+  "start": 0.1,
+  "end": -18,
+  "pause": 0.07,
+  "len": 1.61
+ },
+ "pet-1veetzg": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -23,
+  "tp": -6.6,
+  "start": 0.13,
+  "end": -29,
+  "pause": 0.1,
+  "len": 2.26
+ },
+ "pet-168hi6q": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.3,
+  "tp": -6,
+  "start": 0.46,
+  "end": -18.3,
+  "pause": 0.15,
+  "len": 2.16
+ },
+ "pet-y6di4v": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.1,
+  "tp": -5.2,
+  "start": 0.46,
+  "end": -31.4,
+  "pause": 0.17,
+  "len": 2.5
+ },
+ "pet-1jjapov": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21,
+  "tp": -4.4,
+  "start": 0.48,
+  "end": -34,
+  "pause": 0.09,
+  "len": 2.3
+ },
+ "pet-xeik2k": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.5,
+  "tp": -7.6,
+  "start": 0.47,
+  "end": -28.4,
+  "pause": 0.15,
+  "len": 2.16
+ },
+ "pet-bhs8dh": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.5,
+  "tp": -5.2,
+  "start": 0.78,
+  "end": -32.4,
+  "pause": 0.1,
+  "len": 3.26
+ },
+ "play-vxfwkv": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.4,
+  "tp": -7.4,
+  "start": 0.1,
+  "end": -43.2,
+  "pause": 0.46,
+  "len": 3.91
+ },
+ "pet-rbin20": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.3,
+  "tp": -2.6,
+  "start": 0.48,
+  "end": -37.8,
+  "pause": 0.24,
+  "len": 2.16
+ },
+ "play-26wet2": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.6,
+  "tp": -4.2,
+  "start": 0.14,
+  "end": -35.9,
+  "pause": 0.42,
+  "len": 2.9
+ },
+ "play-1159bs1": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.7,
+  "tp": -6.1,
+  "start": 0.11,
+  "end": -25.5,
+  "pause": 0.42,
+  "len": 2.86
+ },
+ "play-195djtd": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.6,
+  "tp": -1.1,
+  "start": 0.09,
+  "end": -13.9,
+  "pause": 0.49,
+  "len": 3.7
+ },
+ "play-c08c5j": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.3,
+  "tp": -4.4,
+  "start": 0.1,
+  "end": -29.8,
+  "pause": 0.52,
+  "len": 3.1
+ },
+ "play-ur0oij": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.2,
+  "tp": -2.2,
+  "start": 0.1,
+  "end": -31.4,
+  "pause": 0.98,
+  "len": 4.46
+ },
+ "play-67pkxg": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21,
+  "tp": -1.6,
+  "start": 0.04,
+  "end": -22.4,
+  "pause": 0.46,
+  "len": 2.76
+ },
+ "play-eb20m2": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.5,
+  "tp": -3.1,
+  "start": 0.09,
+  "end": -37.8,
+  "pause": 0.63,
+  "len": 3.41
+ },
+ "play-ax2e45": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.4,
+  "tp": -4.3,
+  "start": 0.1,
+  "end": -13.4,
+  "pause": 0.42,
+  "len": 2.9
+ },
+ "play_seal-7jx2xx": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -16.5,
+  "tp": -0.1,
+  "start": 0.11,
+  "end": -23.9,
+  "pause": 0.56,
+  "len": 2.86
+ },
+ "play-a5dkua": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.8,
+  "tp": -3.2,
+  "start": 0.09,
+  "end": -24.8,
+  "pause": 0.66,
+  "len": 3.7
+ },
+ "play_hop-15xvhbq": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.2,
+  "tp": 0,
+  "start": 0.06,
+  "end": -28.2,
+  "pause": 0.4,
+  "len": 2.76
+ },
+ "play_hop-f2luhq": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.4,
+  "tp": -0.9,
+  "start": 0.44,
+  "end": -36.7,
+  "pause": 0.66,
+  "len": 3.86
+ },
+ "play_hop-1ohlhsj": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.8,
+  "tp": -4.5,
+  "start": 0.06,
+  "end": -26.7,
+  "pause": 0.71,
+  "len": 3.55
+ },
+ "play_hop-sko4wa": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.2,
+  "tp": -2.4,
+  "start": 0.06,
+  "end": -34.3,
+  "pause": 0.31,
+  "len": 3.1
+ },
+ "play_hop-1f7f2zk": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.1,
+  "tp": -2.8,
+  "start": 0.06,
+  "end": -37,
+  "pause": 0.36,
+  "len": 2.86
+ },
+ "play_hop-czgnx3": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.1,
+  "tp": -2.7,
+  "start": 0.06,
+  "end": -33.7,
+  "pause": 0.51,
+  "len": 3
+ },
+ "play_hop-e9exu4": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.8,
+  "tp": -5.6,
+  "start": 0.06,
+  "end": -20,
+  "pause": 0.47,
+  "len": 3
+ },
+ "play_hop-12kpzj": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.2,
+  "tp": -1.3,
+  "start": 0.41,
+  "end": -30.8,
+  "pause": 0.96,
+  "len": 4.1
+ },
+ "play_hop-1h2kdxx": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.5,
+  "tp": -5.2,
+  "start": 0.06,
+  "end": -20.3,
+  "pause": 0.61,
+  "len": 3.82
+ },
+ "play_hop-z0w43w": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.3,
+  "tp": -3.2,
+  "start": 0.07,
+  "end": -20.5,
+  "pause": 0.6,
+  "len": 3.22
+ },
+ "nap-1524yij": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -17.2,
+  "tp": 0.4,
+  "start": 0.15,
+  "end": -22.6,
+  "pause": 0.7,
+  "len": 4.7
+ },
+ "nap-1darg2u": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.7,
+  "tp": -5.2,
+  "start": 0.92,
+  "end": -21.6,
+  "pause": 0.71,
+  "len": 5.71
+ },
+ "nap-yr1od9": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.9,
+  "tp": -3.3,
+  "start": 0.43,
+  "end": -23.4,
+  "pause": 0.84,
+  "len": 5.16
+ },
+ "nap-1s7dush": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.3,
+  "tp": -6.6,
+  "start": 0.1,
+  "end": -23.9,
+  "pause": 0.38,
+  "len": 5.45
+ },
+ "nap-1aw8fy7": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.5,
+  "tp": -1.7,
+  "start": 0.1,
+  "end": -32.8,
+  "pause": 0.67,
+  "len": 4.61
+ },
+ "nap-dog1mf": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20,
+  "tp": -2.1,
+  "start": 1.07,
+  "end": -19.2,
+  "pause": 0.76,
+  "len": 5.5
+ },
+ "nap-1cwsjta": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.4,
+  "tp": -5.6,
+  "start": 0.99,
+  "end": -27.1,
+  "pause": 0.65,
+  "len": 5.16
+ },
+ "nap-13jv8y1": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.2,
+  "tp": -5.3,
+  "start": 0.1,
+  "end": -30.6,
+  "pause": 0.7,
+  "len": 5.06
+ },
+ "nap-1bqghag": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.1,
+  "tp": -3.6,
+  "start": 0.43,
+  "end": -29.9,
+  "pause": 1.07,
+  "len": 5.9
+ },
+ "nap-19ymqw6": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21,
+  "tp": -5.1,
+  "start": 0.62,
+  "end": -24.7,
+  "pause": 0.35,
+  "len": 5.54
+ },
+ "wake-7m8bid": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -17.7,
+  "tp": -1.6,
+  "start": 0.07,
+  "end": -36.2,
+  "pause": 0.09,
+  "len": 1.85
+ },
+ "wake-12714av": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -18.7,
+  "tp": -5.2,
+  "start": 0.06,
+  "end": -25.3,
+  "pause": 0.05,
+  "len": 1.46
+ },
+ "wake-8a0nsw": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.5,
+  "tp": -6.5,
+  "start": 0.09,
+  "end": -30.6,
+  "pause": 0.11,
+  "len": 1.8
+ },
+ "wake-ilepaz": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -23.3,
+  "tp": -9.3,
+  "start": 0.12,
+  "end": -11.4,
+  "pause": 0.06,
+  "len": 1.75
+ },
+ "wake-1waiq60": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.1,
+  "tp": -4.3,
+  "start": 0.1,
+  "end": -29.6,
+  "pause": 0.01,
+  "len": 1.8
+ },
+ "wake-1okmv4x": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.5,
+  "tp": -5.2,
+  "start": 0.1,
+  "end": -24.1,
+  "pause": 0.05,
+  "len": 1.56
+ },
+ "wake-1dp52k9": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -17.8,
+  "tp": -4.5,
+  "start": 0.13,
+  "end": -43.1,
+  "pause": 0.11,
+  "len": 1.66
+ },
+ "wake-5d2ylc": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -16.6,
+  "tp": -4.1,
+  "start": 0.12,
+  "end": -37.3,
+  "pause": 0.08,
+  "len": 1.61
+ },
+ "wake-pccypf": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -16,
+  "tp": -3.6,
+  "start": 0.11,
+  "end": -30.1,
+  "pause": 0,
+  "len": 1.51
+ },
+ "party_btn-elxqco": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.8,
+  "tp": -7.7,
+  "start": 0.11,
+  "end": -30,
+  "pause": 0.1,
+  "len": 1.42
+ },
+ "wake-wh1dbe": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -17.5,
+  "tp": -3,
+  "start": 0.06,
+  "end": -23.7,
+  "pause": 0.04,
+  "len": 1.66
+ },
+ "praise_1-163yjlw": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.2,
+  "tp": -5.9,
+  "start": 0.07,
+  "end": -19.1,
+  "pause": 0.04,
+  "len": 0.74
+ },
+ "party_tap-1x32v1d": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -24.4,
+  "tp": -7,
+  "start": 0.06,
+  "end": -17.9,
+  "pause": 0.17,
+  "len": 2.16
+ },
+ "party_start-vx9q6p": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.1,
+  "tp": -2,
+  "start": 0.5,
+  "end": -29,
+  "pause": 0.59,
+  "len": 3.7
+ },
+ "party_sticker-1p5jw87": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.2,
+  "tp": -3.6,
+  "start": 0.09,
+  "end": -22.6,
+  "pause": 0.29,
+  "len": 2.54
+ },
+ "praise_2-16o9v1b": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -16.5,
+  "tp": -4.5,
+  "start": 0.11,
+  "end": -28.1,
+  "pause": 0,
+  "len": 0.82
+ },
+ "praise_5-1nhz7pr": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -17.9,
+  "tp": -4.9,
+  "start": 0.11,
+  "end": -32.4,
+  "pause": 0.1,
+  "len": 0.7
+ },
+ "praise_4-14s0ytt": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.7,
+  "tp": -4.4,
+  "start": 0.09,
+  "end": -32.4,
+  "pause": 0.2,
+  "len": 1.3
+ },
+ "praise_3-1w24tfd": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.4,
+  "tp": -7.8,
+  "start": 0.09,
+  "end": -6.3,
+  "pause": 0,
+  "len": 0.74
+ },
+ "jag_oh-1uli8ip": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -17.6,
+  "tp": -0.3,
+  "start": 0.49,
+  "end": -28,
+  "pause": 0.54,
+  "len": 5.16
+ },
+ "praise_6-pk2bhr": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -18.5,
+  "tp": -7.4,
+  "start": 0.12,
+  "end": -3.7,
+  "pause": 0,
+  "len": 1.06
+ },
+ "jag_oh-1eju124": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.9,
+  "tp": -2.9,
+  "start": 0.12,
+  "end": -29.2,
+  "pause": 0.47,
+  "len": 6.1
+ },
+ "jag_why-v8x5br": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -23.8,
+  "tp": -6.6,
+  "start": 0.44,
+  "end": -34.5,
+  "pause": 0.51,
+  "len": 4.61
+ },
+ "jag_hint-1ndfg78": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.5,
+  "tp": -5.4,
+  "start": 0.07,
+  "end": -28.3,
+  "pause": 0.09,
+  "len": 1.85
+ },
+ "jag_miss-1fquvyx": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.6,
+  "tp": -4.1,
+  "start": 0.1,
+  "end": -23.1,
+  "pause": 0.21,
+  "len": 1.85
+ },
+ "jag_p1-lpvyia": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.6,
+  "tp": -5.6,
+  "start": 0.05,
+  "end": -31.7,
+  "pause": 0.7,
+  "len": 2.35
+ },
+ "jag_tap-1g9saq9": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.1,
+  "tp": -6.7,
+  "start": 0.09,
+  "end": -43.2,
+  "pause": 0.15,
+  "len": 4.06
+ },
+ "jag_p2-1qilg10": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.7,
+  "tp": -2.8,
+  "start": 0.11,
+  "end": -42.7,
+  "pause": 0.64,
+  "len": 3.86
+ },
+ "jag_p3-wva89n": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -18.7,
+  "tp": -4.9,
+  "start": 0.11,
+  "end": -36.7,
+  "pause": 0.51,
+  "len": 2.95
+ },
+ "jag_found-vy9pp0": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -17.8,
+  "tp": -2.3,
+  "start": 0.1,
+  "end": -31.1,
+  "pause": 0.12,
+  "len": 1.94
+ },
+ "jag_found-1aishyp": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.3,
+  "tp": -5.4,
+  "start": 0.47,
+  "end": -26.2,
+  "pause": 0.04,
+  "len": 2.4
+ },
+ "fla_oh-1fx7d2z": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22,
+  "tp": -5.9,
+  "start": 0.11,
+  "end": -27.9,
+  "pause": 0.26,
+  "len": 4.46
+ },
+ "fla_oh-10wu24w": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21,
+  "tp": -4.7,
+  "start": 0.05,
+  "end": -28.7,
+  "pause": 0.53,
+  "len": 4.15
+ },
+ "jag_p4-b3r1uj": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -18.2,
+  "tp": -3.6,
+  "start": 0.11,
+  "end": -37,
+  "pause": 0.43,
+  "len": 2.86
+ },
+ "fla_tap-vp4z67": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -23.2,
+  "tp": -5.4,
+  "start": 0.12,
+  "end": -34.7,
+  "pause": 0.37,
+  "len": 5.66
+ },
+ "fla_hint-itb6gv": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -23.7,
+  "tp": -4.2,
+  "start": 0.09,
+  "end": -20.4,
+  "pause": 0.11,
+  "len": 1.46
+ },
+ "fla_tap-1pcqv8e": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.5,
+  "tp": -5.3,
+  "start": 0.41,
+  "end": -24.7,
+  "pause": 0.39,
+  "len": 4.94
+ },
+ "fla_butterfly-1gnvrdz": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.6,
+  "tp": -2.6,
+  "start": 0.6,
+  "end": -37.6,
+  "pause": 0.68,
+  "len": 3.86
+ },
+ "fla_frog-98dq6i": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.5,
+  "tp": -3.4,
+  "start": 0.05,
+  "end": -21.3,
+  "pause": 0.58,
+  "len": 3.31
+ },
+ "fla_turtle-1lxurpt": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -18.8,
+  "tp": -1.2,
+  "start": 0.45,
+  "end": -20.6,
+  "pause": 0.48,
+  "len": 2.86
+ },
+ "fla_duck-kpwsvd": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.9,
+  "tp": -2.6,
+  "start": 0.1,
+  "end": -22.5,
+  "pause": 1.11,
+  "len": 3.46
+ },
+ "fla_found-qr7f5y": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -17.4,
+  "tp": -2.9,
+  "start": 0.09,
+  "end": -22.5,
+  "pause": 0.36,
+  "len": 2.81
+ },
+ "pan_oh-12in76t": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -23.3,
+  "tp": -5.4,
+  "start": 0.09,
+  "end": -18,
+  "pause": 0.61,
+  "len": 3.96
+ },
+ "fla_found-1j1k09r": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.3,
+  "tp": -3.8,
+  "start": 0.46,
+  "end": -30.4,
+  "pause": 0.59,
+  "len": 4.2
+ },
+ "pan_tap-1rd97kf": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.2,
+  "tp": -5.8,
+  "start": 0.1,
+  "end": -15.1,
+  "pause": 0.23,
+  "len": 2.35
+ },
+ "pan_oh-xsas8i": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21,
+  "tp": -3.7,
+  "start": 0.44,
+  "end": -39.9,
+  "pause": 0.47,
+  "len": 4.46
+ },
+ "n1-1oeu5ey": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.6,
+  "tp": -5.9,
+  "start": 0.11,
+  "end": -19.3,
+  "pause": 0,
+  "len": 0.46
+ },
+ "n2-pft6pk": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -17.9,
+  "tp": -7.6,
+  "start": 0.07,
+  "end": -16.7,
+  "pause": 0.01,
+  "len": 0.6
+ },
+ "pan_hint-d6jvdy": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.3,
+  "tp": -4.9,
+  "start": 0.07,
+  "end": -24.8,
+  "pause": 0.11,
+  "len": 1.85
+ },
+ "n4-lii6zw": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.6,
+  "tp": -7.3,
+  "start": 0.29,
+  "end": -21.4,
+  "pause": 0,
+  "len": 0.65
+ },
+ "n5-qi02d8": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -14.3,
+  "tp": 0,
+  "start": 0.14,
+  "end": -35.8,
+  "pause": 0,
+  "len": 0.6
+ },
+ "n3-5yzp46": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.3,
+  "tp": -6.4,
+  "start": 0.18,
+  "end": -4.4,
+  "pause": 0,
+  "len": 0.74
+ },
+ "n7-1r330z1": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.1,
+  "tp": -3.1,
+  "start": 0.14,
+  "end": -20.4,
+  "pause": 0.03,
+  "len": 0.55
+ },
+ "n6-1ng7qam": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -18.8,
+  "tp": -2.5,
+  "start": 0.12,
+  "end": -20.6,
+  "pause": 0.12,
+  "len": 0.7
+ },
+ "n9-1wvku9o": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -14.3,
+  "tp": -1.4,
+  "start": 0.06,
+  "end": -27.3,
+  "pause": 0,
+  "len": 0.82
+ },
+ "n8-1b83dv": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.9,
+  "tp": -7.3,
+  "start": 0.11,
+  "end": -28.8,
+  "pause": 0.06,
+  "len": 0.6
+ },
+ "n10-zb2ibz": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20,
+  "tp": -7.2,
+  "start": 0.17,
+  "end": -31.2,
+  "pause": 0.02,
+  "len": 0.86
+ },
+ "pan_five-x38cp9": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.6,
+  "tp": -2.4,
+  "start": 0.23,
+  "end": -38.6,
+  "pause": 0.8,
+  "len": 3.7
+ },
+ "pan_munch-1v902fd": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -15.8,
+  "tp": -1,
+  "start": 0.1,
+  "end": -25.2,
+  "pause": 0.44,
+  "len": 2.81
+ },
+ "gir_oh-1ypwzmh": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.1,
+  "tp": -5.5,
+  "start": 0.45,
+  "end": -22.9,
+  "pause": 0.55,
+  "len": 5.66
+ },
+ "gir_oh-actl4w": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.8,
+  "tp": -6.4,
+  "start": 0.52,
+  "end": -40.4,
+  "pause": 0.64,
+  "len": 5.26
+ },
+ "gir_tap-oi5hc6": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.8,
+  "tp": -5.1,
+  "start": 0.11,
+  "end": -16,
+  "pause": 0.78,
+  "len": 4.66
+ },
+ "gir_hint-z5srhd": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.5,
+  "tp": -5.5,
+  "start": 0.12,
+  "end": -26.8,
+  "pause": 0.08,
+  "len": 2.4
+ },
+ "gir_splash-8efndc": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.7,
+  "tp": -5.8,
+  "start": 0.08,
+  "end": -13.3,
+  "pause": 0.08,
+  "len": 1.25
+ },
+ "gir_more-fd6vfh": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -13.9,
+  "tp": -2.2,
+  "start": 0.07,
+  "end": -23.6,
+  "pause": 0,
+  "len": 0.91
+ },
+ "gir_full-nshlur": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -18.7,
+  "tp": -2.9,
+  "start": 0.46,
+  "end": -49.5,
+  "pause": 0.63,
+  "len": 3.82
+ },
+ "pea_oh-4ugumg": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -17.7,
+  "tp": -0.3,
+  "start": 0.49,
+  "end": -20.5,
+  "pause": 0.44,
+  "len": 4.46
+ },
+ "pea_oh-16hump1": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.3,
+  "tp": -3,
+  "start": 0.11,
+  "end": -24.4,
+  "pause": 0.6,
+  "len": 5.35
+ },
+ "pea_tap-k1kn6e": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.7,
+  "tp": -8.3,
+  "start": 0.1,
+  "end": -28,
+  "pause": 0.16,
+  "len": 2.26
+ },
+ "pea_hint-1k7sftw": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -24.1,
+  "tp": -6.2,
+  "start": 0.05,
+  "end": -31.5,
+  "pause": 0.13,
+  "len": 2.16
+ },
+ "red-1gqm1d3": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -14.7,
+  "tp": -1.3,
+  "start": 0.1,
+  "end": -34.8,
+  "pause": 0,
+  "len": 0.7
+ },
+ "orange-r6p63i": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -18,
+  "tp": -3.6,
+  "start": 0.11,
+  "end": -15,
+  "pause": 0.03,
+  "len": 0.82
+ },
+ "yellow-av8i8o": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -14.7,
+  "tp": -1.8,
+  "start": 0.83,
+  "end": -26.7,
+  "pause": 0,
+  "len": 1.46
+ },
+ "green-3aqg1z": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -18.2,
+  "tp": -7,
+  "start": 0.87,
+  "end": -20.8,
+  "pause": 0.01,
+  "len": 1.56
+ },
+ "purple-13cc5ne": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.3,
+  "tp": -2.4,
+  "start": 0.1,
+  "end": -33.5,
+  "pause": 0.08,
+  "len": 0.74
+ },
+ "blue-1vg8izo": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -16.6,
+  "tp": -3.9,
+  "start": 0.87,
+  "end": -32.1,
+  "pause": 0,
+  "len": 1.56
+ },
+ "che_why-11p5uc8": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -23.4,
+  "tp": -3.2,
+  "start": 0.11,
+  "end": -28.3,
+  "pause": 0.82,
+  "len": 3.41
+ },
+ "pea_done-7k9kiw": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.2,
+  "tp": -2.3,
+  "start": 0.06,
+  "end": -12,
+  "pause": 0.24,
+  "len": 2.66
+ },
+ "che_oh-1iz7vk3": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.9,
+  "tp": -2.1,
+  "start": 0.1,
+  "end": -34.8,
+  "pause": 0.62,
+  "len": 4.15
+ },
+ "che_oh-1yogh4y": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.3,
+  "tp": 0,
+  "start": 0.09,
+  "end": -33.9,
+  "pause": 0.84,
+  "len": 4.01
+ },
+ "che_paw-1dkejii": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.2,
+  "tp": -8.3,
+  "start": 0.05,
+  "end": -14.7,
+  "pause": 0.13,
+  "len": 1.2
+ },
+ "che_out-1pi1ogb": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.9,
+  "tp": 0,
+  "start": 0.1,
+  "end": -27,
+  "pause": 0.79,
+  "len": 3.05
+ },
+ "che_thorn-qywzrt": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.5,
+  "tp": -5.8,
+  "start": 0.05,
+  "end": -27.8,
+  "pause": 0.17,
+  "len": 2.26
+ },
+ "che_pick-1ivljpw": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -18.7,
+  "tp": -5.1,
+  "start": 0.11,
+  "end": -18.3,
+  "pause": 0.1,
+  "len": 1.06
+ },
+ "che_stars-orhd45": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.8,
+  "tp": -4.5,
+  "start": 0.84,
+  "end": -23.4,
+  "pause": 0.06,
+  "len": 1.56
+ },
+ "che_hearts-10yhkyr": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.7,
+  "tp": -3.1,
+  "start": 0.13,
+  "end": -24.9,
+  "pause": 0.19,
+  "len": 0.7
+ },
+ "che_rainbow-q58ce0": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -18.8,
+  "tp": -6.6,
+  "start": 0.05,
+  "end": -16,
+  "pause": 0.01,
+  "len": 0.74
+ },
+ "che_better-g0lm99": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -14.6,
+  "tp": -2.7,
+  "start": 0.11,
+  "end": -32.8,
+  "pause": 0.01,
+  "len": 0.86
+ },
+ "che_put-1x99o8t": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -23.8,
+  "tp": -5.1,
+  "start": 0.77,
+  "end": -38.8,
+  "pause": 0.1,
+  "len": 2.66
+ },
+ "che_hint_thorn-j7acrj": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.7,
+  "tp": -1.7,
+  "start": 0.07,
+  "end": -16.6,
+  "pause": 0.16,
+  "len": 1.1
+ },
+ "che_hint_pick-iqilg5": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.4,
+  "tp": -6.5,
+  "start": 0.1,
+  "end": -26.3,
+  "pause": 0.1,
+  "len": 1.66
+ },
+ "che_hint_paw-19yjphv": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.4,
+  "tp": -5.3,
+  "start": 0.2,
+  "end": -32.3,
+  "pause": 0.15,
+  "len": 1.56
+ },
+ "tig_oh-950vu": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.4,
+  "tp": -2.5,
+  "start": 0.51,
+  "end": -24.8,
+  "pause": 0.5,
+  "len": 5.16
+ },
+ "tig_oh-dhe9wb": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.4,
+  "tp": -3.9,
+  "start": 0.1,
+  "end": -10.1,
+  "pause": 0.71,
+  "len": 5.4
+ },
+ "tig_hint-apj05g": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.4,
+  "tp": -5.3,
+  "start": 0.07,
+  "end": -20.9,
+  "pause": 0.14,
+  "len": 1.66
+ },
+ "tig_why-890ew5": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -23.4,
+  "tp": -7.7,
+  "start": 0.11,
+  "end": -27.5,
+  "pause": 0.17,
+  "len": 3.46
+ },
+ "tig_step_1-nbt581": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -17.6,
+  "tp": -3.2,
+  "start": 0.06,
+  "end": -37.4,
+  "pause": 0.06,
+  "len": 0.86
+ },
+ "tig_step_2-1gpqno1": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -18.4,
+  "tp": -4,
+  "start": 0.1,
+  "end": -17.6,
+  "pause": 0.11,
+  "len": 0.74
+ },
+ "tig_step_3-10e3xer": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -17.3,
+  "tp": -2.6,
+  "start": 0.06,
+  "end": -15.5,
+  "pause": 0.18,
+  "len": 1.25
+ },
+ "tig_step_4-ta8r30": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -18.3,
+  "tp": -5.6,
+  "start": 0.12,
+  "end": -21.5,
+  "pause": 0.14,
+  "len": 1.06
+ },
+ "tig_bfly-11v092t": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -17.7,
+  "tp": -2.4,
+  "start": 0.15,
+  "end": -30.4,
+  "pause": 0.09,
+  "len": 1.2
+ },
+ "tig_found-1d1jyae": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.8,
+  "tp": -8.4,
+  "start": 0.09,
+  "end": -10.7,
+  "pause": 0.07,
+  "len": 1.46
+ },
+ "seal_oh-u2osn3": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.9,
+  "tp": -5.1,
+  "start": 0.09,
+  "end": -20.5,
+  "pause": 0.37,
+  "len": 4.8
+ },
+ "seal_why-845l0z": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.1,
+  "tp": -3.1,
+  "start": 0.12,
+  "end": -38.3,
+  "pause": 0.95,
+  "len": 4.1
+ },
+ "seal_hint-1ro2br4": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.9,
+  "tp": -4.6,
+  "start": 0.1,
+  "end": -28.9,
+  "pause": 0.13,
+  "len": 1.66
+ },
+ "seal_tap-ng6a8n": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -23.3,
+  "tp": -3.9,
+  "start": 0.08,
+  "end": -31.4,
+  "pause": 0.16,
+  "len": 2.81
+ },
+ "seal_oh-19n1s8q": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.7,
+  "tp": -2.5,
+  "start": 0.05,
+  "end": -19.8,
+  "pause": 0.16,
+  "len": 3.26
+ },
+ "seal_scoot-1t4xpm2": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22,
+  "tp": -5,
+  "start": 0.23,
+  "end": -23.4,
+  "pause": 0.17,
+  "len": 1.66
+ },
+ "seal_home-1pt9dld": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.8,
+  "tp": -5.5,
+  "start": 0.09,
+  "end": -33.9,
+  "pause": 0.1,
+  "len": 2.26
+ },
+ "leo_oh-1qbnd59": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21,
+  "tp": -4.2,
+  "start": 0.04,
+  "end": -30.8,
+  "pause": 0.08,
+  "len": 2.5
+ },
+ "leo_oh-lf4au": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.6,
+  "tp": -5.8,
+  "start": 0.78,
+  "end": -29.5,
+  "pause": 0.18,
+  "len": 3.5
+ },
+ "seal_home-1pk271i": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.8,
+  "tp": -7.4,
+  "start": 0.46,
+  "end": -26.6,
+  "pause": 0.05,
+  "len": 2.45
+ },
+ "leo_why-1v4fh4t": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.5,
+  "tp": -5,
+  "start": 0.12,
+  "end": -25.1,
+  "pause": 0.62,
+  "len": 4.56
+ },
+ "leo_ask-1ry387x": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.8,
+  "tp": -4.8,
+  "start": 0.1,
+  "end": -33.8,
+  "pause": 0.06,
+  "len": 1.06
+ },
+ "leo_ask-p25ays": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.1,
+  "tp": -1.6,
+  "start": 0.12,
+  "end": -27.2,
+  "pause": 0.14,
+  "len": 1.01
+ },
+ "leo_ask-n70h83": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.8,
+  "tp": -6.5,
+  "start": 0.1,
+  "end": -21.4,
+  "pause": 0.08,
+  "len": 1.06
+ },
+ "leo_ask-8mwmkv": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.3,
+  "tp": -3.5,
+  "start": 0.09,
+  "end": -28.5,
+  "pause": 0.18,
+  "len": 0.91
+ },
+ "leo_ask-14ef1zk": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.7,
+  "tp": -6.6,
+  "start": 0.1,
+  "end": -32.8,
+  "pause": 0.16,
+  "len": 1.06
+ },
+ "leo_ask-yeodal": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.8,
+  "tp": -5,
+  "start": 0.83,
+  "end": -31.4,
+  "pause": 0.16,
+  "len": 1.56
+ },
+ "leo_wrong-16btavh": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -18.3,
+  "tp": -1.4,
+  "start": 0.44,
+  "end": -36.1,
+  "pause": 0.83,
+  "len": 3.26
+ },
+ "leo_wrong-jhvovt": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.2,
+  "tp": -5.5,
+  "start": 0.11,
+  "end": -19.6,
+  "pause": 0.72,
+  "len": 2.35
+ },
+ "leo_wrong-lz1imz": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.4,
+  "tp": -3,
+  "start": 0.09,
+  "end": -29.2,
+  "pause": 0.73,
+  "len": 2.62
+ },
+ "leo_wrong-1fvpb3e": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.3,
+  "tp": -4.5,
+  "start": 0.44,
+  "end": -27.6,
+  "pause": 0.6,
+  "len": 3.36
+ },
+ "leo_wrong-1bqt3t3": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -18.6,
+  "tp": -2.3,
+  "start": 0.09,
+  "end": -26.5,
+  "pause": 0.47,
+  "len": 2.16
+ },
+ "leo_wrong-1h4r6lt": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20,
+  "tp": -5.1,
+  "start": 0.12,
+  "end": -31.2,
+  "pause": 0.71,
+  "len": 2.66
+ },
+ "leo_wrong-14efpfs": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.7,
+  "tp": -2.3,
+  "start": 0.09,
+  "end": -22.9,
+  "pause": 0.59,
+  "len": 3.1
+ },
+ "leo_wrong-1dl4j5h": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.6,
+  "tp": -3.5,
+  "start": 0.09,
+  "end": -28.4,
+  "pause": 0.52,
+  "len": 2.86
+ },
+ "leo_wrong-11n2i2w": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.8,
+  "tp": -3.2,
+  "start": 0.1,
+  "end": -20.6,
+  "pause": 0.57,
+  "len": 2.62
+ },
+ "leo_wrong-1qapuqu": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -18.8,
+  "tp": -3.7,
+  "start": 0.1,
+  "end": -37.2,
+  "pause": 0.69,
+  "len": 2.4
+ },
+ "leo_wrong-1lhrugj": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.9,
+  "tp": -7.2,
+  "start": 0.11,
+  "end": -39.8,
+  "pause": 0.56,
+  "len": 2.45
+ },
+ "leo_wrong-168fx0": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.3,
+  "tp": -4.9,
+  "start": 0.11,
+  "end": -27.2,
+  "pause": 0.47,
+  "len": 3
+ },
+ "leo_wrong-qdyvhr": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.2,
+  "tp": -4.1,
+  "start": 0.11,
+  "end": -17.5,
+  "pause": 0.72,
+  "len": 2.76
+ },
+ "leo_wrong-knvvpq": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -23.2,
+  "tp": -8.6,
+  "start": 0.11,
+  "end": -30.4,
+  "pause": 0.51,
+  "len": 2.5
+ },
+ "leo_wrong-yejzva": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.6,
+  "tp": -1.9,
+  "start": 0.43,
+  "end": -29.9,
+  "pause": 0.7,
+  "len": 3
+ },
+ "leo_wrong-1cqof5w": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.2,
+  "tp": -5.4,
+  "start": 0.44,
+  "end": -31,
+  "pause": 0.9,
+  "len": 3.26
+ },
+ "leo_wrong-w34vg9": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -18.5,
+  "tp": -3,
+  "start": 0.44,
+  "end": -32,
+  "pause": 0.94,
+  "len": 3.05
+ },
+ "leo_wrong-vj3qtb": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.8,
+  "tp": -2.6,
+  "start": 0.44,
+  "end": -34.9,
+  "pause": 0.64,
+  "len": 3.31
+ },
+ "leo_wrong-1qqihhh": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.9,
+  "tp": -2.6,
+  "start": 0.44,
+  "end": -39.1,
+  "pause": 0.64,
+  "len": 3.26
+ },
+ "leo_wrong-2y3kyb": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -18.8,
+  "tp": -3.6,
+  "start": 0.46,
+  "end": -27.7,
+  "pause": 0.9,
+  "len": 3.22
+ },
+ "leo_wrong-1bssdib": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.6,
+  "tp": -5.2,
+  "start": 0.08,
+  "end": -24.6,
+  "pause": 0.51,
+  "len": 2.76
+ },
+ "leo_wrong-ghwjg4": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.4,
+  "tp": -3.9,
+  "start": 0.46,
+  "end": -28.9,
+  "pause": 0.41,
+  "len": 3.36
+ },
+ "leo_wrong-1xtxg7e": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19,
+  "tp": -5.6,
+  "start": 0.1,
+  "end": -23.3,
+  "pause": 0.62,
+  "len": 2.21
+ },
+ "leo_wrong-16ur92t": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.4,
+  "tp": -4.7,
+  "start": 0.11,
+  "end": -27.3,
+  "pause": 0.68,
+  "len": 2.66
+ },
+ "leo_wrong-372oim": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22.1,
+  "tp": -2.2,
+  "start": 0.09,
+  "end": -35.8,
+  "pause": 0.61,
+  "len": 2.62
+ },
+ "leo_wrong-sjrdwk": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.7,
+  "tp": -4.2,
+  "start": 0.1,
+  "end": -41.6,
+  "pause": 0.38,
+  "len": 2.21
+ },
+ "leo_wrong-1njerbj": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -17.5,
+  "tp": -1.9,
+  "start": 0.1,
+  "end": -36.9,
+  "pause": 2.57,
+  "len": 5.06
+ },
+ "leo_wrong-li3ve1": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.5,
+  "tp": -3.5,
+  "start": 0.1,
+  "end": -20.7,
+  "pause": 0.53,
+  "len": 1.9
+ },
+ "leo_wrong-p6gldo": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.1,
+  "tp": -4.9,
+  "start": 0.1,
+  "end": -22.3,
+  "pause": 0.69,
+  "len": 2.26
+ },
+ "leo_wrong-ax6gto": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -18.8,
+  "tp": -1.3,
+  "start": 0.1,
+  "end": -32.8,
+  "pause": 0.66,
+  "len": 2.4
+ },
+ "leo_hint-84b06l": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19,
+  "tp": -3.1,
+  "start": 0.1,
+  "end": -29.1,
+  "pause": 0.05,
+  "len": 1.51
+ },
+ "leo_hint-ozv0bj": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.9,
+  "tp": -2.6,
+  "start": 0.26,
+  "end": -28.4,
+  "pause": 0.02,
+  "len": 2.11
+ },
+ "leo_hint-18ubp8q": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.5,
+  "tp": -4.4,
+  "start": 0.81,
+  "end": -23.2,
+  "pause": 0.12,
+  "len": 2.81
+ },
+ "leo_hint-1nmzlgq": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.4,
+  "tp": -4.3,
+  "start": 0.82,
+  "end": -19.1,
+  "pause": 0.06,
+  "len": 2.45
+ },
+ "leo_hint-62l465": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -18.9,
+  "tp": -4.5,
+  "start": 0.12,
+  "end": -25.3,
+  "pause": 0.08,
+  "len": 1.85
+ },
+ "leo_hint-1gn23an": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.8,
+  "tp": -6.2,
+  "start": 0.2,
+  "end": -35.3,
+  "pause": 0.07,
+  "len": 1.66
+ },
+ "leo_done-1t7txb3": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -16,
+  "tp": -1.1,
+  "start": 0.12,
+  "end": -11.9,
+  "pause": 0.43,
+  "len": 3
+ },
+ "wolf_oh-kqu45t": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.1,
+  "tp": -2.8,
+  "start": 0.06,
+  "end": -20.4,
+  "pause": 0.24,
+  "len": 2.71
+ },
+ "wolf_why-1ghtkx6": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -22,
+  "tp": -4.4,
+  "start": 0.5,
+  "end": -27.8,
+  "pause": 1,
+  "len": 5.9
+ },
+ "wolf_oh-1u8rob4": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.8,
+  "tp": -4.7,
+  "start": 0.48,
+  "end": -29.4,
+  "pause": 0.22,
+  "len": 3.1
+ },
+ "wolf_find-1oti9pf": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.5,
+  "tp": -5.2,
+  "start": 0.1,
+  "end": -15.1,
+  "pause": 0.04,
+  "len": 1.25
+ },
+ "wolf_find-kvf5x4": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -16.3,
+  "tp": -0.3,
+  "start": 0.19,
+  "end": -31.1,
+  "pause": 0.08,
+  "len": 1.46
+ },
+ "wolf_find-1s5jt11": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -17.1,
+  "tp": -1.7,
+  "start": 0.19,
+  "end": -38.7,
+  "pause": 0.11,
+  "len": 1.2
+ },
+ "wolf_find-o7gp8q": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -17.5,
+  "tp": -5.4,
+  "start": 0.23,
+  "end": -31.1,
+  "pause": 0.1,
+  "len": 1.42
+ },
+ "wolf_find-vz2f5z": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -17.5,
+  "tp": -0.4,
+  "start": 0.19,
+  "end": -37.4,
+  "pause": 0.11,
+  "len": 1.66
+ },
+ "wolf_wrong-zt5khd": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.1,
+  "tp": -2.1,
+  "start": 0.11,
+  "end": -25,
+  "pause": 1.02,
+  "len": 3.46
+ },
+ "wolf_wrong-19sueyc": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.5,
+  "tp": -1.9,
+  "start": 0.09,
+  "end": -28.6,
+  "pause": 0.77,
+  "len": 2.5
+ },
+ "wolf_wrong-17k9baz": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.4,
+  "tp": -1.6,
+  "start": 0.44,
+  "end": -45.4,
+  "pause": 0.36,
+  "len": 2.62
+ },
+ "wolf_wrong-xon3v1": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -18.3,
+  "tp": -3.7,
+  "start": 0.09,
+  "end": -33.8,
+  "pause": 0.31,
+  "len": 2.16
+ },
+ "wolf_wrong-zsnldq": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.9,
+  "tp": -0.3,
+  "start": 0.09,
+  "end": -28.6,
+  "pause": 0.65,
+  "len": 2.4
+ },
+ "wolf_wrong-uclkjf": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.6,
+  "tp": -1.3,
+  "start": 0.11,
+  "end": -24.6,
+  "pause": 0.28,
+  "len": 2.06
+ },
+ "wolf_wrong-mlhtpt": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -18.3,
+  "tp": 0.5,
+  "start": 0.44,
+  "end": -45.6,
+  "pause": 0.38,
+  "len": 2.95
+ },
+ "wolf_wrong-wl6o6s": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.4,
+  "tp": -4.4,
+  "start": 0.47,
+  "end": -42.8,
+  "pause": 0.59,
+  "len": 3.05
+ },
+ "wolf_wrong-1fo9nvo": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.8,
+  "tp": -1.9,
+  "start": 0.09,
+  "end": -27.8,
+  "pause": 0.55,
+  "len": 2.02
+ },
+ "wolf_wrong-h976d9": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.6,
+  "tp": -3.2,
+  "start": 0.44,
+  "end": -30.9,
+  "pause": 0.61,
+  "len": 3.05
+ },
+ "wolf_wrong-kl8pov": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.1,
+  "tp": -2.3,
+  "start": 0.11,
+  "end": -26.2,
+  "pause": 0.98,
+  "len": 2.76
+ },
+ "wolf_wrong-9hlgg0": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -21.8,
+  "tp": -5.5,
+  "start": 0.11,
+  "end": -29.1,
+  "pause": 0.42,
+  "len": 2.86
+ },
+ "wolf_wrong-4ff2lb": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19,
+  "tp": -1.4,
+  "start": 0.09,
+  "end": -41.2,
+  "pause": 0.55,
+  "len": 2.4
+ },
+ "wolf_wrong-1f15hiz": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -17.6,
+  "tp": 0.1,
+  "start": 0.45,
+  "end": -32.9,
+  "pause": 0.43,
+  "len": 3.36
+ },
+ "wolf_wrong-1h9ql6c": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.2,
+  "tp": -4.2,
+  "start": 0.11,
+  "end": -27.1,
+  "pause": 0.53,
+  "len": 2.76
+ },
+ "wolf_wrong-17a1qpd": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.2,
+  "tp": -2.5,
+  "start": 0.11,
+  "end": -25.5,
+  "pause": 0.62,
+  "len": 2.45
+ },
+ "wolf_wrong-ikp2hy": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -15.6,
+  "tp": -1.3,
+  "start": 0.1,
+  "end": -24.8,
+  "pause": 0.59,
+  "len": 1.8
+ },
+ "wolf_wrong-tocbqt": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.9,
+  "tp": -0.5,
+  "start": 0.45,
+  "end": -18.8,
+  "pause": 0.54,
+  "len": 3.5
+ },
+ "wolf_done-f7uavs": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20,
+  "tp": -4.2,
+  "start": 0.11,
+  "end": -22.3,
+  "pause": 0.12,
+  "len": 1.8
+ },
+ "wolf_wrong-1lfbqm0": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -20.7,
+  "tp": -6.7,
+  "start": 0.1,
+  "end": -24.2,
+  "pause": 0.18,
+  "len": 2.35
+ },
+ "wolf_wrong-1wiyzuv": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.9,
+  "tp": -5.1,
+  "start": 0.12,
+  "end": -26,
+  "pause": 0.94,
+  "len": 3.1
+ },
+ "wolf_howl-1pecm2a": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -18.7,
+  "tp": -2,
+  "start": 0.12,
+  "end": -22.9,
+  "pause": 0.39,
+  "len": 2.81
+ },
+ "wolf_howl-1yzea0p": {
+  "at": "en-US-Chirp3-HD-Sulafat@0.9",
+  "lufs": -19.8,
+  "tp": -2,
+  "start": 0.12,
+  "end": -7.9,
+  "pause": 0.63,
+  "len": 3.22
+ }
+}

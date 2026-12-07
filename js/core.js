@@ -264,13 +264,14 @@ export function unlockSpeech() {
    tools/make-voice.mjs writes audio/<key>-<fingerprint>.mp3 and audio/manifest.json. A clip plays only when its
    words are exactly the words in the caption; anything else (a typed name, a changed line) uses the phone's
    voice. Clips play through Web Audio, which the Play tap unlocks; if a clip can't load or start, the phone's
-   voice says the line instead, so the game never goes quiet. */
+   voice says the line instead, so the game never goes quiet. The manifest's "adj" gives a clip its own volume (dB)
+   and start point (s), so every line is equally loud and none starts with a long breath. */
 const AUDIO_DIR = ((G.debug && location.search.match(/[?&]audio=([\w-]+(?:\/[\w-]+)*)(?:&|$)/)) || [])[1] || 'audio';   // tests: a folder on this site
-let CLIPS = new Set(), clipsV = '';
+let CLIPS = new Set(), clipsV = '', ADJ = {};
 const BUFS = new Map();               // url -> Promise<AudioBuffer>, the most recent 60
 fetch(`${AUDIO_DIR}/manifest.json`, { cache: 'no-cache' })
   .then(r => r.ok ? r.json() : null)
-  .then(m => { if (m && Array.isArray(m.clips)) { CLIPS = new Set(m.clips); clipsV = encodeURIComponent(m.v || ''); } })
+  .then(m => { if (m && Array.isArray(m.clips)) { CLIPS = new Set(m.clips); clipsV = encodeURIComponent(m.v || ''); ADJ = (m.adj && typeof m.adj === 'object') ? m.adj : {}; } })
   .catch(() => { /* no clips: the phone's voice reads every line */ });
 const clipUrl = id => `${AUDIO_DIR}/${id}.mp3${clipsV ? '?v=' + clipsV : ''}`;
 function clipBuffer(url) {
@@ -293,7 +294,7 @@ function clipBuffer(url) {
   }
   return p;
 }
-function playClip(url, ln, done) {
+function playClip(url, ln, done, adj) {
   const my = gen, a = audio();
   let settled = false;
   const fallBack = () => { if (settled || my !== gen) return; settled = true; ln.via += '>tts'; tts(ln.text, done); };
@@ -303,17 +304,22 @@ function playClip(url, ln, done) {
   clipBuffer(url).then(buf => {
     clearTimeout(slow);
     if (settled || my !== gen) return;
-    const s = a.createBufferSource(), startedAt = a.currentTime;
-    s.buffer = buf; s.connect(a.destination);
+    const s = a.createBufferSource(), g = a.createGain(), startedAt = a.currentTime;
+    const db = adj && isFinite(adj[0]) ? Math.max(-24, Math.min(12, adj[0])) : 0, vol = Math.pow(10, db / 20);
+    const from = adj && adj[1] > 0 && adj[1] < buf.duration - .1 ? adj[1] : 0, len = buf.duration - from;
+    g.gain.setValueAtTime(from ? 0 : vol, startedAt);
+    if (from) g.gain.linearRampToValueAtTime(vol, startedAt + .01);              // skipping a breath: fade in over 10 ms
+    if (len > .05) { g.gain.setValueAtTime(vol, startedAt + len - .012); g.gain.linearRampToValueAtTime(0, startedAt + len); }   // soften a hard stop
+    s.buffer = buf; s.connect(g); g.connect(a.destination);
     const fin = () => { if (player === s) player = null; if (!settled && my === gen) { settled = true; done(); } };
-    s.onended = fin; player = s; s.start();
+    s.onended = fin; player = s; s.start(startedAt, from);
     setTimeout(() => {                                                       // sound never started (audio suspended)
       if (!settled && my === gen && a.currentTime === startedAt) { s.onended = null; try { s.stop(); } catch (e) { /* ignore */ } player = null; fallBack(); }
     }, 500);
     setTimeout(() => {                                                       // safety net when onended never fires
       if (player === s) { s.onended = null; try { s.stop(); } catch (e) { /* ignore */ } }   // e.g. paused by a phone call
       fin();
-    }, buf.duration * 1000 + 1500);
+    }, len * 1000 + 1500);
   }, () => { clearTimeout(slow); fallBack(); });
 }
 function next() {
@@ -325,7 +331,7 @@ function next() {
   ln.via = family ? 'family' : CLIPS.has(ln.id) ? 'clip' : 'tts';
   if (G.debug) (window.__voiceLog = window.__voiceLog || []).push(ln);
   if (family) playClip(family, ln, done);
-  else if (ln.via === 'clip') playClip(clipUrl(ln.id), ln, done);
+  else if (ln.via === 'clip') playClip(clipUrl(ln.id), ln, done, ADJ[ln.id]);
   else tts(ln.text, done);
 }
 /* say('key', vars) speaks one line. say(['k1', ['k2', vars2]], vars) speaks several in order.

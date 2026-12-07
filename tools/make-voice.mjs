@@ -7,6 +7,7 @@
        A few lines in each voice, into audio/samples/, with audio/samples/index.html to listen on a phone.
        Default voices: Sulafat Vindemiatrix Leda Achernar Aoede Autonoe.
    node tools/make-voice.mjs make --voice Sulafat [--rate 0.9] [--only pet_] [--force] [--prune] [--switch]
+                                  [--retake] [--redo ID,ID]
        Makes every clip that is missing or in another voice or speed, then writes audio/manifest.json (the game
        plays only clips listed there) and audio/made.json (the voice and speed of each clip).
        Run it again after an error or Ctrl-C: it carries on where it stopped.
@@ -14,12 +15,20 @@
        --force       make them again even if they are done (e.g. after changing a line's punctuation)
        --prune       delete clips whose words are no longer in the game
        --switch      change every clip to a new voice or speed (needed once clips exist in another one)
+       --retake      new takes for clips that sound cut off or have a long gap (see below)
+       --redo ID,ID  make these clips again, e.g. one that sounds wrong (IDs are file names, .mp3 optional)
+
+   With ffmpeg installed, every clip is also measured (audio/levels.json): its loudness, where the speech starts,
+   how it ends and its longest pause. The manifest then gives each clip a volume and a start point, so all lines
+   are equally loud and none starts with a long breath. A new clip that ends mid-word or has a gap over 1.5 s
+   gets up to two more takes, and the best one is kept. Without ffmpeg, clips play as Google made them.
 
    Needs Node 22.7+ (or 20.19+) and a Google Cloud API key with the Text-to-Speech API turned on:
        GOOGLE_TTS_KEY=... node tools/make-voice.mjs make --voice Sulafat
    Behind an HTTPS proxy, also set NODE_USE_ENV_PROXY=1. "Sulafat" is short for en-US-Chirp3-HD-Sulafat. */
 import { mkdir, readdir, readFile, rename, unlink, writeFile } from 'node:fs/promises';
 import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { spawn, spawnSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -27,13 +36,13 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const AUDIO = join(ROOT, 'audio');
 const API = 'https://texttospeech.googleapis.com/v1/text:synthesize';
 const SAMPLE_VOICES = ['Sulafat', 'Vindemiatrix', 'Leda', 'Achernar', 'Aoede', 'Autonoe'];
-const USAGE = 'Usage: node tools/make-voice.mjs list | sample [Voice ...] [--rate R] | make --voice NAME [--rate R] [--only PREFIX] [--force] [--prune] [--switch]';
+const USAGE = 'Usage: node tools/make-voice.mjs list | sample [Voice ...] [--rate R] | make --voice NAME [--rate R] [--only PREFIX] [--force] [--prune] [--switch] [--retake] [--redo ID,ID]';
 
 function fail(msg) { console.error(msg); process.exit(1); }
 
 /* ---------- arguments ---------- */
 const [cmd, ...rest] = process.argv.slice(2);
-const VALUED = new Set(['voice', 'rate', 'only']), SWITCHES = new Set(['force', 'prune', 'switch']);
+const VALUED = new Set(['voice', 'rate', 'only', 'redo']), SWITCHES = new Set(['force', 'prune', 'switch', 'retake']);
 const flags = {}, positional = [];
 for (let i = 0; i < rest.length; i++) {
   const a = rest[i];
@@ -79,6 +88,62 @@ const pause = ms => new Promise(ok => {
   const t = setTimeout(ok, ms);
   stopCtl.signal.addEventListener('abort', () => { clearTimeout(t); ok(); }, { once: true });
 });
+
+/* ---------- measuring clips (ffmpeg) ----------
+   Loudness and true peak from ffmpeg's EBU R128 meter; the rest from 10 ms and 5 ms levels. Every Google clip has
+   a little hiss (about -50 dBFS), so "speech" means within 20 dB of the clip's own loud parts. */
+const TARGET_LUFS = -20, CEILING_DBTP = -1;              // the game's clip volume, and the most a peak may reach
+const CUT_END_DB = -10, LONG_PAUSE_S = 1.5;              // an end this loud is cut off mid-sound; a gap this long is odd
+const LATE_START_S = 0.2, LEAD_S = 0.08;                 // speech starting later than this is played from just before it
+let ffmpegOk = null;
+const hasFfmpeg = () => (ffmpegOk ??= spawnSync('ffmpeg', ['-version'], { stdio: 'ignore' }).status === 0);
+const r1 = x => Math.round(x * 10) / 10, r2 = x => Math.round(x * 100) / 100;
+function measure(input) {                                  // input: a file path or an MP3 Buffer
+  return new Promise(ok => {
+    const fromBuf = Buffer.isBuffer(input);
+    const p = spawn('ffmpeg', ['-hide_banner', '-nostats', '-i', fromBuf ? 'pipe:0' : input, '-af', 'ebur128=peak=true',
+      '-f', 'f32le', '-ac', '1', '-ar', '24000', 'pipe:1'], { stdio: [fromBuf ? 'pipe' : 'ignore', 'pipe', 'pipe'] });
+    const out = [], err = [];
+    p.stdout.on('data', d => out.push(d)); p.stderr.on('data', d => err.push(d));
+    p.on('error', () => ok(null));
+    p.on('close', code => {
+      if (code !== 0) return ok(null);
+      const b = Buffer.concat(out), log = Buffer.concat(err).toString(), sum = log.slice(log.lastIndexOf('Summary:'));
+      const x = new Float32Array(b.buffer.slice(b.byteOffset, b.byteOffset + (b.length & ~3)));
+      const num = re => { const m = re.exec(sum); return m ? Number(m[1]) : NaN; };
+      ok(analyse(x, 24000, num(/I:\s+(-?[\d.]+) LUFS/), num(/Peak:\s+(-?[\d.]+) dBFS/)));
+    });
+    if (fromBuf) { p.stdin.on('error', () => { /* ffmpeg quit early: close reports it */ }); p.stdin.end(input); }
+  });
+}
+function analyse(x, sr, lufs, tp) {
+  const db = (a, b) => { let s = 0; for (let i = a; i < b; i++) s += x[i] * x[i]; return 10 * Math.log10(s / Math.max(1, b - a) + 1e-20); };
+  const frames = n => { const f = []; for (let i = 0; i + n <= x.length; i += n) f.push(db(i, i + n)); return f; };
+  const F = frames(sr / 100);
+  if (F.length < 5) return null;
+  const ref = [...F].sort((a, b) => a - b)[Math.floor(F.length * 0.95)];
+  const on = F.map(d => d >= ref - 20);
+  for (let i = 0; i < on.length; i++) if (on[i] && !on[i - 1] && !on[i + 1]) on[i] = false;   // one loud frame: a click or breath
+  const first = on.findIndex((v, i) => v && on[i + 1] && on[i + 2]);
+  let last = -1; for (let i = on.length - 1; i >= 2; i--) if (on[i] && on[i - 1] && on[i - 2]) { last = i; break; }
+  if (first < 0 || last < 0) return null;
+  let pause = 0; for (let i = first, run = 0; i <= last; i++) { run = on[i] ? 0 : run + 1; pause = Math.max(pause, run); }
+  const E = frames(sr / 200);                                // the end: skip the final fade, then the 20 ms before it
+  let k = E.length; while (k > 4 && E[k - 1] < Math.max(...E.slice(k - 5, k - 1)) - 12) k--;
+  const end = db(Math.max(0, (k - 4) * sr / 200), k * sr / 200) - ref;
+  return { lufs: Number.isFinite(lufs) ? r1(lufs) : null, tp: Number.isFinite(tp) ? r1(tp) : null,
+    start: r2(first / 100), end: r1(end), pause: r2(pause / 100), len: r2(x.length / sr) };
+}
+const faults = m => (m ? Math.max(0, m.end - CUT_END_DB) + 10 * Math.max(0, m.pause - LONG_PAUSE_S) : 0);   // 0 = sounds fine
+/* The volume (dB) and start point (s) the game plays a clip with, or null when it plays as it is. */
+function adjust(m) {
+  if (!m) return null;
+  let gain = m.lufs != null && m.lufs > -60 ? TARGET_LUFS - m.lufs : 0;
+  if (m.tp != null) gain = Math.min(gain, CEILING_DBTP - m.tp);
+  gain = r1(Math.max(-12, Math.min(8, gain)));
+  const from = m.start > LATE_START_S ? r2(m.start - LEAD_S) : 0;
+  return Math.abs(gain) >= 0.5 || from ? [gain, from] : null;
+}
 
 /* ---------- Google Text-to-Speech ---------- */
 const needKey = () => process.env.GOOGLE_TTS_KEY || fail('Set GOOGLE_TTS_KEY to a Google Cloud API key that has the Text-to-Speech API turned on.');
@@ -127,6 +192,8 @@ if (cmd === 'list') {
   const have = new Set((await readdir(AUDIO)).filter(f => f.endsWith('.mp3')).map(f => f.slice(0, -4)));
   const ids = new Set(list.map(c => c.id)), missing = list.filter(c => !inMan.has(c.id));
   console.log(`${list.length} clips, ${chars(list)} characters. In the game${man.voice ? ` (${man.voice}, speed ${man.rate})` : ''}: ${list.length - missing.length}. Still to make: ${missing.length} (${chars(missing)} characters).`);
+  const lv = await readJSON('levels.json', {}), bad = list.filter(c => inMan.has(c.id) && faults(lv[c.id]) > 0);
+  if (bad.length) console.log(`${bad.length} clips sound cut off or have a long gap (make --retake tries new takes): ${bad.map(c => c.id).join(' ')}`);
   const stale = [...have].filter(id => !ids.has(id));
   if (stale.length) console.log(`${stale.length} old clips whose words are no longer in the game (make --prune deletes them).`);
   console.log('Wrote audio/lines.json');
@@ -162,6 +229,8 @@ if (cmd === 'list') {
     for (const id of man.clips) if (existsSync(mp3(id))) made[id] = `${man.voice}@${man.rate}`;
     seeded = true;
   }
+  const levelsFile = join(AUDIO, 'levels.json');
+  const levels = await readJSON('levels.json', {});              // id -> measurements of the file on disk (with "at": voice@speed)
   const voice = flags.voice || man.voice;
   if (!voice) fail('Choose a voice: make --voice Sulafat');
   const want = `${voiceName(voice)}@${rate}`, before = man.voice ? `${man.voice}@${man.rate}` : null;
@@ -170,34 +239,77 @@ if (cmd === 'list') {
     fail(`The clips so far are in ${man.voice} at speed ${man.rate}. To change every clip to ${voiceName(voice)} at speed ${rate}, add --switch.\n(Or add --voice ${man.voice} --rate ${man.rate} to keep them.)`);
   }
   if (flags.switch && only) fail('--switch changes every clip, so leave out --only.');
-  const todo = list.filter(c => (!only || c.key.startsWith(only)) && (flags.force || !existsSync(mp3(c.id)) || made[c.id] !== want));
+  const redo = new Set((flags.redo || '').split(',').map(s => s.trim().replace(/\.mp3$/, '')).filter(Boolean));
+  for (const id of redo) if (!list.some(c => c.id === id)) fail(`--redo: there is no clip called ${id} (audio/lines.json lists them).`);
+  /* Saved after every clip, one save at a time (sync), so a stopped run never leaves a clip marked with the wrong voice. */
+  const saveJSON = (file, data) => { writeFileSync(file + '.tmp', JSON.stringify(data, null, 1) + '\n'); renameSync(file + '.tmp', file); };
+  const saveMade = () => saveJSON(madeFile, made), saveLevels = () => saveJSON(levelsFile, levels);
+  const measuring = hasFfmpeg();
+  if (!measuring) console.log('ffmpeg is not installed, so clips are not measured: they play at their own volume, and cut-off clips are not retaken.');
+  else {                                                          // measure clips made before measuring existed, or by another copy
+    const unmeasured = list.filter(c => made[c.id] === want && levels[c.id]?.at !== want && existsSync(mp3(c.id)));
+    if (unmeasured.length) {
+      console.log(`Measuring ${unmeasured.length} clips...`);
+      await pool(unmeasured, 4, async c => { const m = await measure(mp3(c.id)); if (m) levels[c.id] = { at: want, ...m }; }, () => {});
+      saveLevels();
+    }
+  }
+  const fresh = c => flags.force || redo.has(c.id) || !existsSync(mp3(c.id)) || made[c.id] !== want;
+  const todo = list.filter(c => redo.has(c.id) || ((!only || c.key.startsWith(only)) && fresh(c)));
+  if (flags.retake) {
+    if (!measuring) fail('--retake needs ffmpeg, to hear which clips are cut off.');
+    for (const c of list) if ((!only || c.key.startsWith(only)) && !todo.includes(c) && made[c.id] === want && levels[c.id]?.at === want && faults(levels[c.id]) > 0) todo.push({ ...c, old: levels[c.id] });
+  }
   if (todo.length) needKey();
   if (todo.length) console.log(`Making ${todo.length} clips (${chars(todo)} characters) in ${voiceName(voice)} at speed ${rate}.`);
-  /* Saved after every clip, one save at a time (sync), so a stopped run never leaves a clip marked with the wrong voice. */
-  const saveMade = () => { writeFileSync(madeFile + '.tmp', JSON.stringify(made, null, 1) + '\n'); renameSync(madeFile + '.tmp', madeFile); };
-  let err = null, wrote = 0;
+  let err = null, wrote = 0, retakes = 0, retakeChars = 0;
+  /* Up to three takes of a line; keeps the one that sounds best (for --retake, the clip on disk counts as a take). */
+  async function takes(c) {
+    let best = c.old ? { audio: null, m: c.old } : null;
+    for (let t = 0; t < 3 && !(best && faults(best.m) === 0); t++) {
+      const audio = await synth(c.text, voice);
+      if (t || c.old) { retakes++; retakeChars += c.text.length; }
+      const m = measuring ? await measure(audio) : null;
+      if (!best || faults(m) < faults(best.m)) best = { audio, m };
+      if (!measuring) break;
+    }
+    return best;
+  }
   if (todo.length) catchCtrlC();
   try {
     await pool(todo, 4, async c => {
-      const audio = await synth(c.text, voice);
-      if (made[c.id] !== undefined && made[c.id] !== want) { made[c.id] = 'pending'; saveMade(); }   // about to replace a clip in another voice
-      await writeWhole(mp3(c.id), audio); made[c.id] = want; wrote++; saveMade();
+      const best = await takes(c);
+      if (best.audio) {
+        if (made[c.id] !== undefined && made[c.id] !== want) { made[c.id] = 'pending'; saveMade(); }   // about to replace a clip in another voice
+        await writeWhole(mp3(c.id), best.audio); wrote++;
+      }
+      made[c.id] = want; saveMade();
+      if (best.m) levels[c.id] = { at: want, ...best.m }; else delete levels[c.id];
+      saveLevels();
     }, n => { if (n % 25 === 0 || n === todo.length) console.log(`  ${n}/${todo.length}`); });
   } catch (e) { err = e; }
+  if (retakes) console.log(`${retakes} extra takes (${retakeChars} characters) for clips that were cut off or had a long gap.`);
   if (flags.prune) {
     const ids = new Set(list.map(c => c.id));
-    for (const f of (await readdir(AUDIO)).filter(f => f.endsWith('.mp3') && !ids.has(f.slice(0, -4)))) { await unlink(join(AUDIO, f)); delete made[f.slice(0, -4)]; }
+    for (const f of (await readdir(AUDIO)).filter(f => f.endsWith('.mp3') && !ids.has(f.slice(0, -4)))) { const id = f.slice(0, -4); await unlink(join(AUDIO, f)); delete made[id]; delete levels[id]; }
   }
-  if (todo.length || flags.prune || seeded) saveMade();
-  /* The game plays only clips that are on disk and in the chosen voice and speed. */
+  if (todo.length || flags.prune || seeded) { saveMade(); if (measuring) saveLevels(); }
+  /* The game plays only clips that are on disk and in the chosen voice and speed, each at its own volume and start. */
   const clips = list.filter(c => existsSync(mp3(c.id)) && made[c.id] === want).map(c => c.id);
+  const adj = {};
+  for (const id of clips) { const a = levels[id]?.at === want ? adjust(levels[id]) : null; if (a) adj[id] = a; }
   const keep = err && !wrote;                                    // a run that failed before making anything changes nothing
-  const same = !wrote && man.voice === voiceName(voice) && man.rate === rate && JSON.stringify(man.clips) === JSON.stringify(clips);
+  const same = !wrote && man.voice === voiceName(voice) && man.rate === rate && JSON.stringify(man.clips) === JSON.stringify(clips)
+    && JSON.stringify(man.adj || {}) === JSON.stringify(adj);
   if (!keep && !same && (clips.length || (man.clips || []).length)) {
     const v = new Date().toISOString().replace(/\D/g, '').slice(0, 17);    // new when the clips change, so phones fetch fresh ones
-    await writeWhole(join(AUDIO, 'manifest.json'), JSON.stringify({ v, voice: voiceName(voice), rate, clips }, null, 1) + '\n');
-    console.log(`audio/manifest.json lists ${clips.length} of ${list.length} clips.`);
+    const J = JSON.stringify;                                    // one clip per line, so a diff shows what changed
+    await writeWhole(join(AUDIO, 'manifest.json'), `{\n "v": ${J(v)},\n "voice": ${J(voiceName(voice))},\n "rate": ${J(rate)},\n`
+      + ` "clips": [\n${clips.map(id => '  ' + J(id)).join(',\n')}\n ],\n "adj": {\n${Object.entries(adj).map(([id, a]) => `  ${J(id)}: ${J(a)}`).join(',\n')}\n }\n}\n`);
+    console.log(`audio/manifest.json lists ${clips.length} of ${list.length} clips (${Object.keys(adj).length} with their own volume or start).`);
   } else console.log(`Nothing changed: audio/manifest.json lists ${(man.clips || []).length} of ${list.length} clips.`);
+  const bad = clips.filter(id => faults(levels[id]) > 0);
+  if (bad.length) console.log(`${bad.length} clips still sound cut off or have a long gap: ${bad.join(' ')}\n(make --retake tries new takes; --redo ID remakes one clip.)`);
   if (err) fail(`Stopped: ${err.message}\nRun the same command again to carry on.`);
 } else {
   console.log(USAGE + '\n(details at the top of tools/make-voice.mjs)');
