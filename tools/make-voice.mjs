@@ -16,7 +16,8 @@
        --prune       delete clips whose words are no longer in the game
        --switch      change every clip to a new voice or speed (needed once clips exist in another one)
        --retake      new takes for clips that sound cut off or have a long gap (see below)
-       --redo ID,ID  make these clips again, e.g. one that sounds wrong (IDs are file names, .mp3 optional)
+       --redo ID,ID  make these clips again, e.g. one that sounds wrong (IDs are file names, .mp3 optional).
+                     Google may give back the very same audio: then give the clip other words in SPOKEN (below).
 
    With ffmpeg installed, every clip is also measured (audio/levels.json): its loudness, where the speech starts,
    how it ends and its longest pause. The manifest then gives each clip a volume and a start point, so all lines
@@ -72,6 +73,16 @@ const sayAs = text => Object.entries(SAY_AS).flatMap(([w, ipa]) => {
   const m = text.match(new RegExp(`(?<![\\p{L}'])${w}(?![\\p{L}'])`, 'iu'));
   return m ? [[m[0], ipa]] : [];
 });
+
+/* ---------- lines the voice says badly as written ----------
+   By clip id (the file name), the words to send to the voice instead of the line's own. The caption still shows
+   the line's own words, so send the same words written another way: a number as a word, other punctuation.
+   Google can give the same audio for the same words, so this is how to get a new take of one clip.
+   "make" remakes a clip when its entry here changes. */
+const SPOKEN = {
+  'wolf_wrong-ikp2hy': "That's five. Find one!",      // "That's 5. Find 1!" whispered the "five"
+};
+const spokenOf = c => (Object.hasOwn(SPOKEN, c.id) ? SPOKEN[c.id] : c.text);
 if (!(rate >= 0.25 && rate <= 2)) fail('--rate must be between 0.25 and 2 (1 is normal speed).');
 
 let voiceList;
@@ -197,7 +208,8 @@ async function pool(items, n, job, onProgress) {
 }
 
 const list = voiceList();
-const chars = xs => xs.reduce((a, c) => a + c.text.length, 0);
+const chars = xs => xs.reduce((a, c) => a + spokenOf(c).length, 0);   // characters sent to Google (what it bills)
+for (const id of Object.keys(SPOKEN)) if (!list.some(c => c.id === id)) console.log(`SPOKEN has ${id}, which is no longer a line in the game.`);
 const mp3 = id => join(AUDIO, id + '.mp3');
 
 if (cmd === 'list') {
@@ -223,7 +235,7 @@ if (cmd === 'list') {
   const rows = [];
   for (const v of voices.length ? voices : SAMPLE_VOICES) {
     console.log(voiceName(v));
-    for (const [i, c] of lines.entries()) { const f = `${v}-${i + 1}.mp3`; await writeWhole(join(dir, f), await synth(c.text, v)); rows.push({ v, f, text: c.text }); }
+    for (const [i, c] of lines.entries()) { const f = `${v}-${i + 1}.mp3`; await writeWhole(join(dir, f), await synth(spokenOf(c), v)); rows.push({ v, f, text: c.text }); }
   }
   const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
   await writeFile(join(dir, 'index.html'), `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width">
@@ -250,7 +262,8 @@ if (cmd === 'list') {
   const voice = flags.voice || man.voice;
   if (!voice) fail('Choose a voice: make --voice Sulafat');
   const want = `${voiceName(voice)}@${rate}`, before = man.voice ? `${man.voice}@${man.rate}` : null;
-  const wantOf = c => want + sayAs(c.text).map(([w, ipa]) => ` ${w}=${ipa}`).join('');   // voice, speed and any SAY_AS
+  const wantOf = c => want + (spokenOf(c) !== c.text ? ` said=${JSON.stringify(spokenOf(c))}` : '')   // voice, speed, any SPOKEN
+    + sayAs(spokenOf(c)).map(([w, ipa]) => ` ${w}=${ipa}`).join('');                                    // and any SAY_AS
   const only = flags.only || '';
   if (before && before !== want && (man.clips || []).length && !flags.switch) {
     fail(`The clips so far are in ${man.voice} at speed ${man.rate}. To change every clip to ${voiceName(voice)} at speed ${rate}, add --switch.\n(Or add --voice ${man.voice} --rate ${man.rate} to keep them.)`);
@@ -280,12 +293,13 @@ if (cmd === 'list') {
   if (todo.length) needKey();
   if (todo.length) console.log(`Making ${todo.length} clips (${chars(todo)} characters) in ${voiceName(voice)} at speed ${rate}.`);
   let err = null, wrote = 0, retakes = 0, retakeChars = 0;
+  const unchanged = [];   // --redo clips that came back exactly as they were
   /* Up to three takes of a line; keeps the one that sounds best (for --retake, the clip on disk counts as a take). */
   async function takes(c) {
     let best = c.old ? { audio: null, m: c.old } : null;
     for (let t = 0; t < 3 && !(best && faults(best.m) === 0); t++) {
-      const audio = await synth(c.text, voice);
-      if (t || c.old) { retakes++; retakeChars += c.text.length; }
+      const audio = await synth(spokenOf(c), voice);
+      if (t || c.old) { retakes++; retakeChars += spokenOf(c).length; }
       const m = measuring ? await measure(audio) : null;
       if (!best || faults(m) < faults(best.m)) best = { audio, m };
       if (!measuring) break;
@@ -297,6 +311,7 @@ if (cmd === 'list') {
     await pool(todo, 4, async c => {
       const best = await takes(c);
       if (best.audio) {
+        if (redo.has(c.id) && existsSync(mp3(c.id)) && readFileSync(mp3(c.id)).equals(best.audio)) unchanged.push(c.id);
         if (made[c.id] !== undefined && made[c.id] !== wantOf(c)) { made[c.id] = 'pending'; saveMade(); }   // about to replace a clip in another voice
         await writeWhole(mp3(c.id), best.audio); wrote++;
       }
@@ -306,6 +321,7 @@ if (cmd === 'list') {
     }, n => { if (n % 25 === 0 || n === todo.length) console.log(`  ${n}/${todo.length}`); });
   } catch (e) { err = e; }
   if (retakes) console.log(`${retakes} extra takes (${retakeChars} characters) for clips that were cut off or had a long gap.`);
+  if (unchanged.length) console.log(`Google gave back the same audio for ${unchanged.join(' ')}. To change one, give it other words in SPOKEN.`);
   if (flags.prune) {
     const ids = new Set(list.map(c => c.id));
     for (const f of (await readdir(AUDIO)).filter(f => f.endsWith('.mp3') && !ids.has(f.slice(0, -4)))) { const id = f.slice(0, -4); await unlink(join(AUDIO, f)); delete made[id]; delete levels[id]; }
