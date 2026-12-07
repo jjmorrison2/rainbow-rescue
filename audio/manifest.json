@@ -1,5 +1,5 @@
 {
- "v": "20261207030105679",
+ "v": "20261207030618648",
  "voice": "en-US-Chirp3-HD-Sulafat",
  "rate": 0.9,
  "clips": [
@@ -1068,7 +1068,7 @@
   "wolf_wrong-4ff2lb": [-1,0],
   "wolf_wrong-17a1qpd": [-0.8,0],
   "wolf_wrong-1f15hiz": [-2.4,0.37],
-  "wolf_wrong-ikp2hy": [-4.4,0],
+  "wolf_wrong-ikp2hy": [0.6,0.36],
   "wolf_wrong-tocbqt": [-0.5,0.37],
   "wolf_wrong-1lfbqm0": [0.7,0],
   "wolf_howl-1pecm2a": [-1.3,0],

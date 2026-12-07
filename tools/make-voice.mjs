@@ -80,7 +80,7 @@ const sayAs = text => Object.entries(SAY_AS).flatMap(([w, ipa]) => {
    Google can give the same audio for the same words, so this is how to get a new take of one clip.
    "make" remakes a clip when its entry here changes. */
 const SPOKEN = {
-  'wolf_wrong-ikp2hy': "That's five. Find one!",      // "That's 5. Find 1!" whispered the "five"
+  'wolf_wrong-ikp2hy': "That's five! Find one!",      // "That's 5. Find 1!" whispered the "five"
 };
 const spokenOf = c => (Object.hasOwn(SPOKEN, c.id) ? SPOKEN[c.id] : c.text);
 if (!(rate >= 0.25 && rate <= 2)) fail('--rate must be between 0.25 and 2 (1 is normal speed).');
