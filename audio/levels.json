@@ -2322,13 +2322,13 @@
   "len": 2.95
  },
  "letter-ouobtx": {
-  "at": "en-US-Chirp3-HD-Sulafat@0.9 ih=ɪ",
-  "lufs": -22.9,
-  "tp": -3.5,
-  "start": 0.12,
-  "end": -30.8,
-  "pause": 0.42,
-  "len": 2.26
+  "at": "en-US-Chirp3-HD-Sulafat@0.9 ih=ɪh",
+  "lufs": -21.6,
+  "tp": -3.7,
+  "start": 0.11,
+  "end": -27.2,
+  "pause": 0.7,
+  "len": 3.46
  },
  "letter-1bu4ce2": {
   "at": "en-US-Chirp3-HD-Sulafat@0.9 juh=dʒʌ",
