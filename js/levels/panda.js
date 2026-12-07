@@ -53,7 +53,7 @@ export function enter(c) {
       if (i < 5) activate(i);
       else {
         const b = $('#bBodyWrap'); b.classList.add('munch'); [0, 350, 700, 1050].forEach(t => later(SFX.chomp, t));
-        later(() => c.say('pan_munch'), 1400);
+        later(() => c.sayq('pan_munch'), 1400);
         later(() => { b.classList.remove('munch'); c.comfort(); }, 2600);
       }
     }, 1400);

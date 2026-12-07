@@ -70,7 +70,7 @@ export function enter(c) {
       c.beamTo(Z.x + 42, Z.y + 40);
       const th = $('#thorn');
       later(() => { SFX.pop(); tween(800, p => { th.setAttribute('transform', `translate(${(30 * p).toFixed(1)} ${(-90 * p).toFixed(1)}) rotate(${(40 * p).toFixed(1)} 40 40)`); th.setAttribute('opacity', (1 - p).toFixed(2)); }); c.sparks(Z.x + 40, Z.y + 30, 8); c.say('che_out'); }, 300);
-      later(() => { show('#tiles', true); SFX.sparkle(); c.say('che_pick'); c.wait('b-hearts', 'che_hint_pick'); }, 1900);
+      later(() => { show('#tiles', true); SFX.sparkle(); c.sayq('che_pick'); c.wait('b-hearts', 'che_hint_pick'); }, 1900);
       return true;
     }
     if (step === 'pick' && id && id.startsWith('b-')) {
@@ -80,7 +80,7 @@ export function enter(c) {
       Object.keys(TILES).forEach(k => { if (k !== kind) show('#t-' + k, false); });
       document.querySelectorAll('#tiles [data-hit]').forEach(r => r.remove());
       $('#t-' + kind).classList.add('hopper'); SFX.pop(); c.say('che_' + kind);
-      later(() => { c.say('che_put'); $('#zpawG').classList.add('glowing'); show('[data-hit="zpaw"]', true); c.wait('zpaw', 'che_hint_paw'); }, 1200);
+      later(() => { c.sayq('che_put'); $('#zpawG').classList.add('glowing'); show('[data-hit="zpaw"]', true); c.wait('zpaw', 'che_hint_paw'); }, 1200);
       return true;
     }
     if (step === 'put' && (id === 'zpaw' || id === 'paw')) {

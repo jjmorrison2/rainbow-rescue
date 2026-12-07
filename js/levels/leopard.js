@@ -33,7 +33,7 @@ function world(c) {
 export function enter(c) {
   c.setup({ h: 1000, bg: '#ffb870', markup: world(c), mag: [88, 392, .56] });
   let k = 0;
-  const ask = () => { const color = RB_NAMES[k]; c.say('leo_ask', { color }); c.wait('st-' + color, 'leo_hint', { color }); };
+  const ask = () => { const color = RB_NAMES[k]; c.sayq('leo_ask', { color }); c.wait('st-' + color, 'leo_hint', { color }); };
   c.arrive({ focus: 400, band: [330, 826], oh: 'leo_oh', lines: ['leo_why'], start: ask });
   c.tap = id => {
     if (!id || !id.startsWith('st-')) return false;

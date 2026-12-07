@@ -74,7 +74,7 @@ export function enter(c) {
         const k2 = .78, bx = GRASS_X - want - 80 * k2, by = 790 - 150 * k2;
         c.moveBaby(bx, by, k2); $('#bHide').style.display = '';
         $('#tgrass').classList.add('parted'); SFX.rustle(); later(SFX.roar, 500);
-        later(() => { c.say('tig_found', c.V()); c.sparks(GRASS_X - want, 700, 10); }, 700);
+        later(() => { c.sayq('tig_found', c.V()); c.sparks(GRASS_X - want, 700, 10); }, 700);
         later(() => c.comfort(), 2400);
       });
     }

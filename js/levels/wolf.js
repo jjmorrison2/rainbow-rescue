@@ -64,7 +64,7 @@ export function enter(c) {
     restartClass(g.querySelector('.ws-in'), 'twinkle'); SFX.note(n * 2 - 2); c.sparks(S[n].x, S[n].y, 8);
     if (n === 1) c.beamTo(S[n].x, S[n].y);
     want++;
-    if (want <= 5) { c.say('n' + n); later(() => { c.say('wolf_find', { num: want }); ask(); }, 1100); }
+    if (want <= 5) { c.say('n' + n); later(() => { c.sayq('wolf_find', { num: want }); ask(); }, 1100); }
     else later(finish, 900);
     return true;
   };
@@ -73,7 +73,7 @@ export function enter(c) {
     d.setAttribute('x2', b.cx.toFixed(1)); d.setAttribute('y2', (b.top + 10).toFixed(1));
     SFX.sparkle(); c.say('wolf_done');
     tween(1200, p => { d.setAttribute('opacity', (p * .9).toFixed(2)); $('#dark').setAttribute('opacity', (.42 * (1 - p)).toFixed(3)); }, () => {
-      later(() => { c.cry(); SFX.howl(); c.say('wolf_howl', c.V()); }, 400);
+      later(() => { c.cry(); SFX.howl(); c.sayq('wolf_howl', c.V()); }, 400);
       later(() => { d.setAttribute('opacity', 0); c.comfort(); }, 2800);
     });
   }
