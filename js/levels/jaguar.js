@@ -31,10 +31,10 @@ export function enter(c) {
   c.setup({ h: 1800, bg: '#2e8b56', markup: world(c), mag: [250, 1530] });
   let i = 0;
   c.W.setCam(0);
-  c.say('jag_oh'); later(c.cry, 600);
+  c.sayq('jag_oh'); later(c.cry, 600);
   later(() => {
     const to = c.W.camFor(1530);
-    c.W.panTo(to, 2200, () => { c.say(['jag_why', 'jag_tap']); activate(0); });
+    c.W.panTo(to, 2200, () => { c.sayq(['jag_why', 'jag_tap']); activate(0); });
   }, 3200);
   const activate = k => { $('#br' + k).classList.add('active'); c.wait('br' + k, 'jag_hint'); };
   c.tap = id => {
@@ -51,7 +51,7 @@ export function enter(c) {
       const ty = i < 4 ? B[i] + 150 : 420;
       c.mag.flyTo(250, ty, 1300, () => {
         if (i < 4) activate(i);
-        else { c.say('jag_found'); c.comfort(); }
+        else { c.sayq('jag_found'); c.comfort(); }
       }, yy => c.W.setCam(c.W.camFor(yy)));
     }, 1300);
     return true;

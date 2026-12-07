@@ -30,6 +30,7 @@ svg{display:block}
 .t-hero{position:absolute;left:50%;top:50%;width:min(82vw,50vh);transform:translate(-50%,-50%)}
 .t-hero svg{width:100%;height:auto;overflow:visible}
 .play{position:absolute;left:50%;bottom:9%;width:124px;height:124px;margin-left:-62px;border-radius:50%;background:var(--pink);box-shadow:0 8px 0 #d94f93,0 14px 30px rgba(217,79,147,.4);display:grid;place-items:center;animation:pulse 1.6s ease-in-out infinite}
+body:not(.ready) .play{opacity:.45;animation:none}   /* still loading: the button works once main.js is ready */
 .play svg{width:56px;height:56px;margin-left:8px}.play:active{transform:translateY(5px);box-shadow:0 3px 0 #d94f93}
 @keyframes pulse{50%{transform:scale(1.07)}}
 .grown{position:absolute;right:6px;bottom:6px;font-size:13px;font-weight:500;color:#8a7aa0;padding:12px;border-radius:12px}

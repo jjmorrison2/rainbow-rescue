@@ -18,7 +18,7 @@ export function celebrate(id, bodyOpts = {}) {
   $('#yayIcon').innerHTML = naming ? TAG : `<svg viewBox="0 -16 200 216">${castleArt()}</svg>`;
   y.dataset.id = id; y.dataset.mode = naming ? 'name' : 'home';
   y.classList.add('on'); SFX.fanfare(); confetti($('#confetti'));
-  say(['yay', naming ? 'yay_name' : 'yay_home'], V);
+  say(['yay', naming ? 'yay_name' : 'yay_home'], V, { queue: true });
 }
 
 $('#yayGo').addEventListener('click', () => {

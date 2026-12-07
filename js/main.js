@@ -22,6 +22,7 @@ $('#play').addEventListener('click', () => {
   say(nl ? ['hi', ['map_next', babyVars(nl.id)]] : ['hi', 'hi_where']);
   go('map');
 });
+document.body.classList.add('ready');   // the Play button lights up now that it works
 $('#btnMap').addEventListener('click', () => { SFX.pop(); go('map'); });
 $('#btnHome').innerHTML = castleIcon();
 $('#btnHome').addEventListener('click', () => { SFX.pop(); go('castle'); });

@@ -51,9 +51,9 @@ export function enter(c) {
   const firstOpen = () => CLUMPS.findIndex((_, i) => !opened.includes(i));
   const waitNext = () => c.wait('rc' + firstOpen(), 'fla_hint');
   c.W.setCam(c.W.camFor(720, .5));
-  c.say('fla_oh');
+  c.sayq('fla_oh');
   later(() => { SFX.honk(); for (let i = 0; i < 5; i++) restartClass($(`#rc${i} .sway`), 'rustle'); SFX.rustle(); }, 500);
-  later(() => c.W.panTo(c.W.band(260, 830), 1500, () => { c.say('fla_tap'); waitNext(); }), 3000);
+  later(() => c.W.panTo(c.W.band(260, 830), 1500, () => { c.sayq('fla_tap'); waitNext(); }), 3000);
 
   c.tap = id => {
     if (!id || !id.startsWith('rc')) return false;

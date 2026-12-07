@@ -63,9 +63,9 @@ function makeCtx(lv) {
     /* Arrive (SPEC §6.3): the camera starts on the sad baby, it cries out, then pans to the puzzle. */
     arrive({ focus, band, oh, lines, start, hold = 2900 }) {
       c.W.setCam(c.W.camFor(focus, .5));
-      if (oh) c.say(oh);
+      if (oh) c.sayq(oh);
       later(c.cry, 500);
-      later(() => c.W.panTo(c.W.band(band[0], band[1]), 1500, () => { if (lines) c.say(lines); start(); }), hold);
+      later(() => c.W.panTo(c.W.band(band[0], band[1]), 1500, () => { if (lines) c.sayq(lines); start(); }), hold);
     },
     comfort: o => {                                           // make sure the baby is in view before asking for pets
       const k = c.baby.k, to = c.W.reveal(c.baby.y - 10 * k, c.baby.y + 170 * k);

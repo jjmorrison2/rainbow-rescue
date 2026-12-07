@@ -285,6 +285,15 @@ def easier_check(browser):
     ok(js(pg, "document.getElementById('yay').classList.contains('on')"), 'flamingo level finished by tapping empty space')
     pg.close()
 
+def preload_check():
+    print('index.html preloads every module')
+    html = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+    listed = set(re.findall(r'<link rel="modulepreload" href="([^"]+)">', html))
+    files = {os.path.relpath(os.path.join(d, f), ROOT).replace(os.sep, '/')
+             for d, _, fs in os.walk(os.path.join(ROOT, 'js')) for f in fs if f.endswith('.js')} - {'js/main.js'}
+    ok(listed == files, 'the modulepreload list matches js/' + ('' if listed == files else
+       f" (missing: {sorted(files - listed)}, extra: {sorted(listed - files)})"))
+
 # ---------------------------------------------------------------- voice clips
 def voice_coverage_check(pg):
     print('voice clips: every line spoken with default words is in the clip list')
@@ -387,6 +396,7 @@ def run():
     if args.shots:
         os.makedirs(args.shots, exist_ok=True)
     try:
+        preload_check()
         with sync_playwright() as p:
             browser = launch(p)
             pg = new_page(browser)

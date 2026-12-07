@@ -269,10 +269,12 @@ export function unlockSpeech() {
 const AUDIO_DIR = ((G.debug && location.search.match(/[?&]audio=([\w-]+(?:\/[\w-]+)*)(?:&|$)/)) || [])[1] || 'audio';   // tests: a folder on this site
 let CLIPS = new Set(), clipsV = '', ADJ = {};
 const BUFS = new Map();               // url -> Promise<AudioBuffer>, the most recent 60
-fetch(`${AUDIO_DIR}/manifest.json`, { cache: 'no-cache' })
+let clipsDone = false;
+const clipsReady = fetch(`${AUDIO_DIR}/manifest.json`, { cache: 'no-cache' })
   .then(r => r.ok ? r.json() : null)
   .then(m => { if (m && Array.isArray(m.clips)) { CLIPS = new Set(m.clips); clipsV = encodeURIComponent(m.v || ''); ADJ = (m.adj && typeof m.adj === 'object') ? m.adj : {}; } })
-  .catch(() => { /* no clips: the phone's voice reads every line */ });
+  .catch(() => { /* no clips: the phone's voice reads every line */ })
+  .then(() => { clipsDone = true; });
 const clipUrl = id => `${AUDIO_DIR}/${id}.mp3${clipsV ? '?v=' + clipsV : ''}`;
 function clipBuffer(url) {
   let p = BUFS.get(url);
@@ -326,7 +328,20 @@ function next() {
   if (document.hidden) { playing = null; return; }          // a locked phone or a background tab stays quiet: lines wait
   const ln = Q.shift(); if (!ln) { playing = null; return; }
   playing = ln; caption(ln.text);
-  const my = gen, done = () => { if (my === gen) { playing = null; next(); } };
+  const my = gen;
+  if (!clipsDone) {                  // tapped before the clip list arrived (slow network): wait for it, at most 1.5 s
+    let went = false;
+    const go = () => {
+      if (went || my !== gen) return; went = true;
+      if (document.hidden) { Q.unshift(ln); playing = null; return; }    // hidden while waiting: say it when back
+      speakLine(ln, my);
+    };
+    clipsReady.then(go); setTimeout(go, 1500); return;
+  }
+  speakLine(ln, my);
+}
+function speakLine(ln, my) {
+  const done = () => { if (my === gen) { playing = null; next(); } };
   const family = !(ln.named && ln.vars._named) && RECORDINGS.get(ln.key);     // family recordings are per line, so not for typed names
   ln.via = family ? 'family' : CLIPS.has(ln.id) ? 'clip' : 'tts';
   if (G.debug) (window.__voiceLog = window.__voiceLog || []).push(ln);
