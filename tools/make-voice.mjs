@@ -310,8 +310,9 @@ if (cmd === 'list') {
   try {
     await pool(todo, 4, async c => {
       const best = await takes(c);
-      if (best.audio) {
-        if (redo.has(c.id) && existsSync(mp3(c.id)) && readFileSync(mp3(c.id)).equals(best.audio)) unchanged.push(c.id);
+      if (best.audio && existsSync(mp3(c.id)) && readFileSync(mp3(c.id)).equals(best.audio)) {
+        if (redo.has(c.id)) unchanged.push(c.id);   // the very same audio: not written, so the manifest's "v" stays and phones keep their copies
+      } else if (best.audio) {
         if (made[c.id] !== undefined && made[c.id] !== wantOf(c)) { made[c.id] = 'pending'; saveMade(); }   // about to replace a clip in another voice
         await writeWhole(mp3(c.id), best.audio); wrote++;
       }
